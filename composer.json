@@ -748,6 +748,10 @@
         ],
         "stop-server": "composer stop-server -d webservers/gatographql",
         "stop-server-prod": "composer stop-server -d webservers/gatographql-for-prod",
+        "update-wordpress": [
+            "Composer\\Config::disableProcessTimeout",
+            "composer update-wordpress -d webservers/gatographql"
+        ],
         "enable-caching": "composer enable-caching -d webservers/gatographql",
         "disable-caching": "composer disable-caching -d webservers/gatographql",
         "enable-restrictive-defaults": "composer enable-restrictive-defaults -d webservers/gatographql",
@@ -842,6 +846,7 @@
         "rebuild-server-prod": "Rebuild the Lando webserver for PROD",
         "stop-server": "Stop the Lando webserver",
         "stop-server-prod": "Stop the Lando webserver for PROD",
+        "update-wordpress": "Update the Lando webserver to the latest WordPress core, plugins and themes (leaving out the plugins mounted from the repo), starting it if it is down, and print what changed",
         "enable-caching": "Enable caching for the 'Gato GraphQL' in DEV",
         "disable-caching": "Disable caching for the 'Gato GraphQL' in DEV",
         "enable-restrictive-defaults": "Use restrictive default values for the Settings",

@@ -100,6 +100,10 @@
             "@route-in-lando-proxy"
         ],
         "stop-server": "lando stop",
+        "update-wordpress": [
+            "Composer\\Config::disableProcessTimeout",
+            "bash ../shared/composer-scripts/update-wordpress.sh"
+        ],
         "route-in-lando-proxy": "python3 ../shared/composer-scripts/route-in-lando-proxy.py",
         "restart-lando-proxy": "proxy=$(docker ps -q --filter name=landoproxyhyperion5000gandalfedition_proxy); if [ -n \"$proxy\" ]; then echo '>>> Restarting Lando shared proxy so Traefik re-scans running app containers (fixes *.lndo.site 404s; see .lando.yml header)...'; docker restart $proxy; else echo '>>> Lando shared proxy not running (proxy likely OFF in ~/.lando/config.yml); skipping proxy restart.'; fi",
         "symlink-vendor-for-gatographql-plugin": [

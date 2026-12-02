@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+################################################################################
+# Update the devserver of the current folder (a Lando webserver, eg:
+# webservers/gatographql) to the latest WordPress core, plugins and themes,
+# and print what changed.
+#
+# The plugins and themes that Lando mounts from the repo (the Gato plugins,
+# read from the webserver's .lando.*.yml) stay out: they have their own
+# license updater, and updating one would overwrite the repo's source.
+# Commercial plugins and themes (eg: Bricks, Elementor Pro) update the normal
+# WordPress way, with the licence that the setup registers.
+#
+# Runs on the host, from the webserver's folder (`composer update-wordpress`).
+# It starts the devserver if it is down.
+#
+# The worktree slots run the main checkout's WordPress core, plugins and
+# themes, so run it on the main checkout: every slot picks the new versions
+# up on its next `slot.sh start` (or `sync`), which then restores or reseeds
+# its DB.
+################################################################################
+
+set -euo pipefail
+export LC_ALL=C
+
+log() { printf '>>> %s\n' "$*" >&2; }
+warn() { printf '⚠️  %s\n' "$*" >&2; }
+die() { printf '❌ %s\n' "$*" >&2; exit 1; }
+
+[ -f .lando.yml ] && [ -d wordpress ] || die "Run it from a Lando webserver's folder (one with .lando.yml and wordpress/)"
+
+# The app name, as overridden by .lando.local.yml (eg: in a worktree slot),
+# with dashes removed, as Docker Compose does
+compose_project() {
+    local file name
+    for file in .lando.local.yml .lando.yml; do
+        [ -f "$file" ] || continue
+        name="$(grep -m1 -E '^name:' "$file" | sed -E "s/^name:[[:space:]]*['\"]?([^'\"[:space:]]+).*/\\1/" || true)"
+        if [ -n "$name" ]; then
+            printf '%s' "$name" | tr -d '_-' | tr '[:upper:]' '[:lower:]'
+            return 0
+        fi
+    done
+    die 'No Lando app name found in .lando.local.yml or .lando.yml'
+}
+
+is_running() {
+    [ -n "$(docker ps -q --filter "name=^$(compose_project)_appserver_1$" --filter status=running 2>/dev/null)" ]
+}
+
+# The plugins and themes that the Lando config mounts from the repo, as
+# "plugins/<slug>" and "themes/<slug>" (a mount into a plugin's own folder,
+# eg: its vendor, does not count)
+mounted_extensions() {
+    local file
+    for file in .lando.base.yml .lando.upstream.yml .lando.yml; do
+        [ -f "$file" ] || continue
+        { grep -oE ':/app/wordpress/wp-content/(plugins|themes)/[^/[:space:]:]+[[:space:]]*$' "$file" || true; } \
+            | sed -E 's|^:/app/wordpress/wp-content/||; s/[[:space:]]*$//'
+    done | sort -u
+}
+
+excluded() {
+    local type="$1"
+    mounted_extensions | { grep "^$type/" || true; } | sed "s|^$type/||" | paste -sd, -
+}
+
+wp() { lando wp "$@" </dev/null; }
+
+# "<name> <version>" lines, read without loading any plugin or theme
+versions_of() {
+    wp "$1" list --fields=name,version --format=csv --skip-update-check --skip-plugins --skip-themes 2>/dev/null \
+        | tr -d '\r' | { grep -E '^[^,]+,[^,]*$' || true; } | sed 1d | tr ',' ' ' | sort
+}
+
+core_version() {
+    wp core version --skip-plugins --skip-themes 2>/dev/null | tr -d '\r' | { grep -E '^[0-9]' || true; } | tail -n1
+}
+
+# "<name>: <old> -> <new>" for every one whose version changed, or that was added
+changes() {
+    join -a2 -e '-' -o '0,1.2,2.2' <(printf '%s\n' "$1") <(printf '%s\n' "$2") \
+        | awk '$2 != $3 { printf "%s: %s -> %s\n", $1, ($2 == "-" ? "none" : $2), $3 }'
+}
+
+if [ -f wordpress/worktree-slot-id.txt ]; then
+    warn "This is a worktree slot's webserver: its next \`slot.sh start\` or \`sync\` brings back the main checkout's versions. Update the main checkout's devserver instead."
+fi
+
+if ! is_running; then
+    if [ -f wordpress/worktree-slot-id.txt ]; then
+        die "The devserver is down: start it with \`slot.sh start <wtN> $(basename "$PWD")\`"
+    fi
+    log 'The devserver is down: starting it'
+    composer start-server
+fi
+
+PLUGINS_EXCLUDED="$(excluded plugins)"
+THEMES_EXCLUDED="$(excluded themes)"
+log "Leaving out the plugins and themes mounted from the repo: ${PLUGINS_EXCLUDED:-none} ${THEMES_EXCLUDED:+(themes: $THEMES_EXCLUDED)}"
+
+CORE_BEFORE="$(core_version)"
+PLUGINS_BEFORE="$(versions_of plugin)"
+THEMES_BEFORE="$(versions_of theme)"
+[ -n "$CORE_BEFORE" ] || die 'Could not read the WordPress version through WP-CLI'
+
+# Some commercial updaters register only for a user who can manage the site
+# (eg: GenerateBlocks Pro), so WP-CLI acts as an administrator
+ADMIN="$(wp user list --role=administrator --field=user_login --orderby=ID --number=1 --skip-plugins --skip-themes 2>/dev/null | tr -d '\r' | tail -n1)"
+[ -n "$ADMIN" ] || die 'Found no administrator to run the updates as'
+log "Running the updates as user $ADMIN"
+
+# WP-CLI's `update` asks for updates only when WordPress's cached answer
+# (12 hours) has expired, so drop it before each step, and every updater
+# (wordpress.org's and each commercial plugin's own) answers afresh (the core
+# update rebuilds the plugins' one, and not every commercial updater takes
+# part in that)
+drop_cached_updates() {
+    wp eval --user="$ADMIN" "delete_site_transient('update_$1');"
+}
+
+FAILED=''
+log 'Updating WordPress core'
+drop_cached_updates core
+wp core update --user="$ADMIN" || FAILED="$FAILED core"
+wp core update-db --user="$ADMIN" || FAILED="$FAILED core-db"
+
+log 'Updating the plugins'
+drop_cached_updates plugins
+wp plugin update --all --user="$ADMIN" ${PLUGINS_EXCLUDED:+--exclude="$PLUGINS_EXCLUDED"} || FAILED="$FAILED plugins"
+
+log 'Updating the themes'
+drop_cached_updates themes
+wp theme update --all --user="$ADMIN" ${THEMES_EXCLUDED:+--exclude="$THEMES_EXCLUDED"} || FAILED="$FAILED themes"
+
+CORE_AFTER="$(core_version)"
+PLUGINS_AFTER="$(versions_of plugin)"
+THEMES_AFTER="$(versions_of theme)"
+
+# A fresh check (`list` drops the cached answer), for whatever an update
+# offered and did not install
+PENDING_PLUGINS="$(wp plugin list --update=available --user="$ADMIN" --fields=name,version,update_version --format=csv 2>/dev/null | tr -d '\r' | { grep -E '^[^,]+,[^,]*,[^,]*$' || true; } | sed 1d)"
+PENDING_THEMES="$(wp theme list --update=available --user="$ADMIN" --fields=name,version,update_version --format=csv 2>/dev/null | tr -d '\r' | { grep -E '^[^,]+,[^,]*,[^,]*$' || true; } | sed 1d)"
+
+printf '\n=== What changed on %s ===\n' "$(basename "$PWD")"
+if [ "$CORE_BEFORE" != "$CORE_AFTER" ]; then
+    printf 'WordPress: %s -> %s\n' "$CORE_BEFORE" "$CORE_AFTER"
+else
+    printf 'WordPress: %s (no change)\n' "$CORE_AFTER"
+fi
+PLUGIN_CHANGES="$(changes "$PLUGINS_BEFORE" "$PLUGINS_AFTER")"
+THEME_CHANGES="$(changes "$THEMES_BEFORE" "$THEMES_AFTER")"
+printf 'Plugins:\n%s\n' "$(printf '%s\n' "${PLUGIN_CHANGES:-(no change)}" | sed 's/^/  /')"
+printf 'Themes:\n%s\n' "$(printf '%s\n' "${THEME_CHANGES:-(no change)}" | sed 's/^/  /')"
+
+PENDING="$( { printf '%s\n' "$PENDING_PLUGINS" | grep -vxF '' | sed 's/^/plugin /'; printf '%s\n' "$PENDING_THEMES" | grep -vxF '' | sed 's/^/theme /'; } || true)"
+PENDING="$(printf '%s\n' "$PENDING" | while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    name="$(printf '%s' "$line" | cut -d' ' -f2- | cut -d, -f1)"
+    type="${line%% *}"
+    list="$PLUGINS_EXCLUDED"
+    [ "$type" = 'theme' ] && list="$THEMES_EXCLUDED"
+    printf '%s\n' "$list" | tr ',' '\n' | grep -qxF "$name" && continue
+    printf '%s\n' "$line"
+done)"
+if [ -n "$PENDING" ]; then
+    printf 'Still offered an update, not installed, eg: as the vendor rejects the licence, or the download timed out (type name,installed,offered):\n%s\n' "$(printf '%s\n' "$PENDING" | sed 's/^/  /')"
+fi
+if [ -n "$FAILED" ]; then
+    warn "WP-CLI reported a failure for:$FAILED (see its output above)"
+fi
+
+if [ ! -f wordpress/worktree-slot-id.txt ] && { [ "$CORE_BEFORE" != "$CORE_AFTER" ] || [ -n "$PLUGIN_CHANGES" ] || [ -n "$THEME_CHANGES" ]; }; then
+    printf '\nEvery worktree slot picks these versions up on its next `slot.sh start` (or `sync`), which then restores or reseeds its DB.\n'
+fi
+[ -z "$FAILED" ]
