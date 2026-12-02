@@ -7,11 +7,20 @@
 # The plugins and themes that Lando mounts from the repo (the Gato plugins,
 # read from the webserver's .lando.*.yml) stay out: they have their own
 # license updater, and updating one would overwrite the repo's source.
-# Commercial plugins and themes (eg: Bricks, Elementor Pro) update the normal
-# WordPress way, with the licence that the setup registers.
+# Commercial plugins and themes update the normal WordPress way, with the
+# licence that the setup registers.
+#
+# Usage: update-wordpress.sh [--skip-plugins=a,b] [--skip-themes=c,d]
+#
+#   --skip-plugins, --skip-themes: the slugs of more plugins and themes to
+#       leave on their current versions, eg: a commercial one whose vendor
+#       rejects the devserver's licence, so its download always fails. The
+#       summary lists them as left out on purpose, and the exit code ignores
+#       them. A webserver passes its own lists from its composer.json.
 #
 # Runs on the host, from the webserver's folder (`composer update-wordpress`).
-# It starts the devserver if it is down.
+# It starts the devserver if it is down. It exits with 1 when WP-CLI reports a
+# failure.
 #
 # The worktree slots run the main checkout's WordPress core, plugins and
 # themes, so run it on the main checkout: every slot picks the new versions
@@ -25,6 +34,32 @@ export LC_ALL=C
 log() { printf '>>> %s\n' "$*" >&2; }
 warn() { printf '⚠️  %s\n' "$*" >&2; }
 die() { printf '❌ %s\n' "$*" >&2; exit 1; }
+
+usage() {
+    printf 'Usage: %s [--skip-plugins=a,b] [--skip-themes=c,d]\n' "$(basename "$0")"
+    printf '  --skip-plugins, --skip-themes: the slugs of more plugins and themes to leave on their current versions\n'
+}
+
+# "a, b,,c" -> "a,b,c"
+normalize_list() {
+    printf '%s' "$1" | tr ',' '\n' | tr -d ' \t\r' | { grep -vxF '' || true; } | sort -u | paste -sd, -
+}
+
+# The union of two comma-separated lists
+merge_lists() {
+    normalize_list "$1,$2"
+}
+
+SKIP_PLUGINS=''
+SKIP_THEMES=''
+for arg in "$@"; do
+    case "$arg" in
+        --skip-plugins=*) SKIP_PLUGINS="$(merge_lists "$SKIP_PLUGINS" "${arg#*=}")" ;;
+        --skip-themes=*) SKIP_THEMES="$(merge_lists "$SKIP_THEMES" "${arg#*=}")" ;;
+        -h|--help) usage; exit 0 ;;
+        *) usage >&2; die "Unknown argument: $arg" ;;
+    esac
+done
 
 [ -f .lando.yml ] && [ -d wordpress ] || die "Run it from a Lando webserver's folder (one with .lando.yml and wordpress/)"
 
@@ -94,9 +129,14 @@ if ! is_running; then
     composer start-server
 fi
 
-PLUGINS_EXCLUDED="$(excluded plugins)"
-THEMES_EXCLUDED="$(excluded themes)"
-log "Leaving out the plugins and themes mounted from the repo: ${PLUGINS_EXCLUDED:-none} ${THEMES_EXCLUDED:+(themes: $THEMES_EXCLUDED)}"
+PLUGINS_MOUNTED="$(excluded plugins)"
+THEMES_MOUNTED="$(excluded themes)"
+log "Leaving out the plugins and themes mounted from the repo: ${PLUGINS_MOUNTED:-none} ${THEMES_MOUNTED:+(themes: $THEMES_MOUNTED)}"
+if [ -n "$SKIP_PLUGINS$SKIP_THEMES" ]; then
+    log "Leaving out on purpose: ${SKIP_PLUGINS:-no plugin} ${SKIP_THEMES:+(themes: $SKIP_THEMES)}"
+fi
+PLUGINS_EXCLUDED="$(merge_lists "$PLUGINS_MOUNTED" "$SKIP_PLUGINS")"
+THEMES_EXCLUDED="$(merge_lists "$THEMES_MOUNTED" "$SKIP_THEMES")"
 
 CORE_BEFORE="$(core_version)"
 PLUGINS_BEFORE="$(versions_of plugin)"
@@ -162,6 +202,20 @@ PENDING="$(printf '%s\n' "$PENDING" | while IFS= read -r line; do
     printf '%s\n' "$list" | tr ',' '\n' | grep -qxF "$name" && continue
     printf '%s\n' "$line"
 done)"
+# "<type> <name> <installed>[, offered <version>]" for every one left out on
+# purpose
+skipped_report() {
+    local type="$1" list="$2" versions="$3" pending="$4" name installed offered
+    printf '%s\n' "$list" | tr ',' '\n' | { grep -vxF '' || true; } | while IFS= read -r name; do
+        installed="$(printf '%s\n' "$versions" | awk -v n="$name" '$1 == n { print $2 }')"
+        offered="$(printf '%s\n' "$pending" | awk -F, -v n="$name" '$1 == n { print $3 }')"
+        printf '%s %s %s%s\n' "$type" "$name" "${installed:-(not installed)}" "${offered:+, offered $offered}"
+    done
+}
+SKIPPED="$(skipped_report plugin "$SKIP_PLUGINS" "$PLUGINS_AFTER" "$PENDING_PLUGINS"; skipped_report theme "$SKIP_THEMES" "$THEMES_AFTER" "$PENDING_THEMES")"
+if [ -n "$SKIPPED" ]; then
+    printf 'Left out on purpose, on their current versions (type name installed):\n%s\n' "$(printf '%s\n' "$SKIPPED" | sed 's/^/  /')"
+fi
 if [ -n "$PENDING" ]; then
     printf 'Still offered an update, not installed, eg: as the vendor rejects the licence, or the download timed out (type name,installed,offered):\n%s\n' "$(printf '%s\n' "$PENDING" | sed 's/^/  /')"
 fi
