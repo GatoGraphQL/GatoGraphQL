@@ -11,12 +11,17 @@
 # licence that the setup registers.
 #
 # Usage: update-wordpress.sh [--skip-plugins=a,b] [--skip-themes=c,d]
+#                             [--download-timeout=<seconds>]
 #
 #   --skip-plugins, --skip-themes: the slugs of more plugins and themes to
 #       leave on their current versions, eg: a commercial one whose vendor
 #       rejects the devserver's licence, so its download always fails. The
 #       summary lists them as left out on purpose, and the exit code ignores
 #       them. A webserver passes its own lists from its composer.json.
+#   --download-timeout: how long each download may take, in seconds (default
+#       900; WordPress gives it 300, too short for a big plugin, eg:
+#       WooCommerce, from inside the container). A download that still times
+#       out shows under "Still offered an update": run the command again.
 #
 # Runs on the host, from the webserver's folder (`composer update-wordpress`).
 # It starts the devserver if it is down. It exits with 1 when WP-CLI reports a
@@ -36,8 +41,9 @@ warn() { printf '⚠️  %s\n' "$*" >&2; }
 die() { printf '❌ %s\n' "$*" >&2; exit 1; }
 
 usage() {
-    printf 'Usage: %s [--skip-plugins=a,b] [--skip-themes=c,d]\n' "$(basename "$0")"
+    printf 'Usage: %s [--skip-plugins=a,b] [--skip-themes=c,d] [--download-timeout=<seconds>]\n' "$(basename "$0")"
     printf '  --skip-plugins, --skip-themes: the slugs of more plugins and themes to leave on their current versions\n'
+    printf '  --download-timeout: how long each download may take, in seconds (default 900)\n'
 }
 
 # "a, b,,c" -> "a,b,c"
@@ -52,14 +58,18 @@ merge_lists() {
 
 SKIP_PLUGINS=''
 SKIP_THEMES=''
+DOWNLOAD_TIMEOUT=900
 for arg in "$@"; do
     case "$arg" in
         --skip-plugins=*) SKIP_PLUGINS="$(merge_lists "$SKIP_PLUGINS" "${arg#*=}")" ;;
         --skip-themes=*) SKIP_THEMES="$(merge_lists "$SKIP_THEMES" "${arg#*=}")" ;;
+        --download-timeout=*) DOWNLOAD_TIMEOUT="${arg#*=}" ;;
         -h|--help) usage; exit 0 ;;
         *) usage >&2; die "Unknown argument: $arg" ;;
     esac
 done
+
+[[ "$DOWNLOAD_TIMEOUT" =~ ^[1-9][0-9]*$ ]] || die "--download-timeout takes a number of seconds, not: $DOWNLOAD_TIMEOUT"
 
 [ -f .lando.yml ] && [ -d wordpress ] || die "Run it from a Lando webserver's folder (one with .lando.yml and wordpress/)"
 
@@ -158,19 +168,58 @@ drop_cached_updates() {
     wp eval --user="$ADMIN" "delete_site_transient('update_$1');"
 }
 
+# WordPress downloads each package with a 300 s timeout, which a big plugin
+# can exceed from inside the container, so the update commands raise it
+RAISE_DOWNLOAD_TIMEOUT="WP_CLI::add_wp_hook('http_request_args', function (\$args) { \$args['timeout'] = max((float) \$args['timeout'], $DOWNLOAD_TIMEOUT); return \$args; });"
+log "Giving each download up to $DOWNLOAD_TIMEOUT s"
+
+UPDATE_OUTPUT="$(mktemp)"
+trap 'rm -f "$UPDATE_OUTPUT"' EXIT
+
+# Run `wp <plugin|theme> update`, keeping its output. WP-CLI skips an update
+# that needs a newer PHP or WordPress, or that offers a lower version than the
+# installed one, and when it updated nothing else it reports those skips as a
+# failure, with exactly "No <type>s updated." (a failure it counted itself
+# adds "(N failed)"). That answer then hides any real failure among them, so
+# it is settled after the fresh check below: it counts as a failure only if
+# an update is still offered
+SKIPS_ONLY=''
+update_extensions() {
+    local type="$1" status=0
+    shift
+    wp "$type" update "$@" 2>&1 | tee -a "$UPDATE_OUTPUT" || status=$?
+    [ "$status" -eq 0 ] && return 0
+    if tr -d '\r' <"$UPDATE_OUTPUT" | grep -qxF "Error: No ${type}s updated."; then
+        SKIPS_ONLY="$SKIPS_ONLY $type"
+        return 0
+    fi
+    return "$status"
+}
+
+# "<type> <name>: <reason>" for every update that WP-CLI skipped
+held_back() {
+    tr -d '\r' <"$UPDATE_OUTPUT" \
+        | { grep -E '^Warning: [^ :]+: (version higher than expected\.|This update requires .*)$' || true; } \
+        | sed -E 's/^Warning: //' | sort -u
+}
+
 FAILED=''
 log 'Updating WordPress core'
 drop_cached_updates core
-wp core update --user="$ADMIN" || FAILED="$FAILED core"
+wp core update --user="$ADMIN" --exec="$RAISE_DOWNLOAD_TIMEOUT" || FAILED="$FAILED core"
 wp core update-db --user="$ADMIN" || FAILED="$FAILED core-db"
 
 log 'Updating the plugins'
 drop_cached_updates plugins
-wp plugin update --all --user="$ADMIN" ${PLUGINS_EXCLUDED:+--exclude="$PLUGINS_EXCLUDED"} || FAILED="$FAILED plugins"
+: >"$UPDATE_OUTPUT"
+update_extensions plugin --all --user="$ADMIN" --exec="$RAISE_DOWNLOAD_TIMEOUT" ${PLUGINS_EXCLUDED:+--exclude="$PLUGINS_EXCLUDED"} || FAILED="$FAILED plugins"
+HELD_BACK_PLUGINS="$(held_back)"
 
 log 'Updating the themes'
 drop_cached_updates themes
-wp theme update --all --user="$ADMIN" ${THEMES_EXCLUDED:+--exclude="$THEMES_EXCLUDED"} || FAILED="$FAILED themes"
+: >"$UPDATE_OUTPUT"
+update_extensions theme --all --user="$ADMIN" --exec="$RAISE_DOWNLOAD_TIMEOUT" ${THEMES_EXCLUDED:+--exclude="$THEMES_EXCLUDED"} || FAILED="$FAILED themes"
+HELD_BACK_THEMES="$(held_back)"
 
 CORE_AFTER="$(core_version)"
 PLUGINS_AFTER="$(versions_of plugin)"
@@ -216,8 +265,17 @@ SKIPPED="$(skipped_report plugin "$SKIP_PLUGINS" "$PLUGINS_AFTER" "$PENDING_PLUG
 if [ -n "$SKIPPED" ]; then
     printf 'Left out on purpose, on their current versions (type name installed):\n%s\n' "$(printf '%s\n' "$SKIPPED" | sed 's/^/  /')"
 fi
+for type in $SKIPS_ONLY; do
+    if printf '%s\n' "$PENDING" | grep -q "^$type "; then
+        FAILED="$FAILED ${type}s"
+    fi
+done
+HELD_BACK="$( { printf '%s\n' "$HELD_BACK_PLUGINS" | { grep -vxF '' || true; } | sed 's/^/plugin /'; printf '%s\n' "$HELD_BACK_THEMES" | { grep -vxF '' || true; } | sed 's/^/theme /'; } )"
+if [ -n "$HELD_BACK" ]; then
+    printf 'Held back by WP-CLI, which does not count as a failure (type name: reason):\n%s\n' "$(printf '%s\n' "$HELD_BACK" | sed 's/^/  /')"
+fi
 if [ -n "$PENDING" ]; then
-    printf 'Still offered an update, not installed, eg: as the vendor rejects the licence, or the download timed out (type name,installed,offered):\n%s\n' "$(printf '%s\n' "$PENDING" | sed 's/^/  /')"
+    printf 'Still offered an update, not installed, eg: as the vendor rejects the licence, or the download timed out, which running the command again can fix (type name,installed,offered):\n%s\n' "$(printf '%s\n' "$PENDING" | sed 's/^/  /')"
 fi
 if [ -n "$FAILED" ]; then
     warn "WP-CLI reported a failure for:$FAILED (see its output above)"
