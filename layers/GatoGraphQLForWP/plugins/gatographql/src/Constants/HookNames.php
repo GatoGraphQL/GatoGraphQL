@@ -21,4 +21,10 @@ class HookNames
     public final const FORBID_ACCESS = __CLASS__ . ':forbid-access';
 
     public final const EXECUTE_SETTINGS_PAGE_FUNCTIONALITY = __CLASS__ . ':execute-settings-page-functionality';
+
+    /**
+     * The groups of sections down the side of a Settings tab, each under
+     * its title: list<array{title:string,modules:string[]}>
+     */
+    public final const SETTINGS_NAV_GROUPS = __CLASS__ . ':settings-nav-groups';
 }
