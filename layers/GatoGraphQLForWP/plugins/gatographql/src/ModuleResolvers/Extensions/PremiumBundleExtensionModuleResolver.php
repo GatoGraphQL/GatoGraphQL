@@ -22,6 +22,7 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
     public const POLYLANG = Plugin::NAMESPACE . '\\bundle-extensions\\polylang';
     public const TRANSLATION = Plugin::NAMESPACE . '\\bundle-extensions\\translation';
     public const WOOCOMMERCE = Plugin::NAMESPACE . '\\bundle-extensions\\woocommerce';
+    public const WPML = Plugin::NAMESPACE . '\\bundle-extensions\\wpml';
 
     /**
      * @return string[]
@@ -42,6 +43,7 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
             self::POLYLANG,
             self::TRANSLATION,
             self::WOOCOMMERCE,
+            self::WPML,
         ];
     }
 
@@ -58,6 +60,7 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
             self::POLYLANG => \__('Polylang', 'gatographql'),
             self::TRANSLATION => \__('Translation', 'gatographql'),
             self::WOOCOMMERCE => \__('WooCommerce', 'gatographql'),
+            self::WPML => \__('WPML', 'gatographql'),
             default => $module,
         };
     }
@@ -75,6 +78,7 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
             self::POLYLANG => \__('Integration with plugin "Polylang", adding fields to the schema to fetch multilingual data.', 'gatographql'),
             self::TRANSLATION => \__('Translate content to multiple languages using the service provider of your choice, among ChatGPT, Claude, Gemini, DeepSeek, Mistral AI, OpenRouter, self-hosted LLM (eg: via Ollama), DeepL, and Google Translate.', 'gatographql'),
             self::WOOCOMMERCE => \__('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
+            self::WPML => \__('Integration with plugin "WPML", adding fields to the schema to fetch multilingual data.', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -147,6 +151,9 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
             ],
             self::WOOCOMMERCE => [
                 PremiumExtensionModuleResolver::WOOCOMMERCE,
+            ],
+            self::WPML => [
+                PremiumExtensionModuleResolver::WPML,
             ],
             default => [],
         };

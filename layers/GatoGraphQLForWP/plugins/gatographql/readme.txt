@@ -82,6 +82,8 @@ The available premium extensions are:
 
 [WooCommerce](https://gatographql.com/extensions/woocommerce): Integration with WooCommerce, to fetch and mutate product data.
 
+[WPML](https://gatographql.com/extensions/wpml): Integration with the WPML plugin, adding fields and filters to select the language when fetching data on a multilingual site, and mutations to translate it.
+
 == Built with Gato GraphQL ==
 
 All the plugins by [Gato Plugins](https://gatoplugins.com) use Gato GraphQL under the hook.
