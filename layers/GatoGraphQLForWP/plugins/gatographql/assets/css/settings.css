@@ -144,11 +144,25 @@
     }
 }
 
-/* Primary tabs (the Tabs of gato-ui.css): on one line, the ones that do not fit go under "More" */
+/* Primary tabs (the Tabs of gato-ui.css): on one line, the ones that do not fit go under "More",
+   on a strip drawn as the cards are. Each tab fills the strip's height, so a hovered tab is shaded
+   from its top edge to its bottom one, and the line of the active tab sits on the bottom edge */
 .gato-settings .nav-tab-wrapper.gato-tabs {
     flex-wrap: nowrap;
+    align-items: stretch;
     position: relative;
     z-index: 21;
+    padding: 0 8px;
+    background-color: var(--gato-surface);
+    border: var(--gato-border-width) solid var(--gato-border);
+    border-radius: var(--gato-radius);
+}
+.gato-settings .gato-tabs > a.nav-tab,
+.gato-settings .gato-tabs__more-button {
+    margin: 0;
+    padding: 16px 14px calc(16px - var(--gato-tab-indicator-width));
+    border-radius: 0;
+    background-clip: border-box;
 }
 .gato-settings.has-js .nav-tab-wrapper.gato-tabs {
     overflow: visible;
