@@ -217,6 +217,12 @@
 }
 
 /* Secondary tabs: a side nav, its tabs in groups */
+/* The panel of each primary tab is a WordPress .wrap, which leaves margins on the sides: the body
+   lines up with the edges of the strip of tabs above it instead */
+.gato-settings .gatographql-tabpanel.vertical-tabs {
+    margin-left: 0;
+    margin-right: 0;
+}
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container {
     gap: 24px;
     align-items: flex-start;
@@ -281,6 +287,7 @@
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-content {
     flex: 1 1 0;
     min-width: 0;
+    max-width: none;
 }
 
 /* A module's settings */
