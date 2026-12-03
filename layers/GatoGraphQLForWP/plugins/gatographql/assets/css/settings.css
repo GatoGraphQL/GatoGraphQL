@@ -146,16 +146,27 @@
 
 /* Primary tabs (the Tabs of gato-ui.css): on one line, the ones that do not fit go under "More",
    on a strip drawn as the cards are. Each tab fills the strip's height, so a hovered tab is shaded
-   from its top edge to its bottom one, and the line of the active tab sits on the bottom edge */
+   from its top edge to its bottom one, and the line of the active tab sits on the bottom edge.
+   The strip and the side nav take a tint of the accent color, so they read apart from the white cards */
+.gato-settings {
+    --gato-nav-surface: color-mix(in srgb, var(--gato-accent) 5%, #fff);
+    --gato-nav-border: color-mix(in srgb, var(--gato-accent) 22%, #fff);
+    --gato-nav-hover: color-mix(in srgb, var(--gato-accent) 10%, #fff);
+    --gato-nav-active: color-mix(in srgb, var(--gato-accent) 14%, #fff);
+}
 .gato-settings .nav-tab-wrapper.gato-tabs {
     flex-wrap: nowrap;
     align-items: stretch;
     position: relative;
     z-index: 21;
     padding: 0 8px;
-    background-color: var(--gato-surface);
-    border: var(--gato-border-width) solid var(--gato-border);
+    background-color: var(--gato-nav-surface);
+    border: var(--gato-border-width) solid var(--gato-nav-border);
     border-radius: var(--gato-radius);
+}
+.gato-settings .nav-tab-wrapper.gato-tabs > a.nav-tab:not(.nav-tab-active):hover,
+.gato-settings .nav-tab-wrapper.gato-tabs .gato-tabs__more-button:not(.is-active):hover {
+    background-color: var(--gato-nav-hover);
 }
 .gato-settings .gato-tabs > a.nav-tab,
 .gato-settings .gato-tabs__more-button {
@@ -234,8 +245,8 @@
     gap: 2px;
     flex: 0 0 210px;
     box-sizing: border-box;
-    background: var(--gato-surface);
-    border: var(--gato-border-width) solid var(--gato-border);
+    background: var(--gato-nav-surface);
+    border: var(--gato-border-width) solid var(--gato-nav-border);
     border-radius: var(--gato-radius);
     overflow: auto;
     padding: 6px;
@@ -273,11 +284,11 @@
     line-height: 1.4;
 }
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab:hover {
-    background-color: var(--gato-surface-alt);
+    background-color: var(--gato-nav-hover);
 }
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab-active,
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab-active:hover {
-    background-color: var(--gato-accent-soft);
+    background-color: var(--gato-nav-active);
     color: var(--gato-tab-text-active);
     font-weight: 600;
     box-shadow: none;
