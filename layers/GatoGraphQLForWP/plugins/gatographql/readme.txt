@@ -251,6 +251,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)
+* Improved - The Settings screen shows one section at a time, picked from the list down its side, keeps <strong>Save all changes</strong> at the top as you scroll, and sums up each long list of entries in one line, which <strong>Customize</strong> opens (#3479)
 
 = 21.0.0 =
 * Breaking changes - Field <code>_urlToCustomPostID</code> returns <code>null</code> for a post the user may not see, such as a draft or a private post, instead of its ID, so a query that needs the ID of such a post must run as a user who can read it (#3469)

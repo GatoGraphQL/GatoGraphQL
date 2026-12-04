@@ -9,6 +9,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 ### Improvements
 
 - Tested up to WordPress 7.2 (#3476)
+- The Settings screen shows one section at a time, picked from the list down its side, keeps **Save all changes** at the top as you scroll, and sums up each long list of entries in one line, which **Customize** opens (#3479)
 
 ## 21.0.0 - 24/11/2026
 

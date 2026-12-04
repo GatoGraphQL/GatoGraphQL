@@ -14,12 +14,42 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-end;
+    gap: 12px 16px;
     margin-bottom: 8px;
 }
 .gato-settings__top h1 {
     padding-bottom: 4px;
+    margin-right: auto;
+}
+/* The top of the page, with the Save button, stays in view as the page scrolls */
+@media (min-width: 783px) {
+    .gato-settings.has-save-all .gato-settings__top {
+        position: sticky;
+        top: var(--wp-admin--admin-bar--height, 32px);
+        z-index: 25;
+        background: #f0f0f1;
+        padding: 6px 0;
+        margin-bottom: 2px;
+    }
+}
+
+/* Save all changes, at the top of the page */
+.gato-savebar.gato-savebar--top {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    flex-wrap: nowrap;
+    gap: 12px;
+    max-width: 100%;
+}
+.gato-savebar--top .gato-savebar__status {
+    max-width: 420px;
+    text-align: right;
 }
 
 /* Search all settings */
@@ -114,11 +144,36 @@
     }
 }
 
-/* Primary tabs (the Tabs of gato-ui.css): on one line, the ones that do not fit go under "More" */
+/* Primary tabs (the Tabs of gato-ui.css): on one line, the ones that do not fit go under "More",
+   on a strip drawn as the cards are. Each tab fills the strip's height, so a hovered tab is shaded
+   from its top edge to its bottom one, and the line of the active tab sits on the bottom edge.
+   The strip and the side nav take a tint of the accent color, so they read apart from the white cards */
+.gato-settings {
+    --gato-nav-surface: color-mix(in srgb, var(--gato-accent) 5%, #fff);
+    --gato-nav-border: color-mix(in srgb, var(--gato-accent) 22%, #fff);
+    --gato-nav-hover: color-mix(in srgb, var(--gato-accent) 10%, #fff);
+    --gato-nav-active: color-mix(in srgb, var(--gato-accent) 14%, #fff);
+}
 .gato-settings .nav-tab-wrapper.gato-tabs {
     flex-wrap: nowrap;
+    align-items: stretch;
     position: relative;
     z-index: 21;
+    padding: 0 8px;
+    background-color: var(--gato-nav-surface);
+    border: var(--gato-border-width) solid var(--gato-nav-border);
+    border-radius: var(--gato-radius);
+}
+.gato-settings .nav-tab-wrapper.gato-tabs > a.nav-tab:not(.nav-tab-active):hover,
+.gato-settings .nav-tab-wrapper.gato-tabs .gato-tabs__more-button:not(.is-active):hover {
+    background-color: var(--gato-nav-hover);
+}
+.gato-settings .gato-tabs > a.nav-tab,
+.gato-settings .gato-tabs__more-button {
+    margin: 0;
+    padding: 16px 14px calc(16px - var(--gato-tab-indicator-width));
+    border-radius: 0;
+    background-clip: border-box;
 }
 .gato-settings.has-js .nav-tab-wrapper.gato-tabs {
     overflow: visible;
@@ -172,62 +227,86 @@
     box-shadow: inset 3px 0 0 var(--gato-accent);
 }
 
-/* Secondary tabs: a side nav */
+/* Secondary tabs: a side nav, its tabs in groups */
+/* The panel of each primary tab is a WordPress .wrap, which leaves margins on the sides: the body
+   lines up with the edges of the strip of tabs above it instead */
+.gato-settings .gatographql-tabpanel.vertical-tabs {
+    margin-left: 0;
+    margin-right: 0;
+}
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container {
     gap: 24px;
     align-items: flex-start;
     padding-top: 16px;
 }
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav {
-    background: var(--gato-surface);
-    border: var(--gato-border-width) solid var(--gato-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 0 0 210px;
+    box-sizing: border-box;
+    background: var(--gato-nav-surface);
+    border: var(--gato-border-width) solid var(--gato-nav-border);
     border-radius: var(--gato-radius);
     overflow: auto;
-    padding: 0;
+    padding: 6px;
     margin: 0;
     position: sticky;
-    top: 44px;
+    top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--gato-settings-top-height, 0px) + 12px);
+    max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - var(--gato-settings-top-height, 0px) - 24px);
+}
+.gato-sidenav__group {
+    display: block;
+    padding: 14px 10px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gato-text-muted);
+}
+.gato-sidenav__group:first-child {
+    padding-top: 6px;
 }
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding: 9px 12px;
+    padding: 8px 10px;
     margin: 0;
     border: 0;
-    border-bottom: var(--gato-border-width) solid var(--gato-border-subtle);
+    border-radius: var(--gato-radius-inner);
     background: transparent;
     color: #2c3338;
     font-size: var(--gato-font-size-sm);
     font-weight: 400;
     line-height: 1.4;
 }
-.gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab:last-child {
-    border-bottom: 0;
-}
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab:hover {
-    background-color: var(--gato-surface-alt);
+    background-color: var(--gato-nav-hover);
 }
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab-active,
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav > a.nav-tab-active:hover {
-    background-color: var(--gato-accent-soft);
-    color: var(--gato-text);
+    background-color: var(--gato-nav-active);
+    color: var(--gato-tab-text-active);
     font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--gato-accent);
+    box-shadow: none;
 }
 
 /* The sections fill the width beside the side nav, whatever their content, so that opening a help panel does not widen them */
 .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-content {
     flex: 1 1 0;
     min-width: 0;
+    max-width: none;
 }
 
 /* A module's settings */
 .gato-module {
     min-width: 0;
-    /* Once its tab down the side scrolls to it (WordPress already leaves room for the admin bar) */
-    scroll-margin-top: 16px;
+}
+.gato-settings .gato-module__title:focus {
+    outline: none;
 }
 .gato-settings .gato-module__title {
     display: flex;
@@ -243,6 +322,10 @@
 }
 .gato-settings .gato-module + .gato-module {
     margin-top: var(--gato-section-gap);
+}
+/* With the tabs down the side, the section shown is the only one */
+.gato-settings .gato-module[hidden] + .gato-module {
+    margin-top: 0;
 }
 
 /* A setting */
@@ -339,6 +422,30 @@
     display: block;
 }
 
+/* A grid with a summary: what its entries are set to, and the button to customize them */
+.gato-grid-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    background: var(--gato-surface-alt);
+    border: var(--gato-border-width) solid var(--gato-border-subtle);
+    border-radius: var(--gato-radius-inner);
+}
+.gato-grid-summary__text {
+    font-size: var(--gato-font-size-sm);
+    min-width: 0;
+}
+.gato-ui .gato-grid-summary__toggle.button {
+    margin: 0;
+    background: var(--gato-surface);
+}
+.gato-grid-field__entries > * + * {
+    margin-top: 8px;
+}
+
 /* Per-tab Save buttons: replaced by the bar, when there is JavaScript */
 .gato-settings .gato-settings-form .submit {
     padding: 0;
@@ -360,8 +467,16 @@
     }
     .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-wrapper.gato-sidenav {
         position: static;
+        flex-basis: auto;
         width: 100%;
         max-height: none;
+    }
+    .gato-savebar.gato-savebar--top {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .gato-savebar--top .gato-savebar__status {
+        text-align: left;
     }
     .gato-settings .gatographql-tabpanel.vertical-tabs > .nav-tab-container > .nav-tab-content {
         max-width: 100%;
