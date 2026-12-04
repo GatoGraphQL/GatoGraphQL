@@ -103,6 +103,7 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
             self::POLYLANG => $imagePathURL . '/polylang.webp',
             self::TRANSLATION => $imagePathURL . '/translation.svg',
             self::WOOCOMMERCE => $imagePathURL . '/woocommerce.svg',
+            self::WPML => $imagePathURL . '/wpml.svg',
             default => parent::getLogoURL($module),
         };
     }
