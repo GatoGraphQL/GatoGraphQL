@@ -12,6 +12,7 @@ use function array_values;
 use function basename;
 use function file_get_contents;
 use function glob;
+use function is_dir;
 use function preg_match;
 use function preg_match_all;
 use function usort;
@@ -33,6 +34,10 @@ class AboutPageReleaseNotesTest extends TestCase
     /**
      * The current version, linked from the card at the top of the tab,
      * is the version of the plugin, and the newest of the release notes.
+     *
+     * Right after a release, `master` holds the next `-dev` version, whose
+     * release notes only exist in its `versions/*` branch: there, the About
+     * page keeps showing the version just released.
      */
     public function testTheCurrentReleaseIsThePluginsVersion(): void
     {
@@ -46,10 +51,13 @@ class AboutPageReleaseNotesTest extends TestCase
         $this->assertSame($numberMatches[1], $linkMatches[1], 'The current version and the release notes it links differ.');
 
         $plugin = (string) file_get_contents(self::PLUGIN_DIR . '/gatographql.php');
-        if (preg_match('#^Version:\s*(\d+\.\d+)\.#m', $plugin, $versionMatches) !== 1) {
+        if (preg_match('#^Version:\s*(\d+\.\d+)\.\d+(-dev)?#m', $plugin, $versionMatches) !== 1) {
             $this->fail('The plugin declares no version.');
         }
-        $this->assertSame($versionMatches[1], $numberMatches[1], 'The About page does not show the version of the plugin as the current one.');
+        $isUnopenedDevVersion = ($versionMatches[2] ?? '') !== '' && !is_dir(self::RELEASE_NOTES_DIR . '/' . $versionMatches[1]);
+        if (!$isUnopenedDevVersion) {
+            $this->assertSame($versionMatches[1], $numberMatches[1], 'The About page does not show the version of the plugin as the current one.');
+        }
 
         $releaseNotesVersions = $this->getReleaseNotesVersions();
         $this->assertSame($releaseNotesVersions[0], $numberMatches[1], 'The current version is not the newest of the release notes.');
