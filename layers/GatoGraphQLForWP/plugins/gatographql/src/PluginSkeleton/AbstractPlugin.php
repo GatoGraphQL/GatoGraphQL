@@ -19,6 +19,7 @@ use PoP\Root\Helpers\ScopingHelpers;
 use PoP\Root\Module\ModuleInterface;
 
 use function add_action;
+use function delete_option;
 use function get_option;
 use function flush_rewrite_rules;
 
@@ -429,6 +430,12 @@ abstract class AbstractPlugin implements PluginInterface
         $pluginVersions = get_option($option, []);
         unset($pluginVersions[$this->pluginBaseName]);
         \update_option($option, $pluginVersions, false);
+
+        /**
+         * Have the next request compare the versions in full, so that
+         * activating the plugin again is noticed whatever the hash says.
+         */
+        delete_option($optionNamespacer->namespaceOption(PluginOptions::PLUGIN_VERSIONS_FINGERPRINT));
     }
 
     /**

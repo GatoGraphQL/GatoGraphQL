@@ -45,6 +45,8 @@ use WP_Upgrader;
 
 use function __;
 use function add_action;
+use function delete_option;
+use function defined;
 use function delete_transient;
 use function do_action;
 use function error_log;
@@ -53,6 +55,9 @@ use function get_called_class;
 use function get_option;
 use function get_transient;
 use function is_admin;
+use function json_encode;
+use function ksort;
+use function md5;
 use function set_transient;
 use function sprintf;
 use function update_option;
@@ -358,6 +363,12 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
         $storedPluginVersions = get_option($option, []);
         unset($storedPluginVersions[$pluginBaseName]);
         update_option($option, $storedPluginVersions, false);
+
+        /**
+         * Have the next request compare the versions in full, so that
+         * activating the plugin again is noticed whatever the hash says.
+         */
+        delete_option($optionNamespacer->namespaceOption(PluginOptions::PLUGIN_VERSIONS_FINGERPRINT));
     }
 
     /**
@@ -757,6 +768,18 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
      * This is not an issue to register the main plugin, but it is for extensions,
      * since they need to ask if the main plugin exists (since AbstractExtension
      * is located there), and that can only be done in "plugins_loaded".
+     *
+     * The check runs on every request, and not only in wp-admin. A site may
+     * be updated through WP-CLI (`wp plugin update`, or `wp plugin install
+     * --force`), or by WordPress itself in the background, from WP-Cron, and
+     * nobody might open wp-admin for a long while afterwards. Until the update
+     * is noticed, the plugin does not install the setup data of the new
+     * version, so the site keeps running with the previous version's data
+     * (eg: the persisted queries that an extension ships and updates).
+     *
+     * Checking costs no query while nothing has changed: the plugin compares
+     * a hash of the versions with an autoloaded option, and reads the stored
+     * versions only when the two differ.
      */
     protected function handleNewActivations(): void
     {
@@ -769,13 +792,20 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
             function (string $pluginAppGraphQLServerName): void {
                 if (
                     $pluginAppGraphQLServerName === PluginAppGraphQLServerNames::INTERNAL
-                    || !is_admin()
                     || $this->initializationException !== null
                 ) {
                     return;
                 }
 
                 $registeredExtensionBaseNameInstances = PluginApp::getExtensionManager()->getExtensions();
+
+                /**
+                 * The flags below are set by actions taken in wp-admin or
+                 * through WP-CLI (activating a license, or a plugin or theme
+                 * the plugin depends on). Reading them costs a query each, so
+                 * the plugin does not read them on the front end.
+                 */
+                $checkStatusChangeFlags = is_admin() || $this->isWPCLI();
 
                 /**
                  * Check if there's a flag to flush the rewrite rules.
@@ -788,7 +818,7 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                  * @see layers/GatoGraphQLForWP/plugins/gatographql/src/Marketplace/LicenseValidationService.php `activateDeactivateValidateGatoGraphQLCommercialExtensions`
                  */
                 $userSettingsManager = $this->getUserSettingsManager();
-                $justActivatedLicenseExtensionNames = $userSettingsManager->getJustActivatedLicenseTransientExtensionNames();
+                $justActivatedLicenseExtensionNames = $checkStatusChangeFlags ? $userSettingsManager->getJustActivatedLicenseTransientExtensionNames() : null;
                 if ($justActivatedLicenseExtensionNames !== null && $justActivatedLicenseExtensionNames !== []) {
                     $userSettingsManager->removeJustActivatedLicenseTransient();
                     $this->enqueueFlushRewriteRules();
@@ -821,7 +851,7 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                     );
                 }
 
-                $pluginFilesOrThemeSlugsWithStatusChange = $userSettingsManager->getPluginOrThemeStatusChangeTransient();
+                $pluginFilesOrThemeSlugsWithStatusChange = $checkStatusChangeFlags ? $userSettingsManager->getPluginOrThemeStatusChangeTransient() : null;
                 if ($pluginFilesOrThemeSlugsWithStatusChange !== null && $pluginFilesOrThemeSlugsWithStatusChange !== []) {
                     $userSettingsManager->removePluginOrThemeStatusChangeTransient();
 
@@ -848,6 +878,12 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                 }
 
                 $optionNamespacer = OptionNamespacerFacade::getInstance();
+                $fingerprintOption = $optionNamespacer->namespaceOption(PluginOptions::PLUGIN_VERSIONS_FINGERPRINT);
+                $pluginVersionsFingerprint = $this->getPluginVersionsFingerprint($registeredExtensionBaseNameInstances);
+                if (get_option($fingerprintOption) === $pluginVersionsFingerprint) {
+                    return;
+                }
+
                 $option = $optionNamespacer->namespaceOption(PluginOptions::PLUGIN_VERSIONS);
                 $storedPluginVersions = get_option($option, []);
 
@@ -873,8 +909,23 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                     && $justActivatedExtensions === []
                     && $justUpdatedExtensions === []
                 ) {
+                    update_option($fingerprintOption, $pluginVersionsFingerprint, true);
                     return;
                 }
+
+                /**
+                 * Out of wp-admin, many requests may arrive together right
+                 * after an update, and all of them would find the versions
+                 * behind. Only one of them must purge the container and
+                 * install the setup data: the others leave it to that one.
+                 * If it fails, the lock expires and a later request tries
+                 * again, as the versions were not recorded.
+                 */
+                $lockTransientName = $optionNamespacer->namespaceOption('handling-new-activations');
+                if (get_transient($lockTransientName) !== false) {
+                    return;
+                }
+                set_transient($lockTransientName, true, 60);
 
                 $previousPluginVersions = $storedPluginVersions;
 
@@ -902,6 +953,9 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                         $justActivatedExtensions,
                         $justUpdatedExtensions,
                         $option,
+                        $fingerprintOption,
+                        $pluginVersionsFingerprint,
+                        $lockTransientName,
                     ): void {
                         if (
                             $pluginAppGraphQLServerName === PluginAppGraphQLServerNames::INTERNAL
@@ -921,6 +975,8 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
                          * @see https://github.com/GatoGraphQL/GatoGraphQL/issues/2631
                          */
                         update_option($option, $storedPluginVersions, false);
+                        update_option($fingerprintOption, $pluginVersionsFingerprint, true);
+                        delete_transient($lockTransientName);
 
                         if ($isMainPluginJustActivated) {
                             $this->pluginJustActivated();
@@ -941,6 +997,29 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
             },
             PluginLifecyclePriorities::HANDLE_NEW_ACTIVATIONS
         );
+    }
+
+    /**
+     * A hash of the versions of the plugin and of the extensions loaded
+     * on this request, to compare with the one stored the last time.
+     *
+     * @param array<string,ExtensionInterface> $registeredExtensionBaseNameInstances
+     */
+    protected function getPluginVersionsFingerprint(array $registeredExtensionBaseNameInstances): string
+    {
+        $pluginVersions = [
+            $this->pluginBaseName => $this->getPluginVersionWithCommitHash(),
+        ];
+        foreach ($registeredExtensionBaseNameInstances as $extensionBaseName => $extensionInstance) {
+            $pluginVersions[$extensionBaseName] = $extensionInstance->getPluginVersionWithCommitHash();
+        }
+        ksort($pluginVersions);
+        return md5((string) json_encode($pluginVersions));
+    }
+
+    protected function isWPCLI(): bool
+    {
+        return defined('WP_CLI') && WP_CLI;
     }
 
     protected function enqueueFlushRewriteRules(): void
