@@ -10,6 +10,7 @@ use GatoGraphQL\GatoGraphQL\Constants\HTMLCodes;
 use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 use GatoGraphQL\GatoGraphQL\Facades\Registries\ModuleRegistryFacade;
 use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFacade;
+use GatoGraphQL\GatoGraphQL\Facades\Settings\OptionNamespacerFacade;
 use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginGeneralSettingsFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\AbstractMainPlugin;
@@ -24,7 +25,11 @@ use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 use PoP\Root\Module\ModuleInterface;
 
 use function add_action;
+use function delete_transient;
+use function get_transient;
 use function is_admin;
+use function set_transient;
+use function wp_doing_ajax;
 
 class Plugin extends AbstractMainPlugin
 {
@@ -47,7 +52,7 @@ class Plugin extends AbstractMainPlugin
 
         // Do not execute when doing Ajax, since we can't show the one-time
         // admin notice to the user then
-        if (\wp_doing_ajax()) {
+        if (wp_doing_ajax()) {
             return;
         }
 
@@ -68,7 +73,40 @@ class Plugin extends AbstractMainPlugin
         if ($currentMinorReleaseVersion === $previousMinorReleaseVersion) {
             return;
         }
-        // All checks passed, show the release notes
+        /**
+         * All checks passed, show the release notes.
+         *
+         * When the update is noticed out of wp-admin (eg: after updating
+         * through WP-CLI, or in the background from WP-Cron), the notice
+         * could not be seen, so the plugin keeps it for the next time
+         * someone opens wp-admin.
+         */
+        if (!is_admin()) {
+            set_transient($this->getReleaseNotesAdminNoticePendingTransientName(), true, MONTH_IN_SECONDS);
+            return;
+        }
+        $this->showReleaseNotesInAdminNotice();
+    }
+
+    protected function getReleaseNotesAdminNoticePendingTransientName(): string
+    {
+        return OptionNamespacerFacade::getInstance()->namespaceOption('release-notes-admin-notice-pending');
+    }
+
+    /**
+     * Show the release notes kept from an update that the plugin noticed
+     * out of wp-admin.
+     */
+    protected function maybeShowPendingReleaseNotesInAdminNotice(): void
+    {
+        if (!is_admin() || wp_doing_ajax()) {
+            return;
+        }
+        $transientName = $this->getReleaseNotesAdminNoticePendingTransientName();
+        if (get_transient($transientName) === false) {
+            return;
+        }
+        delete_transient($transientName);
         $this->showReleaseNotesInAdminNotice();
     }
 
@@ -236,6 +274,8 @@ class Plugin extends AbstractMainPlugin
             'enqueue_block_editor_assets',
             $this->enqueueImageWidthsAssets(...)
         );
+
+        $this->maybeShowPendingReleaseNotesInAdminNotice();
 
         /**
          * Expose the (configurable) Gato GraphQL website URL to JS, so the

@@ -156,11 +156,19 @@ abstract class AbstractMarketplaceProviderCommercialPluginUpdaterService extends
 
     /**
      * Fetch the update info from the remote server running the Marketplace provider's plugin.
+     *
+     * @param int|null $notFetchedBefore Timestamp of WordPress' latest check for plugin updates: a response cached before it is stale, so the store is asked again. With `null`, any cached response is fresh
      */
-    protected function requestPluginDataFromServer(CommercialPluginUpdatedPluginData $pluginData): object|bool
-    {
+    protected function requestPluginDataFromServer(
+        CommercialPluginUpdatedPluginData $pluginData,
+        ?int $notFetchedBefore = null,
+    ): object|bool {
         $remote = get_transient($pluginData->cacheKey);
-        if ($remote !== false && $this->cacheAllowed) {
+        if (
+            $remote !== false
+            && $this->cacheAllowed
+            && !$this->isCachedPluginDataStale($pluginData, $notFetchedBefore)
+        ) {
             if ($remote === 'error') {
                 return false;
             }
@@ -176,7 +184,7 @@ abstract class AbstractMarketplaceProviderCommercialPluginUpdaterService extends
             || wp_remote_retrieve_response_code($remote) !== 200
             || empty(wp_remote_retrieve_body($remote))
         ) {
-            set_transient($pluginData->cacheKey, 'error', MINUTE_IN_SECONDS * 10);
+            $this->cachePluginData($pluginData, 'error', MINUTE_IN_SECONDS * 10);
             return false;
         }
 
@@ -185,9 +193,41 @@ abstract class AbstractMarketplaceProviderCommercialPluginUpdaterService extends
         // Allow the Marketplace provider to adapt the payload
         $payload = $this->maybeAdaptPayload($payload);
 
-        set_transient($pluginData->cacheKey, $payload, DAY_IN_SECONDS);
+        $this->cachePluginData($pluginData, $payload, DAY_IN_SECONDS);
         $decoded = json_decode($payload);
         return is_object($decoded) ? $decoded : false;
+    }
+
+    /**
+     * A response is stale when the store sent it before WordPress' latest
+     * check for plugin updates. So, every time WordPress checks for updates
+     * (on its own schedule, or when the admin clicks "Check again"), the
+     * plugin asks the store for the latest version too, and doesn't keep
+     * showing a version that the store has since replaced.
+     */
+    protected function isCachedPluginDataStale(
+        CommercialPluginUpdatedPluginData $pluginData,
+        ?int $notFetchedBefore,
+    ): bool {
+        if ($notFetchedBefore === null) {
+            return false;
+        }
+        $fetchedAt = get_transient($this->getFetchedAtCacheKey($pluginData));
+        return !is_numeric($fetchedAt) || (int) $fetchedAt < $notFetchedBefore;
+    }
+
+    protected function cachePluginData(
+        CommercialPluginUpdatedPluginData $pluginData,
+        string $payload,
+        int $expiration,
+    ): void {
+        set_transient($pluginData->cacheKey, $payload, $expiration);
+        set_transient($this->getFetchedAtCacheKey($pluginData), time(), $expiration);
+    }
+
+    protected function getFetchedAtCacheKey(CommercialPluginUpdatedPluginData $pluginData): string
+    {
+        return $pluginData->cacheKey . '-fetched-at';
     }
 
     protected function maybeAdaptPayload(string $payload): string
@@ -237,7 +277,12 @@ abstract class AbstractMarketplaceProviderCommercialPluginUpdaterService extends
                 'compatibility' => new stdClass(),
             );
 
-            $remote = $this->requestPluginDataFromServer($pluginData);
+            $remote = $this->requestPluginDataFromServer(
+                $pluginData,
+                isset($transient->last_checked) && is_numeric($transient->last_checked)
+                    ? (int) $transient->last_checked
+                    : null,
+            );
 
             if (
                 $remote && ($remote->success ?? null) && !empty($remote->update)
@@ -297,6 +342,7 @@ abstract class AbstractMarketplaceProviderCommercialPluginUpdaterService extends
                     continue;
                 }
                 delete_transient($pluginData->cacheKey);
+                delete_transient($this->getFetchedAtCacheKey($pluginData));
                 break;
             }
         }

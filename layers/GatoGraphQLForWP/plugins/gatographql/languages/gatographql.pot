@@ -9634,12 +9634,12 @@ msgstr ""
 msgid "Documentation on using the Gato GraphQL"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:135
+#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:173
 #, php-format
 msgid "Plugin <strong>Gato GraphQL</strong> has been updated to version <code>%s</code>. <strong><a href=\"%s\" class=\"%s\">Check out what's new</a></strong> | <a href=\"%s\">Disable this admin notice in the Settings</a>"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:300
+#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:340
 msgid "Go PRO"
 msgstr ""
 
@@ -9704,11 +9704,11 @@ msgstr ""
 msgid "Gato GraphQL PRO"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1490
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1569
 msgid "<p><em>(This message is visible only by the admin.)</em></p>"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1492
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1571
 #, php-format
 msgid "<p>Something went wrong initializing plugin <strong>%s</strong> (so it has not been loaded):</p><code>%s</code><p>Stack trace:</p><pre>%s</pre>"
 msgstr ""
