@@ -20,6 +20,18 @@ class PluginOptions
      */
     public final const PLUGIN_VERSIONS = 'plugin-versions';
     /**
+     * A hash of the versions the plugin and its extensions had the last
+     * time the plugin compared them with the stored ones.
+     *
+     * The plugin checks for an update on every request, wp-admin or not,
+     * so that an update made through WP-CLI, or by WordPress in the
+     * background, installs its setup data without waiting for someone to
+     * open wp-admin. This short value is autoloaded, so that checking costs
+     * no query while nothing has changed, and the plugin reads the full
+     * list of versions (which is not autoloaded) only when the hash differs.
+     */
+    public final const PLUGIN_VERSIONS_FINGERPRINT = 'plugin-versions-fingerprint';
+    /**
      * Store what the plugin has installed on the site, and everything
      * needed to remove it again.
      *

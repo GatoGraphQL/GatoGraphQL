@@ -247,6 +247,9 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 
 == Changelog ==
 
+= 21.2.0 =
+* Fixed - After an update through WP-CLI (such as <code>wp plugin update</code> or <code>wp plugin install --force</code>), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
+
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)
 * Improved - The Settings screen shows one section at a time, picked from the list down its side, keeps <strong>Save all changes</strong> at the top as you scroll, and sums up each long list of entries in one line, which <strong>Customize</strong> opens (#3479)
