@@ -44,10 +44,10 @@
 
 <div class="gato-card gato-about__current-release">
 <div class="gato-about__current-release-version">
-<span class="gato-about__current-release-number">21.1</span>
+<span class="gato-about__current-release-number">21.2</span>
 <span class="gato-badge gato-badge--success">{current}</span>
 </div>
-<a class="button button-primary" href="../../release-notes/21.1/en.md">{read-release-notes-button}</a>
+<a class="button button-primary" href="../../release-notes/21.2/en.md">{read-release-notes-button}</a>
 </div>
 
 <p class="gato-about__intro">{release-notes-intro}</p>
@@ -56,6 +56,7 @@
 <div class="gato-about__version-group">
 <span class="gato-about__version-group-label">21.x</span>
 <div class="gato-about__version-list">
+<a href="../../release-notes/21.1/en.md">21.1</a>
 <a href="../../release-notes/21.0/en.md">21.0</a>
 </div>
 </div>
