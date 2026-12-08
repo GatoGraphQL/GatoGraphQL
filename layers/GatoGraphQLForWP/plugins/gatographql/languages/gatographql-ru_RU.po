@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Language: ru\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
@@ -11503,7 +11503,7 @@ msgstr ""
 msgid "Documentation on using the Gato GraphQL"
 msgstr "Документация по использованию Gato GraphQL"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:135
+#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:173
 #, php-format
 msgid ""
 "Plugin <strong>Gato GraphQL</strong> has been updated to version <code>%s</"
@@ -11514,7 +11514,7 @@ msgstr ""
 "<strong><a href=\"%s\" class=\"%s\">Посмотрите, что нового</a></strong> | <a "
 "href=\"%s\">Отключить это уведомление администратора в настройках</a>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:300
+#: GatoGraphQLForWP/plugins/gatographql/src/Plugin.php:340
 msgid "Go PRO"
 msgstr "Перейти на PRO"
 
@@ -11595,11 +11595,11 @@ msgstr "<strong>%s</strong>: %s."
 msgid "Gato GraphQL PRO"
 msgstr "Gato GraphQL PRO"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1490
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1569
 msgid "<p><em>(This message is visible only by the admin.)</em></p>"
 msgstr "<p><em>(Это сообщение видно только администратору.)</em></p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1492
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginSkeleton/AbstractMainPlugin.php:1571
 #, php-format
 msgid ""
 "<p>Something went wrong initializing plugin <strong>%s</strong> (so it has "
