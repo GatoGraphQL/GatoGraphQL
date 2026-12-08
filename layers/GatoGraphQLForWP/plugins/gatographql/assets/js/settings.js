@@ -216,16 +216,19 @@
 	}
 
 	/**
-	 * The tabs down the side of a primary tab: all its sections are shown,
-	 * one below the other. Clicking a tab scrolls to its section, and as
-	 * the page scrolls, the tab of the section that has reached the top of
-	 * the window becomes the active one.
+	 * The tabs down the side of a primary tab: the panel shows the
+	 * section of the active tab alone, and clicking a tab shows its own.
+	 * PHP prints the section the address names (or the first one) and
+	 * hides the others, so the page opens on it also without JavaScript,
+	 * where each tab is a link to the page opened on its section. All the
+	 * sections stay in the form, so saving submits the hidden ones too.
 	 */
 	function initSectionNav( page ) {
 		const navs = Array.from( page.querySelectorAll( '.gato-sidenav' ) ).map( ( wrapper ) => {
 			const links = Array.from( wrapper.querySelectorAll( ':scope > a.nav-tab[data-tab-target]' ) );
 			return {
 				panel: wrapper.closest( '#gatographql-primary-settings-nav-tab-content > .tab-content' ),
+				container: wrapper.parentElement,
 				links,
 				sections: links.map( ( link ) => document.querySelector( link.dataset.tabTarget ) ),
 			};
@@ -235,135 +238,125 @@
 		}
 
 		/**
-		 * The section gone to (by clicking its tab, or a search result)
-		 * stays active until the user scrolls, as a short section at the
-		 * bottom of the page may never reach the top of the window
+		 * The bottom of what stays on top of the page as it scrolls:
+		 * the admin bar, and the top of the page with the Save button
 		 */
-		let pinned = null;
-
-		const getShownNav = () => navs.find( ( nav ) => nav.panel.style.display !== 'none' );
-
-		const setActive = ( nav, index ) => {
-			nav.links.forEach( ( link, linkIndex ) => link.classList.toggle( 'nav-tab-active', linkIndex === index ) );
+		const getStickyBottom = () => {
+			const top = page.querySelector( '.gato-settings__top' );
+			if ( top && getComputedStyle( top ).position === 'sticky' ) {
+				return top.getBoundingClientRect().bottom;
+			}
+			const adminBar = document.getElementById( 'wpadminbar' );
+			return adminBar && getComputedStyle( adminBar ).position === 'fixed' ? adminBar.getBoundingClientRect().bottom : 0;
 		};
 
 		/**
-		 * The last section that has reached the top of the window (below
-		 * the admin bar), or the last one once the page cannot scroll
-		 * any further
+		 * The address opens the page on the section shown, as when
+		 * reloading it
 		 */
-		const TOP_LINE = 120;
-		const getMainIndex = ( nav ) => {
-			const lastIndex = nav.sections.length - 1;
-			if ( window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 ) {
-				return lastIndex;
+		const setAddress = ( nav, index ) => {
+			const url = new URL( window.location.href );
+			url.searchParams.set( 'category', nav.panel.id );
+			url.searchParams.set( 'module', nav.sections[ index ].id );
+			window.history.replaceState( window.history.state, '', url.toString() );
+		};
+
+		/**
+		 * The nav stays in view only within its container. When the
+		 * section shown is shorter than the admin menu, the menu makes the
+		 * page scroll, so the container reaches down to the menu's end.
+		 */
+		const adminMenu = document.getElementById( 'adminmenuwrap' );
+		const content = document.getElementById( 'wpbody-content' );
+		const fitContainers = () => {
+			navs.forEach( ( nav ) => nav.container.style.removeProperty( 'min-height' ) );
+			const nav = navs.find( ( candidate ) => candidate.container.offsetParent );
+			if ( ! nav || ! adminMenu || ! content ) {
+				return;
 			}
-			let index = 0;
-			nav.sections.forEach( ( section, sectionIndex ) => {
-				if ( section.getBoundingClientRect().top <= TOP_LINE ) {
-					index = sectionIndex;
-				}
+			const slack = adminMenu.getBoundingClientRect().bottom - content.getBoundingClientRect().bottom;
+			if ( slack > 0 ) {
+				nav.container.style.minHeight = ( nav.container.offsetHeight + slack ) + 'px';
+			}
+		};
+		let isFitPending = false;
+		const scheduleFit = () => {
+			if ( isFitPending ) {
+				return;
+			}
+			isFitPending = true;
+			window.requestAnimationFrame( () => {
+				isFitPending = false;
+				fitContainers();
 			} );
-			return index;
 		};
 
-		const update = () => {
-			const nav = getShownNav();
-			if ( ! nav ) {
-				return;
-			}
-			if ( pinned && pinned.nav === nav ) {
-				setActive( nav, pinned.index );
-				return;
-			}
-			pinned = null;
-			setActive( nav, getMainIndex( nav ) );
+		const show = ( nav, index ) => {
+			nav.links.forEach( ( link, linkIndex ) => link.classList.toggle( 'nav-tab-active', linkIndex === index ) );
+			nav.sections.forEach( ( section, sectionIndex ) => {
+				section.hidden = sectionIndex !== index;
+				// tabpanel.js shows the target of the tab clicked
+				section.style.removeProperty( 'display' );
+			} );
+			setAddress( nav, index );
+			scheduleFit();
 		};
 
-		let frame = 0;
-		const scheduleUpdate = () => {
-			if ( ! frame ) {
-				frame = window.requestAnimationFrame( () => {
-					frame = 0;
-					update();
-				} );
+		/**
+		 * Clicking a tab shows its section from its top, with the focus
+		 * on its title, for the keyboard and screen readers
+		 */
+		const goTo = ( nav, index ) => {
+			show( nav, index );
+			const top = nav.container.getBoundingClientRect().top;
+			const stickyBottom = getStickyBottom();
+			if ( top < stickyBottom ) {
+				window.scrollTo( { top: window.scrollY + top - stickyBottom - 12 } );
 			}
-		};
-
-		const goTo = ( nav, index, behavior ) => {
-			pinned = { nav, index };
-			setActive( nav, index );
-			nav.sections[ index ].scrollIntoView( { behavior, block: 'start' } );
+			const title = nav.sections[ index ].querySelector( '.gato-module__title' );
+			if ( title ) {
+				title.setAttribute( 'tabindex', '-1' );
+				title.focus( { preventScroll: true } );
+			}
 		};
 
 		navs.forEach( ( nav ) => nav.links.forEach( ( link, index ) => {
 			link.addEventListener( 'click', ( event ) => {
 				event.preventDefault();
-				goTo( nav, index, 'smooth' );
+				goTo( nav, index );
 			} );
 		} ) );
 
+		/**
+		 * A search result, or a change listed by the Save bar, shows
+		 * the section of its setting
+		 */
 		page.addEventListener( 'gato:go-to-section', ( event ) => {
 			const nav = navs.find( ( candidate ) => candidate.sections.includes( event.detail.section ) );
 			if ( nav ) {
-				pinned = { nav, index: nav.sections.indexOf( event.detail.section ) };
-				setActive( nav, pinned.index );
+				show( nav, nav.sections.indexOf( event.detail.section ) );
 			}
 		} );
 
-		/**
-		 * Captured, so that it comes before what the user does pins a
-		 * section again (eg: pressing Enter on a search result)
-		 */
-		const SCROLL_KEYS = [ 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ' ];
-		const unpin = ( event ) => {
-			if ( event.type === 'keydown' && ( ! SCROLL_KEYS.includes( event.key ) || event.target.closest( 'input, select, textarea, [contenteditable]' ) ) ) {
-				return;
-			}
-			// Dragging the scrollbar
-			if ( event.type === 'mousedown' && event.target !== document.documentElement ) {
-				return;
-			}
-			pinned = null;
-		};
-		[ 'wheel', 'touchmove', 'keydown', 'mousedown' ].forEach( ( type ) => {
-			window.addEventListener( type, unpin, { capture: true, passive: true } );
-		} );
-		window.addEventListener( 'scroll', scheduleUpdate, { passive: true } );
-		window.addEventListener( 'resize', scheduleUpdate );
 		page.querySelectorAll( ':scope > .nav-tab-container > .nav-tab-wrapper > a.nav-tab' ).forEach( ( tab ) => {
-			tab.addEventListener( 'click', scheduleUpdate );
+			tab.addEventListener( 'click', () => {
+				const nav = navs.find( ( candidate ) => '#' + candidate.panel.id === tab.getAttribute( 'href' ) );
+				if ( nav ) {
+					setAddress( nav, Math.max( 0, nav.links.findIndex( ( link ) => link.classList.contains( 'nav-tab-active' ) ) ) );
+				}
+				scheduleFit();
+			} );
 		} );
 
-		/**
-		 * The address names the section to open the page on. The first
-		 * one is already in view: going to it would only scroll the
-		 * notices above it out of sight (eg: the result of activating
-		 * a license)
-		 */
-		const requested = page.querySelector( '.gatographql-settings-section[data-module-requested]' );
-		const requestedNav = requested && navs.find( ( nav ) => nav.sections.includes( requested ) );
-		const requestedIndex = requestedNav ? requestedNav.sections.indexOf( requested ) : -1;
-		if ( requestedIndex > 0 && requestedNav === getShownNav() ) {
-			goTo( requestedNav, requestedIndex, 'auto' );
-			/**
-			 * Other scripts may still change what is above it as the page
-			 * loads (eg: a provider's model picker, once it gets its
-			 * models, or a notice), moving it away: go to it again, until
-			 * the user scrolls or goes elsewhere
-			 */
-			if ( window.ResizeObserver ) {
-				const observer = new ResizeObserver( () => {
-					if ( ! pinned || pinned.nav !== requestedNav || pinned.index !== requestedIndex ) {
-						observer.disconnect();
-						return;
-					}
-					requested.scrollIntoView( { block: 'start' } );
-				} );
-				observer.observe( document.body );
+		if ( typeof window.ResizeObserver === 'function' ) {
+			const observer = new window.ResizeObserver( scheduleFit );
+			navs.forEach( ( nav ) => nav.sections.forEach( ( section ) => observer.observe( section ) ) );
+			if ( adminMenu ) {
+				observer.observe( adminMenu );
 			}
 		}
-		update();
+		window.addEventListener( 'resize', scheduleFit );
+		scheduleFit();
 	}
 
 	/**
@@ -881,7 +874,73 @@
 					} );
 				} );
 			}
+			initGridSummary( grid, rows );
 		} );
+	}
+
+	/**
+	 * The option an entry of a grid has, by its label
+	 */
+	function getGridEntryOptionLabel( row ) {
+		const radio = row.querySelector( 'input[type=radio]:checked' );
+		if ( radio ) {
+			return radio.closest( 'label' ).textContent.trim();
+		}
+		const select = row.querySelector( 'select' );
+		return select && select.selectedOptions.length ? select.selectedOptions[ 0 ].textContent.trim() : '';
+	}
+
+	/**
+	 * What the entries of a grid are set to, in one line: each option
+	 * with how many entries have it, the most common first, or with the
+	 * names of its entries when there are only a few
+	 */
+	const GRID_SUMMARY_MAX_NAMES = 3;
+	function getGridSummary( rows ) {
+		const entriesByOption = new Map();
+		rows.forEach( ( row ) => {
+			const option = getGridEntryOptionLabel( row );
+			if ( ! entriesByOption.has( option ) ) {
+				entriesByOption.set( option, [] );
+			}
+			const label = row.querySelector( '.gato-grid__label-text' );
+			entriesByOption.get( option ).push( label ? label.textContent.trim() : '' );
+		} );
+		const options = Array.from( entriesByOption.entries() ).sort( ( a, b ) => b[ 1 ].length - a[ 1 ].length );
+		if ( options.length === 1 ) {
+			return format( l10n.gridSummaryAll, options[ 0 ][ 0 ], options[ 0 ][ 1 ].length );
+		}
+		return options.map( ( [ option, entries ], index ) => format(
+			l10n.gridSummaryEntry,
+			option,
+			index > 0 && entries.length <= GRID_SUMMARY_MAX_NAMES ? entries.join( ', ' ) : entries.length
+		) ).join( ' · ' );
+	}
+
+	/**
+	 * A grid with a summary shows what its entries are set to, and
+	 * its entries once the user clicks "Customize"
+	 */
+	function initGridSummary( grid, rows ) {
+		const summary = grid.querySelector( ':scope > [data-grid-summary]' );
+		if ( ! summary ) {
+			return;
+		}
+		const text = summary.querySelector( '.gato-grid-summary__text' );
+		const toggle = summary.querySelector( '.gato-grid-summary__toggle' );
+		const entries = document.getElementById( toggle.getAttribute( 'aria-controls' ) );
+		const setExpanded = ( isExpanded ) => {
+			entries.hidden = ! isExpanded;
+			toggle.setAttribute( 'aria-expanded', String( isExpanded ) );
+			toggle.textContent = isExpanded ? toggle.dataset.labelExpanded : toggle.dataset.labelCollapsed;
+		};
+		const update = () => {
+			text.textContent = getGridSummary( rows );
+		};
+		toggle.addEventListener( 'click', () => setExpanded( entries.hidden ) );
+		grid.addEventListener( 'change', update );
+		setExpanded( false );
+		update();
 	}
 
 	/**
@@ -1227,6 +1286,24 @@
 		}
 	}
 
+	/**
+	 * The side nav stays in view below the top of the page, which also
+	 * stays in view (with the Save button) on wide screens
+	 */
+	function initStickyTop( page ) {
+		const top = page.querySelector( '.gato-settings__top' );
+		if ( ! top || ! window.ResizeObserver ) {
+			return;
+		}
+		const update = () => {
+			const height = getComputedStyle( top ).position === 'sticky' ? top.offsetHeight : 0;
+			page.style.setProperty( '--gato-settings-top-height', height + 'px' );
+		};
+		new ResizeObserver( update ).observe( top );
+		window.addEventListener( 'resize', update );
+		update();
+	}
+
 	function init() {
 		const page = document.getElementById( 'gatographql-primary-settings' );
 		if ( ! page ) {
@@ -1249,6 +1326,7 @@
 		initSectionNav( page );
 		const moreTabs = initMoreTabs( page );
 		initSaveAll( page, moreTabs );
+		initStickyTop( page );
 		initEnterKey( page );
 	}
 

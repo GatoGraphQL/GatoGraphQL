@@ -26,6 +26,7 @@ use function add_query_arg;
 use function add_settings_error;
 use function admin_url;
 use function apply_filters;
+use function array_column;
 use function array_filter;
 use function array_map;
 use function array_merge;
@@ -105,6 +106,12 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
      * A grid with more entries than this can be filtered
      */
     public final const GRID_FILTER_MIN_ENTRIES = 12;
+
+    /**
+     * A grid with this many entries or more shows a one-line summary
+     * of its values, and its entries only once the user asks for them
+     */
+    public final const GRID_SUMMARY_MIN_ENTRIES = 4;
 
     /**
      * @var array<array<string,mixed>>
@@ -451,6 +458,11 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                         </label>
                         <div id="gato-search-results" class="gato-search__results" role="listbox" hidden></div>
                     </div>
+                    <?php
+                    if ($printSaveAllBar) {
+                        $this->printSaveAllBar();
+                    }
+                    ?>
                 </div>
                 <hr class="wp-header-end">
                 <?php settings_errors(); ?>
@@ -506,6 +518,10 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                             if ($categorySettingsItems === []) {
                                 continue;
                             }
+                            $navGroups = $printModuleSettingsWithTabs
+                                ? $this->getSettingsNavGroups($settingsCategory, $categorySettingsItems)
+                                : [['title' => null, 'items' => $categorySettingsItems]];
+                            $categorySettingsItems = array_merge(...array_column($navGroups, 'items'));
                             ?>
                             <div id="<?php echo esc_attr($settingsCategoryID) ?>" class="tab-content" style="<?php echo esc_attr($sectionStyle) ?>">
                             <?php
@@ -528,27 +544,34 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                                             <!-- Tabs -->
                                             <h2 class="nav-tab-wrapper gato-sidenav">
                                                 <?php
-                                                foreach ($categorySettingsItems as $item) {
-                                                    /**
-                                                     * Also add the tab to the URL, not because it is needed,
-                                                     * but because we can then "Open in new tab" and it will
-                                                     * be focused already on that item.
-                                                     */
-                                                    $settingsURL = sprintf(
-                                                        '%1$s&%2$s=%3$s&%4$s=%5$s',
-                                                        $url,
-                                                        RequestParams::CATEGORY,
-                                                        $settingsCategoryID,
-                                                        RequestParams::MODULE,
-                                                        $item['id']
-                                                    );
-                                                    ?>
+                                                foreach ($navGroups as $navGroup) {
+                                                    if ($navGroup['title'] !== null) {
+                                                        ?>
+                                                        <span class="gato-sidenav__group"><?php echo esc_html($navGroup['title']) ?></span>
+                                                        <?php
+                                                    }
+                                                    foreach ($navGroup['items'] as $item) {
+                                                        /**
+                                                         * The tab links to the address that opens the page
+                                                         * on its section: what the page does without
+                                                         * JavaScript, and "Open in new tab" does
+                                                         */
+                                                        $settingsURL = sprintf(
+                                                            '%1$s&%2$s=%3$s&%4$s=%5$s',
+                                                            $url,
+                                                            RequestParams::CATEGORY,
+                                                            $settingsCategoryID,
+                                                            RequestParams::MODULE,
+                                                            $item['id']
+                                                        );
+                                                        ?>
                                                         <a
                                                             data-tab-target="#<?php echo esc_attr($item['id']) ?>"
                                                             href="<?php echo esc_url($settingsURL) ?>"
                                                             class="nav-tab <?php echo esc_attr($item['id'] === $activeModuleID ? 'nav-tab-active' : '') ?>"
                                                         ><span class="gato-sidenav__label"><?php echo esc_html($item['name']) ?></span><span class="gato-dot" hidden></span></a>
-                                                    <?php
+                                                        <?php
+                                                    }
                                                 }
                                                 ?>
                                             </h2>
@@ -582,16 +605,19 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                                                         $this->printCategoryIntro($settingsCategoryID, $intro);
                                                     }
                                                     /**
-                                                     * All the sections are printed one below the other, and the
-                                                     * tabs down the side scroll to them (see settings.js)
+                                                     * With the tabs down the side, only the section of the
+                                                     * active tab is shown, and clicking a tab shows its own
+                                                     * (see settings.js). All the sections are in the form,
+                                                     * so saving submits the fields of the hidden ones too.
                                                      */
                                                     foreach ($categorySettingsItems as $item) {
                                                         /** @var array<array<string,mixed>> */
                                                         $moduleItemSettings = $item['settings'];
                                                         $sectionHelp = SettingsControlHelpers::getSectionHelp($moduleItemSettings);
                                                         $sectionHelpID = 'help-' . $item['id'];
+                                                        $isSectionHidden = $printModuleSettingsWithTabs && $item['id'] !== $activeModuleID;
                                                         ?>
-                                                        <div id="<?php echo esc_attr($item['id']) ?>" class="gatographql-settings-section gato-module" data-module-name="<?php echo esc_attr($item['name']) ?>"<?php echo $item['id'] === $activeModule ? ' data-module-requested="1"' : '' ?>>
+                                                        <div id="<?php echo esc_attr($item['id']) ?>" class="gatographql-settings-section gato-module" data-module-name="<?php echo esc_attr($item['name']) ?>"<?php echo $isSectionHidden ? ' hidden' : '' ?>>
                                                             <h2 class="gato-module__title">
                                                                 <span><?php echo esc_html($item['name']) ?></span>
                                                                 <?php if ($sectionHelp !== '') : ?>
@@ -629,12 +655,7 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                         ?>
                     </div>
                 </div>
-                <?php
-                if ($printSaveAllBar) {
-                    $this->printSaveAllBar();
-                }
-                $this->printPageFooter();
-                ?>
+                <?php $this->printPageFooter(); ?>
             </div>
         <?php
     }
@@ -681,13 +702,14 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     }
 
     /**
-     * The bar to save the changes of all tabs at once. It is shown by
+     * The bar to save the changes of all tabs at once, at the top of the
+     * page, which stays in view as the page scrolls. It is shown by
      * JavaScript, which hides the per-tab Save buttons instead.
      */
     protected function printSaveAllBar(): void
     {
         ?>
-        <div class="gato-savebar" data-js-only hidden>
+        <div class="gato-savebar gato-savebar--top" data-js-only hidden>
             <span class="gato-savebar__status" aria-live="polite"><?php esc_html_e('No unsaved changes', 'gatographql') ?></span>
             <span class="gato-savebar__actions">
                 <button type="button" class="button gato-savebar__discard" disabled><?php esc_html_e('Discard', 'gatographql') ?></button>
@@ -1150,6 +1172,57 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     }
 
     /**
+     * The sections of a tab, in the groups down its side, each group
+     * under its title. The groups come from a hook, and the sections
+     * in none go last, under "More". With no groups, all the sections
+     * go in one group, with no title.
+     *
+     * @param array<array<string,mixed>> $categorySettingsItems
+     * @return array<array{title:string|null,items:array<array<string,mixed>>}>
+     */
+    protected function getSettingsNavGroups(string $settingsCategory, array $categorySettingsItems): array
+    {
+        /** @var array<array{title:string,modules:string[]}> */
+        $groupDefinitions = App::applyFilters(
+            HookNames::SETTINGS_NAV_GROUPS,
+            [],
+            $settingsCategory
+        );
+        $itemsByModule = array_column($categorySettingsItems, null, 'module');
+        $groups = [];
+        $groupedModules = [];
+        foreach ($groupDefinitions as $groupDefinition) {
+            $items = [];
+            foreach ($groupDefinition['modules'] as $module) {
+                if (!isset($itemsByModule[$module]) || in_array($module, $groupedModules, true)) {
+                    continue;
+                }
+                $items[] = $itemsByModule[$module];
+                $groupedModules[] = $module;
+            }
+            if ($items === []) {
+                continue;
+            }
+            $groups[] = [
+                'title' => $groupDefinition['title'],
+                'items' => $items,
+            ];
+        }
+        $ungroupedItems = array_values(array_filter(
+            $categorySettingsItems,
+            /** @param array<string,mixed> $item */
+            fn (array $item) => !in_array($item['module'], $groupedModules, true)
+        ));
+        if ($ungroupedItems !== []) {
+            $groups[] = [
+                'title' => $groups === [] ? null : __('More', 'gatographql'),
+                'items' => $ungroupedItems,
+            ];
+        }
+        return $groups;
+    }
+
+    /**
      * Enqueue the required assets and initialize the localized scripts
      */
     protected function enqueueAssets(): void
@@ -1202,6 +1275,8 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 'noResults' => __('No settings found', 'gatographql'),
                 'resultsCount' => __('%s settings found', 'gatographql'),
                 'unsavedChanges' => __('Unsaved changes', 'gatographql'),
+                'gridSummaryAll' => __('%1$s: all %2$s', 'gatographql'),
+                'gridSummaryEntry' => __('%1$s: %2$s', 'gatographql'),
             ]
         );
         $this->enqueueMainPluginAssetStyle(
@@ -1396,8 +1471,35 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
 
         $isBig = count($keyLabels) > self::GRID_FILTER_MIN_ENTRIES;
         $canSetAll = $possibleValues !== [] && !$isMultiple;
+        /**
+         * A list of entries that each take one of the same options
+         * (eg: a value per language, or per post type) shows a summary
+         * of its values instead, and its entries once the user asks
+         * to customize them. The entries are still in the form, so
+         * saving submits them.
+         */
+        $hasSummary = $canSetAll
+            && $entryControl !== Properties::CONTROL_INPUT
+            && count($keyLabels) >= self::GRID_SUMMARY_MIN_ENTRIES
+            && ($itemSetting[Properties::KEY_STATUSES] ?? []) === []
+            && ($itemSetting[Properties::KEY_ACTIONS_FIELD] ?? null) === null;
+        $entriesID = 'entries-' . $name;
         ?>
         <div class="gato-grid-field" data-grid>
+            <?php if ($hasSummary) : ?>
+                <div class="gato-grid-summary" data-grid-summary data-js-only hidden>
+                    <span class="gato-grid-summary__text" aria-live="polite"></span>
+                    <button
+                        type="button"
+                        class="button gato-grid-summary__toggle"
+                        aria-expanded="false"
+                        aria-controls="<?php echo esc_attr($entriesID) ?>"
+                        data-label-collapsed="<?php esc_attr_e('Customize', 'gatographql') ?>"
+                        data-label-expanded="<?php esc_attr_e('Done', 'gatographql') ?>"
+                    ><?php esc_html_e('Customize', 'gatographql') ?></button>
+                </div>
+                <div id="<?php echo esc_attr($entriesID) ?>" class="gato-grid-field__entries">
+            <?php endif; ?>
             <?php if ($isBig) : ?>
                 <div class="gato-grid-field__bar" data-js-only hidden>
                     <input type="search" class="gato-filter" data-grid-filter />
@@ -1519,6 +1621,9 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 }
                 ?>
             </div>
+            <?php if ($hasSummary) : ?>
+                </div>
+            <?php endif; ?>
         </div>
         <?php
     }

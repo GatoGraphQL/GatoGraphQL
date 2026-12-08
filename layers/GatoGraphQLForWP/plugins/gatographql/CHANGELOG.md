@@ -4,6 +4,13 @@ All notable changes to `gatographql` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## 21.1.0 - 08/12/2026
+
+### Improvements
+
+- Tested up to WordPress 7.2 (#3476)
+- The Settings screen shows one section at a time, picked from the list down its side, keeps **Save all changes** at the top as you scroll, and sums up each long list of entries in one line, which **Customize** opens (#3479)
+
 ## 21.0.0 - 24/11/2026
 
 ### Breaking changes
@@ -1166,7 +1173,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 - Avoid reinstalling plugin setup data if deactivating/reactivating the plugin (#2641)
 - Handle error from passing WP_Post as GraphQL variable to the Internal GraphQL Server (#2652)
 
-## 2.0.0 - 29/01/2014
+## 2.0.0 - 29/01/2024
 
 ### Added
 
@@ -1232,7 +1239,7 @@ Whenever creating a new release of the Gato GraphQL plugin, automatically deploy
   - "Send email to admin about post"
   - "Add comments block to post"
 
-## 1.4.0 - 04/01/2014
+## 1.4.0 - 04/01/2024
 
 ### Added
 
@@ -1259,7 +1266,7 @@ Whenever creating a new release of the Gato GraphQL plugin, automatically deploy
 
 - HTML codes were printed in select inputs in the WordPress editor, now removed
 
-## 1.3.0 - 07/12/2013
+## 1.3.0 - 07/12/2023
 
 ### Improvements
 
@@ -1270,7 +1277,7 @@ Whenever creating a new release of the Gato GraphQL plugin, automatically deploy
 
 - Component docs displayed in the editor were not included in the plugin
 
-## 1.2.0 - 28/11/2013
+## 1.2.0 - 28/11/2023
 
 ### Added
 
@@ -1290,13 +1297,13 @@ Whenever creating a new release of the Gato GraphQL plugin, automatically deploy
 - In predefined persisted query "Import post from WordPress site", added status `any` to select the post
 - Renamed persisted query "Translate post" to "Translate post (Gutenberg)", and "Translate posts" to "Translate posts (Gutenberg)"
 
-## 1.1.1 - 21/11/2013
+## 1.1.1 - 21/11/2023
 
 ### Fixed
 
 - Bug on the caching component (a downgraded `reset` method was called on a non array)
 
-## 1.1.0 - 20/11/2013
+## 1.1.0 - 20/11/2023
 
 ### Improvements
 
@@ -1310,19 +1317,19 @@ Whenever creating a new release of the Gato GraphQL plugin, automatically deploy
 
 - Purge container when autoupdating a depended-upon plugin
 
-## 1.0.15 - 30/10/2013
+## 1.0.15 - 30/10/2023
 
 ### Fixed
 
 - Executing introspection query failed in GraphiQL client when passing ?operationName=...
 
-## 1.0.14 - 29/10/2013
+## 1.0.14 - 29/10/2023
 
 ### Fixed
 
 - Configuration alert in recipe "Duplicating multiple blog posts at once"
 
-## 1.0.13 - 29/10/2013
+## 1.0.13 - 29/10/2023
 
 ### Added
 
