@@ -1,4 +1,4 @@
-# Release Notes: 21.2
+# Release Notes: 22.0
 
 ## Fixed
 

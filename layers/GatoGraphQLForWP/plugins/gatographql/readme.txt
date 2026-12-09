@@ -247,7 +247,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 
 == Changelog ==
 
-= 21.2.0 =
+= 22.0.0 =
 * Fixed - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click <strong>Check again</strong>), so WordPress offers a new release right away, instead of up to a day later (#3485)
 * Fixed - After an update through WP-CLI (such as <code>wp plugin update</code> or <code>wp plugin install --force</code>), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
 

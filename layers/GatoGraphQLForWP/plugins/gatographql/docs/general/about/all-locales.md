@@ -44,10 +44,10 @@
 
 <div class="gato-card gato-about__current-release">
 <div class="gato-about__current-release-version">
-<span class="gato-about__current-release-number">21.2</span>
+<span class="gato-about__current-release-number">22.0</span>
 <span class="gato-badge gato-badge--success">{current}</span>
 </div>
-<a class="button button-primary" href="../../release-notes/21.2/en.md">{read-release-notes-button}</a>
+<a class="button button-primary" href="../../release-notes/22.0/en.md">{read-release-notes-button}</a>
 </div>
 
 <p class="gato-about__intro">{release-notes-intro}</p>
