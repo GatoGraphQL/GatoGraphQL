@@ -1128,6 +1128,16 @@ abstract class AbstractObjectTypeFieldResolver extends AbstractFieldResolver imp
                 )
             );
             return null;
+        } finally {
+            /**
+             * Let components undo whatever they set up for the mutation
+             * (eg: the language of the entity being written), whether the
+             * mutation succeeded, failed, or threw.
+             */
+            App::doAction(
+                HookNames::MUTATION_EXECUTED,
+                $fieldDataAccessor,
+            );
         }
     }
 
