@@ -255,33 +255,14 @@ type(scope): description
    - Review existing code patterns
    - Check integration examples
    - Verify dependencies
-   - Initialize/update `.cursor/scratchpad.md` with task details
 
-2. **Scratchpad Management**
-   - Location: Always use `.cursor/scratchpad.md`
-   - Format:
-     ```
-     current_task: "Task description"
-     status: in_progress|complete|blocked
-     steps:
-     [ ] Step 1
-     [X] Completed step
-     reflections:
-     - Key learnings
-     - Potential improvements
-     - Technical considerations
-     ```
-   - Update status and steps as work progresses
-   - Document blockers and solutions
-   - Track important decisions
-
-3. **Implementation Phase**
+2. **Implementation Phase**
    - Generate code following standards
    - Add proper error handling
    - Include logging statements
    - Add type hints and documentation
 
-4. **Review Phase**
+3. **Review Phase**
    - Code style compliance
    - Security review
    - Documentation completeness

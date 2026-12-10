@@ -208,8 +208,8 @@ The examples are starting points, not exhaustive — explore sibling resolvers i
 
 ## Workflow directives
 
-`.cursor/rules/task-directives.mdc` defines prompt prefixes. They are project conventions, not Claude Code skills — treat them as plain instructions:
+You may receive these prompt prefixes. They are project conventions, not Claude Code skills — treat them as plain instructions:
 
-- **`TASK: …`** — update `.cursor/scratchpad.md` with a plan, branch `feature/…` or `fix/…` as **Branches** under Conventions says, work the steps, then add the changelog entry (**Changelog** under Conventions).
+- **`TASK: …`** — branch `feature/…` or `fix/…` as **Branches** under Conventions says, work the steps, then add the changelog entry (**Changelog** under Conventions).
 - **`CHANGELOG: …`** — add the entry to the three files above, using the latest PR number in this repo **+ 1** as the reference, under the latest version.
 - **`PHPSTAN`** — run `composer analyse` and fix every error.
