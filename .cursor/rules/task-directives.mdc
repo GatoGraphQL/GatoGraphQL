@@ -65,7 +65,7 @@ When a user request begins with "TASK:", follow this structured workflow:
 
 ## 3. Branch Creation
 
-- Create a new git branch from `master` using one of these prefixes:
+- Create a new git branch off the `versions/{VERSION}` branch of the release being worked on: the branch the main checkout is on, or, when that is itself a `feature/` / `fix/` branch, the `versions/*` branch it's based on (`git branch -a --list "*versions/*"` lists them; several can exist). With no `versions/*` branch, use `master`. Use one of these prefixes:
   - `feature/` for new functionality
   - `fix/` for bug fixes
 - Follow the prefix with a short, descriptive name related to the task
