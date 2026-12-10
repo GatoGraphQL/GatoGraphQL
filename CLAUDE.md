@@ -186,10 +186,7 @@ The `.json` files are effectively golden/approval files — expect large mechani
 
 `.cursor/rules/core.mdc` lists a canonical example file for every resolver kind (type, field, mutation, bulk mutation, scalar, enum, interface, union, union picker, input object, oneof input, object/union dataloader, directive, global field, enum string, error-payload union, nested mutation, filtering args, custom post type). Read it when doing schema work, and copy the cited file.
 
-Two caveats about that rule file:
-
-- **Its paths are prefixed `submodules/GatoGraphQL/…` and do not resolve here — strip the prefix.** `submodules/GatoGraphQL/layers/CMSSchema/packages/users/…` → `layers/CMSSchema/packages/users/…`.
-- It contains commented-out blocks copy-pasted from an unrelated WP Fusion ruleset (`wpf_log()`, `wp_fusion()->crm->…`) — ignore them. Its "use `wp_error` for WordPress-style errors" line also contradicts the actual codebase, which uses the `FeedbackItemProvider` / Payloadable error-type system. Only the resolver-example table is authoritative.
+**Its paths are prefixed `submodules/GatoGraphQL/…` and do not resolve here — strip the prefix.** `submodules/GatoGraphQL/layers/CMSSchema/packages/users/…` → `layers/CMSSchema/packages/users/…`.
 
 The examples are starting points, not exhaustive — explore sibling resolvers in the same package, or analogous ones in another `layers/CMSSchema/packages/*`, when one doesn't fit.
 
@@ -203,12 +200,13 @@ The examples are starting points, not exhaustive — explore sibling resolvers i
 - **Explicit types everywhere** — return types on every method, type hints on parameters and properties.
 - **Never prefix function calls or constants with a leading backslash.** In namespaced files, `use function foo;` and call `foo()`. In global-namespace files (plugin entry files), call bare with **no** `use function` import — that's a no-op there and emits a warning.
 - **Extend via WordPress hooks**; never modify core.
-- **Changelog** — a non-trivial change gets an entry in all three of `layers/GatoGraphQLForWP/plugins/gatographql/`: `CHANGELOG.md`, `readme.txt`, and the latest version's `docs/release-notes/{version}/en.md`.
+- **Changelog** — a user-facing change to a released feature gets one entry; a fix to a feature still unreleased folds into that feature's entry instead. The entry goes, with the same text, in all three of `layers/GatoGraphQLForWP/plugins/gatographql/`: `CHANGELOG.md`, `readme.txt`, and the latest version's `docs/release-notes/{version}/en.md` (pick it with `sort -V`; its reference is a link). The `#` is the latest PR in this repo + 1. Never open a new version header yourself: opening the next version (PRO's `/open-version` skill) creates it.
+- **Branches** — branch `feature/…` / `fix/…` off the `versions/{VERSION}` branch of the release being worked on, and target PRs at it: the branch the main checkout is on, or, when that is itself a `feature/…` / `fix/…` branch, the `versions/*` branch it's based on (`git branch -a --list "*versions/*"` lists them; several can exist). With no `versions/*` branch, use `master`. `master` lags the active release line and has no open CHANGELOG section. Housekeeping (skill files, `CLAUDE.md`, regenerated artifacts) skips this: commit it straight to `master`.
 
 ## Workflow directives
 
-`.cursor/rules/task-directives.mdc` defines prompt prefixes. They are project conventions, not Claude Code skills — treat them as plain instructions:
+You may receive these prompt prefixes. They are project conventions, not Claude Code skills — treat them as plain instructions:
 
-- **`TASK: …`** — update `.cursor/scratchpad.md` with a plan, branch `feature/…` or `fix/…` off `master`, work the steps, then add changelog/readme entries.
+- **`TASK: …`** — branch `feature/…` or `fix/…` as **Branches** under Conventions says, work the steps, then add the changelog entry (**Changelog** under Conventions).
 - **`CHANGELOG: …`** — add the entry to the three files above, using the latest PR number in this repo **+ 1** as the reference, under the latest version.
 - **`PHPSTAN`** — run `composer analyse` and fix every error.

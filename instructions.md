@@ -99,21 +99,19 @@ Gato GraphQL is a WordPress plugin that provides a GraphQL server for WordPress.
 - PHPStan for static analysis
 - PHPCS for code style enforcement
 - Use type hints and PHPDoc blocks for all new code
-- Maintain PHPStan baseline in `phpstan-baseline.neon`
-- Maintain PHPCS baseline in `phpcs.baseline.xml`
+- No PHPStan or PHPCS baseline files exist: fix the real issue, or, for a genuine false positive, add a narrowly-scoped `ignoreErrors` entry with a `path:` to the package's own `phpstan.neon.dist` and run `composer merge-phpstan`
 
 ### Version Control
 
-- Branch naming: `feature/`, `fix/`, `enhancement/` prefixes
-- Commit messages should reference ticket numbers when applicable
-- Keep commits atomic and focused
+- Branches: see **Branches** in `CLAUDE.md`
+- Keep commits atomic and focused, with a message that says what changed
 
 ### Testing
 
 - PHPUnit for unit testing
 - PHPUnit with Lando for integration tests
 - Test new plugin integrations thoroughly
-- Test against supported WordPress versions (latest - 2)
+- The plugins support WordPress from the `Requires at least` version in `readme.txt`; the devservers run the latest
 - Test against supported WooCommerce versions when applicable
 
 ## AI Assistant Guidelines
@@ -197,7 +195,7 @@ services:
 2. Add a new module for Gato GraphQL
 3. Add the module documentation
 4. Create integration tests
-5. Execute `composer init-server` to start the Lando webserver
+5. Execute `composer rebuild-app-and-server` to mount the new package in the Lando webserver (`init-server` does not re-read the volume mounts), then `composer reset-db` to activate and seed it
 
 #### Creating an Integration with a 3rd-party Plugin
 
@@ -213,7 +211,7 @@ services:
 10. Add a new module for Gato GraphQL
 11. Add the module documentation
 12. Create integration tests
-13. Execute `composer init-server` to start the Lando webserver
+13. Execute `composer rebuild-app-and-server` to mount the new plugin in the Lando webserver (`init-server` does not re-read the volume mounts), then `composer reset-db` to activate and seed it
 
 ### Security Practices
 
@@ -232,80 +230,12 @@ services:
 - Explain complex logic
 - Mark deprecated functions
 
-### Commit Messages
-
-```
-type(scope): description
-
-[optional body]
-
-[optional footer]
-```
-
 ### Pull Request Template
 
 - Description of changes
 - Testing instructions
 - Screenshots if UI changes
 - Related issues/tickets
-
-## AI Development Workflow
-
-1. **Analysis Phase**
-   - Review existing code patterns
-   - Check integration examples
-   - Verify dependencies
-   - Initialize/update `.cursor/scratchpad.md` with task details
-
-2. **Scratchpad Management**
-   - Location: Always use `.cursor/scratchpad.md`
-   - Format:
-     ```
-     current_task: "Task description"
-     status: in_progress|complete|blocked
-     steps:
-     [ ] Step 1
-     [X] Completed step
-     reflections:
-     - Key learnings
-     - Potential improvements
-     - Technical considerations
-     ```
-   - Update status and steps as work progresses
-   - Document blockers and solutions
-   - Track important decisions
-
-3. **Implementation Phase**
-   - Generate code following standards
-   - Add proper error handling
-   - Include logging statements
-   - Add type hints and documentation
-
-4. **Review Phase**
-   - Code style compliance
-   - Security review
-   - Documentation completeness
-   - Performance optimization
-
-## Troubleshooting Guide for AI
-
-1. **API Issues**
-   - Check API credentials
-   - Verify endpoint URLs
-   - Review rate limits
-   - Check for SSL issues
-
-2. **Integration Problems**
-   - Verify plugin compatibility
-   - Check hook priorities
-   - Review field mappings
-   - Check for conflicts
-
-3. **Performance Issues**
-   - Review query optimization
-   - Check caching implementation
-   - Verify async operations
-   - Monitor memory usage
 
 ## Resources
 

@@ -14,7 +14,7 @@
     ],
     "extra": {
         "branch-alias": {
-            "dev-master": "21.2-dev"
+            "dev-master": "22.0-dev"
         }
     },
     "config": {
