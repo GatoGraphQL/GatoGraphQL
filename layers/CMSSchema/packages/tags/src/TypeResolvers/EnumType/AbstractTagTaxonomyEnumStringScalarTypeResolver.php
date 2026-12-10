@@ -9,6 +9,9 @@ use PoPCMSSchema\Tags\ModuleConfiguration;
 use PoPSchema\SchemaCommons\TypeResolvers\ScalarType\AbstractEnumStringScalarTypeResolver;
 use PoP\ComponentModel\App;
 
+use function array_values;
+use function array_intersect;
+
 abstract class AbstractTagTaxonomyEnumStringScalarTypeResolver extends AbstractEnumStringScalarTypeResolver
 {
     public function getEnumStringTypeDescription(): ?string

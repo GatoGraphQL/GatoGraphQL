@@ -8,6 +8,10 @@ use GraphQLByPoP\GraphQLServer\Unit\FixtureQueryExecutionGraphQLServerTestCaseTr
 use GraphQLByPoP\GraphQLServer\Unit\FixtureTestCaseTrait;
 
 use function file_get_contents;
+use function file_exists;
+use function substr;
+use function strlen;
+use function str_replace;
 
 /**
  * Test that enabling/disabling a module works well.
@@ -49,11 +53,11 @@ abstract class AbstractFixtureEnableDisableModuleWordPressAuthenticatedUserWebse
             $fileName = $graphQLQueryFileInfo->getFilenameWithoutExtension();
             $filePath = $graphQLQueryFileInfo->getPath();
             $moduleEnabledGraphQLResponseFile = static::getGraphQLResponseFile($filePath, $fileName . ':enabled');
-            if (!\file_exists($moduleEnabledGraphQLResponseFile)) {
+            if (!file_exists($moduleEnabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($moduleEnabledGraphQLResponseFile);
             }
             $moduleDisabledGraphQLResponseFile = static::getGraphQLResponseFile($filePath, $fileName . ':disabled');
-            if (!\file_exists($moduleDisabledGraphQLResponseFile)) {
+            if (!file_exists($moduleDisabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($moduleDisabledGraphQLResponseFile);
             }
 

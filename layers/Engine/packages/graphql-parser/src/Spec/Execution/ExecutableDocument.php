@@ -16,6 +16,10 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\StandaloneServiceTrait;
 
+use function count;
+use function array_key_exists;
+use function sprintf;
+
 class ExecutableDocument implements ExecutableDocumentInterface
 {
     use StandaloneServiceTrait;

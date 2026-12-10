@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 use GraphQLByPoP\GraphQLServer\Unit\EnabledDisabledFixtureQueryExecutionGraphQLServerTestCaseTrait;
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Users\Module;
+use PoP\ComponentModel\Environment;
 
 abstract class AbstractNamespacingWPFakerFixtureQueryExecutionGraphQLServerTestCase extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -28,7 +30,7 @@ abstract class AbstractNamespacingWPFakerFixtureQueryExecutionGraphQLServerTestC
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Users\Module::class,
+                Module::class,
                 \PoPWPSchema\Posts\Module::class,
             ]
         ];
@@ -43,8 +45,8 @@ abstract class AbstractNamespacingWPFakerFixtureQueryExecutionGraphQLServerTestC
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
                 \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::NAMESPACE_TYPES_AND_INTERFACES => static::isEnabled(),
-                    \PoP\ComponentModel\Environment::EXPOSE_CORE_FUNCTIONALITY_GLOBAL_FIELDS => true,
+                    Environment::NAMESPACE_TYPES_AND_INTERFACES => static::isEnabled(),
+                    Environment::EXPOSE_CORE_FUNCTIONALITY_GLOBAL_FIELDS => true,
                 ],
             ]
         ];

@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI;
 use Psr\Http\Message\ResponseInterface;
 use stdClass;
 
+use function json_decode;
+
 class RESTResponse
 {
     public function __construct(

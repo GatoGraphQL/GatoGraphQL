@@ -9,6 +9,8 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Services\StandaloneServiceTrait;
 use stdClass;
 
+use function sprintf;
+
 class InputObjectSubpropertyFieldDataAccessor extends FieldDataAccessor implements InputObjectSubpropertyFieldDataAccessorInterface
 {
     use StandaloneServiceTrait;

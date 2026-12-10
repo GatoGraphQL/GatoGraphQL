@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaTypeModuleResolver;
 use PHPUnitForGatoGraphQL\WebserverRequests\Environment as WebserverRequestsEnvironment;
 
+use function str_replace;
+
 abstract class AbstractTreatCustomPostEditURLAsPrivateDataModifyPluginSettingsFixtureEndpointWebserverRequestTestCase extends AbstractModifyPluginSettingsFixtureEndpointWebserverRequestTestCase
 {
     protected function getSettingsKey(): string

@@ -18,6 +18,11 @@ use PoPCMSSchema\Posts\TypeResolvers\ObjectType\PostObjectTypeResolver;
 use PoPCMSSchema\Users\TypeResolvers\ObjectType\UserObjectTypeResolver;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
+use function __;
+use function sprintf;
+use function in_array;
+use function implode;
+
 class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
 {
     use ModuleResolverTrait;
@@ -179,11 +184,11 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
     public function getName(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_META => \__('Meta', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_META => \__('Custom Post Meta', 'gatographql'),
-            self::SCHEMA_USER_META => \__('User Meta', 'gatographql'),
-            self::SCHEMA_COMMENT_META => \__('Comment Meta', 'gatographql'),
-            self::SCHEMA_TAXONOMY_META => \__('Taxonomy Meta', 'gatographql'),
+            self::SCHEMA_META => __('Meta', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_META => __('Custom Post Meta', 'gatographql'),
+            self::SCHEMA_USER_META => __('User Meta', 'gatographql'),
+            self::SCHEMA_COMMENT_META => __('Comment Meta', 'gatographql'),
+            self::SCHEMA_TAXONOMY_META => __('Taxonomy Meta', 'gatographql'),
             default => $module,
         };
     }
@@ -191,21 +196,21 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_META => \__('Query meta values', 'gatographql'),
+            self::SCHEMA_META => __('Query meta values', 'gatographql'),
             self::SCHEMA_CUSTOMPOST_META => sprintf(
-                \__('Query meta values from custom posts (such as type <code>%1$s</code>)', 'gatographql'),
+                __('Query meta values from custom posts (such as type <code>%1$s</code>)', 'gatographql'),
                 $this->getPostObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_USER_META => sprintf(
-                \__('Query meta values from users (for type <code>%1$s</code>)', 'gatographql'),
+                __('Query meta values from users (for type <code>%1$s</code>)', 'gatographql'),
                 $this->getUserObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_COMMENT_META => sprintf(
-                \__('Query meta values from comments (for type <code>%1$s</code>)', 'gatographql'),
+                __('Query meta values from comments (for type <code>%1$s</code>)', 'gatographql'),
                 $this->getCommentObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_TAXONOMY_META => sprintf(
-                \__('Query meta values for taxonomies (such as types <code>%1$s</code> and <code>%2$s</code>)', 'gatographql'),
+                __('Query meta values for taxonomies (such as types <code>%1$s</code> and <code>%2$s</code>)', 'gatographql'),
                 $this->getPostTagObjectTypeResolver()->getTypeName(),
                 $this->getPostCategoryObjectTypeResolver()->getTypeName()
             ),
@@ -254,16 +259,16 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
                 self::SCHEMA_TAXONOMY_META,
             ])
         ) {
-            $entriesTitle = \__('Meta keys', 'gatographql');
-            $metaKeyDesc = \__('List of all the meta keys, to either allow or deny access to, when querying fields <code>metaValue</code> and <code>metaValues</code> on %s.', 'gatographql');
-            $headsUpDesc = \__('<strong>Heads up:</strong> Entries surrounded with <code>/</code> or <code>#</code> are evaluated as regex (regular expressions).', 'gatographql');
-            $userMetaHeadsUpDesc = $headsUpDesc . \__('<br/>The roles/capabilities, session tokens and application password keys are never accessible to non-administrators, regardless of this list. Other protected keys (those prefixed with <code>_</code>) are also hidden from non-administrators by default, but can be exposed by adding them to this list as an exact entry (not a regex), under the "allow" behavior. Administrators can always access all keys.', 'gatographql');
-            $entryDesc = \__('<strong>Example:</strong> Any of these entries match meta key <code>"%1$s"</code>: %2$s', 'gatographql');
+            $entriesTitle = __('Meta keys', 'gatographql');
+            $metaKeyDesc = __('List of all the meta keys, to either allow or deny access to, when querying fields <code>metaValue</code> and <code>metaValues</code> on %s.', 'gatographql');
+            $headsUpDesc = __('<strong>Heads up:</strong> Entries surrounded with <code>/</code> or <code>#</code> are evaluated as regex (regular expressions).', 'gatographql');
+            $userMetaHeadsUpDesc = $headsUpDesc . __('<br/>The roles/capabilities, session tokens and application password keys are never accessible to non-administrators, regardless of this list. Other protected keys (those prefixed with <code>_</code>) are also hidden from non-administrators by default, but can be exposed by adding them to this list as an exact entry (not a regex), under the "allow" behavior. Administrators can always access all keys.', 'gatographql');
+            $entryDesc = __('<strong>Example:</strong> Any of these entries match meta key <code>"%1$s"</code>: %2$s', 'gatographql');
             $ulPlaceholder = '<ul><li><code>%s</code></li></ul>';
             $defaultValueDesc = $this->getDefaultValueDescription($this->getName($module));
-            $sensitiveDataTitlePlaceholder = \__('Treat %s as “sensitive” data', 'gatographql');
-            $sensitiveDataDescPlaceholder = \__('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
-            $sensitiveDataHelp = \__('To show them, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql');
+            $sensitiveDataTitlePlaceholder = __('Treat %s as “sensitive” data', 'gatographql');
+            $sensitiveDataDescPlaceholder = __('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
+            $sensitiveDataHelp = __('To show them, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql');
             $moduleEntities = [
                 self::SCHEMA_CUSTOMPOST_META => 'custom posts',
                 self::SCHEMA_USER_META => 'users',
@@ -299,11 +304,11 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
                 ],
             ];
             $entityNames = [
-                self::SCHEMA_META => sprintf(\__('%s (interface)', 'gatographql'), $this->getWithMetaInterfaceTypeResolver()->getTypeName()),
-                self::SCHEMA_CUSTOMPOST_META => \__('custom post', 'gatographql'),
-                self::SCHEMA_USER_META => \__('user', 'gatographql'),
-                self::SCHEMA_COMMENT_META => \__('comment', 'gatographql'),
-                self::SCHEMA_TAXONOMY_META => \__('taxonomy', 'gatographql'),
+                self::SCHEMA_META => sprintf(__('%s (interface)', 'gatographql'), $this->getWithMetaInterfaceTypeResolver()->getTypeName()),
+                self::SCHEMA_CUSTOMPOST_META => __('custom post', 'gatographql'),
+                self::SCHEMA_USER_META => __('user', 'gatographql'),
+                self::SCHEMA_COMMENT_META => __('comment', 'gatographql'),
+                self::SCHEMA_TAXONOMY_META => __('taxonomy', 'gatographql'),
             ];
 
             if (
@@ -347,7 +352,7 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TYPE => Properties::TYPE_ARRAY,
                     Properties::SEARCH_KEYWORDS => [
-                        \__('custom fields', 'gatographql'),
+                        __('custom fields', 'gatographql'),
                     ],
                 ];
 
@@ -358,17 +363,17 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Behavior', 'gatographql'),
+                    Properties::TITLE => __('Behavior', 'gatographql'),
                     Properties::DESCRIPTION => sprintf(
                         '%s%s',
-                        \__('Whether queries can read only the meta keys, or all but them.', 'gatographql'),
+                        __('Whether queries can read only the meta keys, or all but them.', 'gatographql'),
                         $defaultValueDesc,
                     ),
-                    Properties::HELP => \__('<ul><li>Allow access: queries can read the meta keys, and nothing else.</li><li>Deny access: queries can read every meta key except these.</li></ul>', 'gatographql'),
+                    Properties::HELP => __('<ul><li>Allow access: queries can read the meta keys, and nothing else.</li><li>Deny access: queries can read every meta key except these.</li></ul>', 'gatographql'),
                     Properties::TYPE => Properties::TYPE_STRING,
                     Properties::POSSIBLE_VALUES => [
-                        Behaviors::ALLOW->value => \__('Allow access', 'gatographql'),
-                        Behaviors::DENY->value => \__('Deny access', 'gatographql'),
+                        Behaviors::ALLOW->value => __('Allow access', 'gatographql'),
+                        Behaviors::DENY->value => __('Deny access', 'gatographql'),
                     ],
                 ];
             }
@@ -383,14 +388,14 @@ class MetaSchemaTypeModuleResolver extends AbstractModuleResolver
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
                     sprintf(
-                        \__('%s meta keys', 'gatographql'),
+                        __('%s meta keys', 'gatographql'),
                         $entityNames[$module]
                     ),
                 ),
                 Properties::DESCRIPTION => sprintf(
                     $sensitiveDataDescPlaceholder,
                     sprintf(
-                        \__('%s meta keys', 'gatographql'),
+                        __('%s meta keys', 'gatographql'),
                         $entityNames[$module]
                     ),
                 ),

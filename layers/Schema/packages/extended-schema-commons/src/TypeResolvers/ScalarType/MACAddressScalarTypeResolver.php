@@ -9,6 +9,8 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\AbstractScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use const FILTER_VALIDATE_MAC;
+
 /**
  * GraphQL Custom Scalar
  *
@@ -38,7 +40,7 @@ class MACAddressScalarTypeResolver extends AbstractScalarTypeResolver
         }
         /** @var string $inputValue */
 
-        $this->validateFilterVar($inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, \FILTER_VALIDATE_MAC);
+        $this->validateFilterVar($inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, FILTER_VALIDATE_MAC);
         if ($objectTypeFieldResolutionFeedbackStore->getErrorCount() > $errorCount) {
             return null;
         }

@@ -9,6 +9,8 @@ use PoPCMSSchema\Users\Constants\UserOrderBy;
 use PoPCMSSchema\Users\TypeResolvers\EnumType\UserOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class UserSortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?UserOrderByEnumTypeResolver $customPostSortByEnumTypeResolver = null;

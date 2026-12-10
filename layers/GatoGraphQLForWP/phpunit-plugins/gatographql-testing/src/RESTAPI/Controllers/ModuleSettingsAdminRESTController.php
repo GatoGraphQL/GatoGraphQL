@@ -22,6 +22,10 @@ use WP_REST_Server;
 
 use function rest_ensure_response;
 use function rest_url;
+use function json_decode;
+use function sprintf;
+use function is_array;
+use function array_key_exists;
 
 /**
  * Example to execute a Settings update:

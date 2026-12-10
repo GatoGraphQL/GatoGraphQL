@@ -11,6 +11,10 @@ use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedback;
 use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedbackStore;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 
+use function array_filter;
+use function count;
+use function implode;
+
 trait MutateEntityMetaMutationResolverTrait
 {
     abstract protected function getMetaTypeAPI(): MetaTypeAPIInterface;

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoPAPI\API;
 
+use function getenv;
+use function strtolower;
+
 class Environment
 {
     public final const USE_SCHEMA_DEFINITION_CACHE = 'USE_SCHEMA_DEFINITION_CACHE';

@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
 use PHPUnitForGatoGraphQL\WebserverRequests\AbstractFixtureThirdPartyPluginDependencyWordPressAuthenticatedUserWebserverRequestTestCase;
 
+use function str_starts_with;
+
 /**
  * Test that enabling/disabling a required 3rd-party plugin works well.
  */

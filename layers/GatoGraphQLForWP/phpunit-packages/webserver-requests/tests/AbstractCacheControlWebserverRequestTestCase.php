@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
+use function count;
+
 abstract class AbstractCacheControlWebserverRequestTestCase extends AbstractResponseHeaderWebserverRequestTestCase
 {
     protected function getHeaderName(): string

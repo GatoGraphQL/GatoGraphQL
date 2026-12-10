@@ -9,6 +9,9 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ScalarType\DangerouslyNonSpecificScalarTypeScalarTypeResolver;
 use PoP\ComponentModel\TypeResolvers\TypeResolverInterface;
 
+use function array_filter;
+use function array_keys;
+
 trait CheckDangerouslyNonSpecificScalarTypeFieldOrFieldDirectiveResolverTrait
 {
     abstract protected function getDangerouslyNonSpecificScalarTypeScalarTypeResolver(): DangerouslyNonSpecificScalarTypeScalarTypeResolver;

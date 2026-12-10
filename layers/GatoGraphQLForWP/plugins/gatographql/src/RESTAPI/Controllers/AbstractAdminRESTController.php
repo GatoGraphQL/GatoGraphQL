@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\RESTAPI\Controllers;
 
 use function current_user_can;
+use function constant;
 
 /**
  * Base class for REST controllers that may only be used by an admin.

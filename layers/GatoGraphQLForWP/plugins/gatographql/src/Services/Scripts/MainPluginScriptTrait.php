@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Scripts;
 
 use GatoGraphQL\GatoGraphQL\PluginApp;
 
+use function trim;
+
 /**
  * Trait to set common functions for a Gutenberg block for this plugin (Gato GraphQL)
  */

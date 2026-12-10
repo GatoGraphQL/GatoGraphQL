@@ -23,6 +23,15 @@ use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use stdClass;
 
+use function array_filter;
+use function in_array;
+use function array_key_exists;
+use function property_exists;
+use function get_class;
+use function array_keys;
+use function array_merge;
+use function array_unique;
+
 abstract class AbstractInputObjectTypeResolver extends AbstractTypeResolver implements InputObjectTypeResolverInterface
 {
     use TypeSchemaDefinitionResolverTrait;

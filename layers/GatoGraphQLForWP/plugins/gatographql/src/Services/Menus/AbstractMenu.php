@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Menus;
 use GatoGraphQL\GatoGraphQL\AppHelpers;
 use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 
+use function add_action;
+
 abstract class AbstractMenu extends AbstractAutomaticallyInstantiatedService implements MenuInterface
 {
     /**
@@ -22,7 +24,7 @@ abstract class AbstractMenu extends AbstractAutomaticallyInstantiatedService imp
      */
     public function initialize(): void
     {
-        \add_action(
+        add_action(
             'admin_menu',
             $this->addMenuPage(...),
             5

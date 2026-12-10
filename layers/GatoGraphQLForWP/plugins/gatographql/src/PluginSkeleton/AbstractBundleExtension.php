@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\PluginSkeleton;
 
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\ExtensionInterface;
 
+use function array_map;
+
 abstract class AbstractBundleExtension extends AbstractExtension implements BundleExtensionInterface
 {
     /**

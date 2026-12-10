@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use PoP\ComponentModel\Module;
+use PoP\ComponentModel\Environment;
 
 class NamespacingFixtureQueryExecutionGraphQLServerTest extends AbstractFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -24,8 +26,8 @@ class NamespacingFixtureQueryExecutionGraphQLServerTest extends AbstractFixtureQ
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::NAMESPACE_TYPES_AND_INTERFACES => true,
+                Module::class => [
+                    Environment::NAMESPACE_TYPES_AND_INTERFACES => true,
                 ],
             ]
         ];

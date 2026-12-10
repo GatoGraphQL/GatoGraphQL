@@ -9,6 +9,12 @@ use PoP\Engine\TypeResolvers\ScalarType\AbstractJSONObjectScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function count;
+use function is_array;
+use function is_object;
+use function is_string;
+use function is_int;
+
 class CodeNameJSONObjectScalarTypeResolver extends AbstractJSONObjectScalarTypeResolver
 {
     public function getTypeName(): string

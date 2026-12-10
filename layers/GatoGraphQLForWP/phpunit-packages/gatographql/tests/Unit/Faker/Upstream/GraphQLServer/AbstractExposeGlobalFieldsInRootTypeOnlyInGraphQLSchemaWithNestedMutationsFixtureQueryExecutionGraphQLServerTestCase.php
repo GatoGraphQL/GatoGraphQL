@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker\Upstream\GraphQLServer;
 
 use PoP\Root\Module\ModuleInterface;
+use GraphQLByPoP\GraphQLServer\Module;
+use GraphQLByPoP\GraphQLServer\Environment;
 
 abstract class AbstractExposeGlobalFieldsInRootTypeOnlyInGraphQLSchemaWithNestedMutationsFixtureQueryExecutionGraphQLServerTestCase extends AbstractExposeGlobalFieldsInRootTypeOnlyInGraphQLSchemaFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -19,7 +21,7 @@ abstract class AbstractExposeGlobalFieldsInRootTypeOnlyInGraphQLSchemaWithNested
     protected static function getGraphQLServerModuleClassConfiguration(): array
     {
         $graphQLServerModuleClassConfiguration = parent::getGraphQLServerModuleClassConfiguration();
-        $graphQLServerModuleClassConfiguration[\GraphQLByPoP\GraphQLServer\Module::class][\GraphQLByPoP\GraphQLServer\Environment::ENABLE_NESTED_MUTATIONS] = true;
+        $graphQLServerModuleClassConfiguration[Module::class][Environment::ENABLE_NESTED_MUTATIONS] = true;
         return $graphQLServerModuleClassConfiguration;
     }
 }

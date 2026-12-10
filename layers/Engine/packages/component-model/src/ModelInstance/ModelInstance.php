@@ -9,6 +9,11 @@ use PoP\ComponentModel\Info\ApplicationInfoInterface;
 use PoP\Root\Services\AbstractBasicService;
 use PoP\Definitions\DefinitionManagerInterface;
 
+use function md5;
+use function implode;
+use function get_class;
+use function json_encode;
+
 class ModelInstance extends AbstractBasicService implements ModelInstanceInterface
 {
     public final const HOOK_ELEMENTS_RESULT = __CLASS__ . ':elements:result';

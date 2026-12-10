@@ -32,6 +32,18 @@ use function is_array;
 use function is_numeric;
 use function is_string;
 use function parse_blocks;
+use function trim;
+use function array_map;
+use function in_array;
+use function __;
+use function join;
+use function sprintf;
+use function array_values;
+use function array_filter;
+use function array_merge;
+use function str_replace;
+use function strtolower;
+use function iterator_to_array;
 
 /**
  * This class is based on class `ContentParser`
@@ -343,7 +355,7 @@ class BlockContentParser extends AbstractBasicService implements BlockContentPar
             // return new WP_Error('vip-block-data-api-invalid-params', 'Cannot provide blocks to exclude and include at the same time', [ 'status' => 400 ]);
             return new WP_Error(
                 'vip-block-data-api-invalid-params',
-                \__('Cannot provide blocks to exclude and include at the same time', 'gatographql'),
+                __('Cannot provide blocks to exclude and include at the same time', 'gatographql'),
                 [ 'status' => 400 ]
             );
         }
@@ -361,10 +373,10 @@ class BlockContentParser extends AbstractBasicService implements BlockContentPar
             // ]);
             $error_message = join(' ', [
                 sprintf(
-                    \__('Error parsing post ID %d: This post does not appear to contain block content.', 'gatographql'),
+                    __('Error parsing post ID %d: This post does not appear to contain block content.', 'gatographql'),
                     $post_id
                 ),
-                \__('This fields is designed to parse Gutenberg blocks and can not read classic editor content.', 'gatographql'),
+                __('This fields is designed to parse Gutenberg blocks and can not read classic editor content.', 'gatographql'),
             ]);
 
             return new WP_Error('vip-block-data-api-no-blocks', $error_message, [ 'status' => 400 ]);
@@ -409,7 +421,7 @@ class BlockContentParser extends AbstractBasicService implements BlockContentPar
         }
 
         if ($parsing_error) {
-            $error_message = sprintf('Error parsing post ID %d: %s', $post_id, /*$parsing_error->getMessage()*/\__('This post either does not contain block content, or its block content has errors. (Edit the post within the WordPress editor, fix the errors, save, and try again.)', 'gatographql'));
+            $error_message = sprintf('Error parsing post ID %d: %s', $post_id, /*$parsing_error->getMessage()*/__('This post either does not contain block content, or its block content has errors. (Edit the post within the WordPress editor, fix the errors, save, and try again.)', 'gatographql'));
             return new WP_Error('vip-block-data-api-parser-error', $error_message, [
                 'status'  => 500,
                 'details' => $parsing_error->__toString(),

@@ -6,6 +6,9 @@ namespace PoPCMSSchema\SchemaCommons\FormInputs;
 
 use PoP\Engine\FormInputs\SelectFormInput;
 
+use function explode;
+use function count;
+
 class OrderFormInput extends SelectFormInput
 {
     public final const SEPARATOR = '|';

@@ -10,6 +10,14 @@ use Symplify\PackageBuilder\Neon\NeonPrinter;
 use Symplify\SmartFileSystem\SmartFileInfo;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function file_exists;
+use function sprintf;
+use function array_map;
+use function str_starts_with;
+use function array_merge;
+use function array_values;
+use function array_unique;
+
 final class PHPStanNeonContentProvider
 {
     /**

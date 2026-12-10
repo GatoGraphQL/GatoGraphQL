@@ -12,6 +12,8 @@ use PoPWPSchema\Blocks\Module;
 use PoPWPSchema\Blocks\ModuleConfiguration;
 use PoPWPSchema\Blocks\TypeResolvers\UnionType\BlockUnionTypeResolver;
 
+use function count;
+
 class BlockUnionTypeHelpers
 {
     /**

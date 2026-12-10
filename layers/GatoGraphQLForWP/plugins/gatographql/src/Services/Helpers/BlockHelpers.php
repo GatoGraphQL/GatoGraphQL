@@ -10,6 +10,9 @@ use WP_Post;
 use function parse_blocks;
 use function is_object;
 use function get_post;
+use function array_values;
+use function array_filter;
+use function count;
 
 class BlockHelpers
 {

@@ -9,6 +9,10 @@ use GatoGraphQL\GatoGraphQL\PluginAppHooks;
 use PoP\Root\Helpers\ClassHelpers;
 use PoP\Root\Module\ModuleInterface;
 
+use function get_called_class;
+use function class_exists;
+use function add_action;
+
 /**
  * This class is hosted within the gatographql plugin, and not
  * within the extension plugin. That means that the main plugin
@@ -64,7 +68,7 @@ abstract class AbstractExtension extends AbstractPlugin implements ExtensionInte
      */
     protected function getExtensionInitializationConfigurationClass(): ?string
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         $pluginInitializationConfigurationClass = $classNamespace . '\\' . $this->getExtensionInitializationConfigurationClassName();
         if (!class_exists($pluginInitializationConfigurationClass)) {
             return null;
@@ -138,7 +142,7 @@ abstract class AbstractExtension extends AbstractPlugin implements ExtensionInte
          * Adding them again would initialize/configure/boot the
          * extension once more in every internal GraphQL server.
          */
-        \add_action(
+        add_action(
             PluginAppHooks::INITIALIZE_APP,
             function (string $pluginAppGraphQLServerName): void {
                 if ($pluginAppGraphQLServerName !== PluginAppGraphQLServerNames::EXTERNAL) {
@@ -148,20 +152,20 @@ abstract class AbstractExtension extends AbstractPlugin implements ExtensionInte
                 /**
                  * Initialize/configure/boot this extension plugin
                  */
-                \add_action(
+                add_action(
                     PluginLifecycleHooks::INITIALIZE_EXTENSION,
                     $this->initialize(...),
                     $this->getInitializeExtensionPriority()
                 );
-                \add_action(
+                add_action(
                     PluginLifecycleHooks::CONFIGURE_EXTENSION_COMPONENTS,
                     $this->configureComponents(...)
                 );
-                \add_action(
+                add_action(
                     PluginLifecycleHooks::CONFIGURE_EXTENSION,
                     fn () => $this->configure()
                 );
-                \add_action(
+                add_action(
                     PluginLifecycleHooks::BOOT_EXTENSION,
                     $this->boot(...)
                 );

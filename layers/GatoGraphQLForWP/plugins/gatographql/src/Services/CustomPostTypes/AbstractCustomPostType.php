@@ -30,6 +30,27 @@ use function get_current_screen;
 use function get_taxonomy;
 use function is_object_in_taxonomy;
 use function wp_dropdown_categories;
+use function is_wp_version_compatible;
+use function function_exists;
+use function json_encode;
+use function sprintf;
+use function array_search;
+use function array_keys;
+use function array_merge;
+use function array_slice;
+use function __;
+use function get_post;
+use function esc_html;
+use function esc_attr;
+use function is_singular;
+use function strtolower;
+use function str_replace;
+use function array_map;
+use function register_post_type;
+use function unregister_post_type;
+use function get_post_type_object;
+use function array_values;
+use function array_unique;
 
 abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedService implements CustomPostTypeInterface
 {
@@ -146,7 +167,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
          * would still work with WP 5.4. Hence, to make life easier
          * if that event happens, this code is kept.
          */
-        if (\is_wp_version_compatible('5.8')) {
+        if (is_wp_version_compatible('5.8')) {
             add_filter(
                 'allowed_block_types_all',
                 $this->allowGutenbergBlocksForCustomPostTypeViaBlockEditorContext(...),
@@ -418,7 +439,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 function setDefaultContent() {
                     var contentTextarea = document.getElementById("content");
                     if (contentTextarea && !contentTextarea.value.trim()) {
-                        contentTextarea.value = ' . \json_encode($initialContent, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';
+                        contentTextarea.value = ' . json_encode($initialContent, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';
                     }
                 }
                 if (document.readyState === "loading") {
@@ -472,7 +493,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
          * - Schema namespaced or not
          * - etc
          */
-        wp_add_inline_script('wp-blocks', \sprintf(
+        wp_add_inline_script('wp-blocks', sprintf(
             $jsScriptCode,
             'GATOGRAPHQL_ADMIN_ENDPOINT',
             $endpointHelpers->getAdminGraphQLEndpoint()
@@ -488,7 +509,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
          * - Nested mutations enabled, without removing the redundant fields in the Root
          * - No namespacing
          */
-        wp_add_inline_script('wp-blocks', \sprintf(
+        wp_add_inline_script('wp-blocks', sprintf(
             $jsScriptCode,
             'GATOGRAPHQL_PLUGIN_OWN_USE_ADMIN_ENDPOINT',
             $endpointHelpers->getAdminPluginOwnUseGraphQLEndpoint()
@@ -541,7 +562,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 true
             ),
             [
-                'description' => \__('Description', 'gatographql'),
+                'description' => __('Description', 'gatographql'),
             ],
             array_slice(
                 $columns,
@@ -560,11 +581,11 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 /**
                  * @var WP_Post|null
                  */
-                $post = \get_post($post_id);
+                $post = get_post($post_id);
                 if ($post === null) {
                     break;
                 }
-                echo \esc_html($this->getCPTUtils()->getCustomPostDescription($post));
+                echo esc_html($this->getCPTUtils()->getCustomPostDescription($post));
                 break;
         }
     }
@@ -652,8 +673,8 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 'value_field'     => 'slug',
             );
             ?>
-            <label class="screen-reader-text" for="<?php echo \esc_attr($taxonomyName) ?>">
-                <?php echo \esc_html($taxonomyObject->labels->filter_by_item) ?>
+            <label class="screen-reader-text" for="<?php echo esc_attr($taxonomyName) ?>">
+                <?php echo esc_html($taxonomyObject->labels->filter_by_item) ?>
             </label>
             <?php
             wp_dropdown_categories($dropdown_options);
@@ -670,7 +691,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
     public function maybeAddCustomPostTypeTableActions(array $actions, WP_Post $post): array
     {
         if ($post->post_type === $this->getCustomPostType()) {
-            $actions = \array_merge(
+            $actions = array_merge(
                 $actions,
                 $this->getCustomPostTypeTableActions($post)
             );
@@ -713,7 +734,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
         // Check if it is enabled and it is this CPT...
         if (
             !$this->getUserAuthorization()->canAccessSchemaEditor()
-            || !\is_singular($this->getCustomPostType())
+            || !is_singular($this->getCustomPostType())
         ) {
             return $content;
         }
@@ -731,8 +752,8 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
         }
 
         // Add the excerpt as description of the GraphQL query
-        return \sprintf(
-            \__('<p class="%s"><strong>Description: </strong>%s</p>', 'gatographql'),
+        return sprintf(
+            __('<p class="%s"><strong>Description: </strong>%s</p>', 'gatographql'),
             $this->getAlignClassName(),
             $excerpt
         ) . $content;
@@ -937,16 +958,16 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
         return array(
             'name'               => $names_uc,
             'singular_name'      => $name_uc,
-            'add_new'            => sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'add_new_item'       => sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'edit_item'          => sprintf(\__('Edit %s', 'gatographql'), $name_uc),
-            'new_item'           => sprintf(\__('New %s', 'gatographql'), $name_uc),
+            'add_new'            => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'add_new_item'       => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'edit_item'          => sprintf(__('Edit %s', 'gatographql'), $name_uc),
+            'new_item'           => sprintf(__('New %s', 'gatographql'), $name_uc),
             'all_items'          => $names_uc,//sprintf(\__('All %s', 'gatographql'), $names_uc),
-            'view_item'          => sprintf(\__('View %s', 'gatographql'), $name_uc),
-            'search_items'       => sprintf(\__('Search %s', 'gatographql'), $names_uc),
-            'not_found'          => sprintf(\__('No %s found', 'gatographql'), $names_lc),
-            'not_found_in_trash' => sprintf(\__('No %s found in Trash', 'gatographql'), $names_lc),
-            'parent_item_colon'  => sprintf(\__('Parent %s:', 'gatographql'), $name_uc),
+            'view_item'          => sprintf(__('View %s', 'gatographql'), $name_uc),
+            'search_items'       => sprintf(__('Search %s', 'gatographql'), $names_uc),
+            'not_found'          => sprintf(__('No %s found', 'gatographql'), $names_lc),
+            'not_found_in_trash' => sprintf(__('No %s found in Trash', 'gatographql'), $names_lc),
+            'parent_item_colon'  => sprintf(__('Parent %s:', 'gatographql'), $name_uc),
         );
     }
 
@@ -967,7 +988,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
         if ($customPostType === '') {
             return;
         }
-        \register_post_type($customPostType, $this->getCustomPostTypeArgs());
+        register_post_type($customPostType, $this->getCustomPostTypeArgs());
     }
 
     /**
@@ -975,7 +996,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
      */
     public function unregisterCustomPostType(): void
     {
-        \unregister_post_type($this->getCustomPostType());
+        unregister_post_type($this->getCustomPostType());
     }
 
     /**
@@ -998,7 +1019,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
         if ($this->getGutenbergTemplate() === [] || !$this->lockGutenbergTemplate()) {
             return;
         }
-        $post_type_object = \get_post_type_object($this->getCustomPostType());
+        $post_type_object = get_post_type_object($this->getCustomPostType());
         if ($post_type_object === null) {
             return;
         }

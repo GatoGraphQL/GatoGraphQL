@@ -10,6 +10,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\UserRoles\ComponentProcessors\FormInputs\FilterInputComponentProcessor;
 use PoPCMSSchema\Users\ComponentProcessors\UserFilterInputContainerComponentProcessor;
 
+use function in_array;
+
 class FilterInputHookSet extends AbstractHookSet
 {
     protected function init(): void

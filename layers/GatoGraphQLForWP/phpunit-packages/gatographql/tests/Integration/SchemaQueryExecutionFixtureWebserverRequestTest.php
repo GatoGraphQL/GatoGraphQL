@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
 use PHPUnitForGatoGraphQL\WebserverRequests\Environment as WebserverRequestsEnvironment;
 
+use function str_replace;
+
 class SchemaQueryExecutionFixtureWebserverRequestTest extends AbstractSingleEndpointQueryExecutionFixtureWebserverRequestTestCase
 {
     protected static function getFixtureFolder(): string

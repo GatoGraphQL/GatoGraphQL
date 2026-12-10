@@ -21,6 +21,10 @@ use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
 use function getenv;
+use function sprintf;
+use function array_reverse;
+use function explode;
+use function in_array;
 
 abstract class AbstractWebserverRequestTestCase extends TestCase
 {

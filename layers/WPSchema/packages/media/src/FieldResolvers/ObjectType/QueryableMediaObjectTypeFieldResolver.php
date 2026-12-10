@@ -16,6 +16,8 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use WP_Post;
 
+use function get_permalink;
+
 class QueryableMediaObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?CMSHelperServiceInterface $cmsHelperService = null;
@@ -103,7 +105,7 @@ class QueryableMediaObjectTypeFieldResolver extends AbstractObjectTypeFieldResol
         switch ($fieldDataAccessor->getFieldName()) {
             case 'url':
             case 'urlPath':
-                $url = \get_permalink($mediaItem->ID);
+                $url = get_permalink($mediaItem->ID);
                 if ($url === false) {
                     return '';
                 }

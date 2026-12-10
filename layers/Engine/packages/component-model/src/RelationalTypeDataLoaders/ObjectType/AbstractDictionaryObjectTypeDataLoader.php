@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\RelationalTypeDataLoaders\ObjectType;
 
 use PoP\ComponentModel\Dictionaries\ObjectDictionaryInterface;
 
+use function array_map;
+
 abstract class AbstractDictionaryObjectTypeDataLoader extends AbstractObjectTypeDataLoader implements DictionaryObjectTypeDataLoaderInterface
 {
     private ?ObjectDictionaryInterface $objectDictionary = null;

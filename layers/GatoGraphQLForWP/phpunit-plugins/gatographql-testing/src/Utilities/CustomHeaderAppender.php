@@ -9,6 +9,8 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\Constants\CustomHeaders;
 use function add_action;
 use function is_user_logged_in;
 use function wp_create_nonce;
+use function header;
+use function sprintf;
 
 class CustomHeaderAppender
 {

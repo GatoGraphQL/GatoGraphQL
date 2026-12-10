@@ -6,6 +6,8 @@ namespace PoP\CacheControl\Managers;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_merge;
+
 class CacheControlManager extends AbstractBasicService implements CacheControlManagerInterface
 {
     /**

@@ -14,6 +14,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Posts\TypeResolvers\InputObjectType\AbstractPostsFilterInputObjectTypeResolver;
 use PoPWPSchema\Posts\FilterInputs\IsStickyFilterInput;
 
+use function array_merge;
+
 class InputObjectTypeHookSet extends AbstractHookSet
 {
     private ?BooleanScalarTypeResolver $booleanScalarTypeResolver = null;

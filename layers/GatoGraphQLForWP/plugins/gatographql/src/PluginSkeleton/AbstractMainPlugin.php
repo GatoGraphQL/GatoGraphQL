@@ -62,6 +62,13 @@ use function set_transient;
 use function sprintf;
 use function update_option;
 use function wp_set_option_autoload;
+use function in_array;
+use function array_keys;
+use function array_map;
+use function array_merge;
+use function array_values;
+use function time;
+use function add_filter;
 
 abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginInterface
 {
@@ -1598,7 +1605,7 @@ abstract class AbstractMainPlugin extends AbstractPlugin implements MainPluginIn
             return;
         }
 
-        \add_filter(
+        add_filter(
             'admin_body_class',
             function (string $classes): string {
                 $commercialExtensionActivatedLicenseObjectProperties = SettingsHelpers::getCommercialExtensionActivatedLicenseObjectProperties();

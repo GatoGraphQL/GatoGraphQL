@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
+use function str_ends_with;
+use function array_filter;
+use function array_merge;
+use function array_diff_key;
+
 trait ModifyValueFixtureEndpointWebserverRequestTestCaseTrait
 {
     protected static function isOriginalTestCase(string $dataName): bool

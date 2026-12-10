@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\UserSettingsHelpers;
 use GatoGraphQL\GatoGraphQL\Services\SchemaConfigurationExecuters\AbstractCustomizableConfigurationBlockSchemaConfigurationExecuter;
 use GatoGraphQL\GatoGraphQL\Services\SchemaConfigurators\SchemaEntityConfiguratorInterface;
 
+use function array_map;
+
 abstract class AbstractSchemaEntityBlockSchemaConfigurationExecuter extends AbstractCustomizableConfigurationBlockSchemaConfigurationExecuter
 {
     private ?UserSettingsHelpers $userSettingsHelpers = null;

@@ -8,6 +8,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symplify\SmartFileSystem\SmartFileInfo;
 use Symplify\SmartFileSystem\SmartFileSystem;
 
+use function sprintf;
+
 final class NeonFilePrinter
 {
     public function __construct(

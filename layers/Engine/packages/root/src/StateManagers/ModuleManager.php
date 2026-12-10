@@ -7,6 +7,8 @@ namespace PoP\Root\StateManagers;
 use PoP\Root\Module\ModuleInterface;
 use PoP\Root\Exception\ComponentNotExistsException;
 
+use function sprintf;
+
 /**
  * Keep a reference to all Components
  */
@@ -48,7 +50,7 @@ class ModuleManager implements ModuleManagerInterface
     public function getModule(string $moduleClass): ModuleInterface
     {
         if (!isset($this->modules[$moduleClass])) {
-            throw new ComponentNotExistsException(\sprintf(
+            throw new ComponentNotExistsException(sprintf(
                 'Module of class \'%s\' does not exist, or it has not been added for initialization',
                 $moduleClass
             ));

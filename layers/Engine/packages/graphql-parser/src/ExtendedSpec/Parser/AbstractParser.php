@@ -36,6 +36,20 @@ use PoP\GraphQLParser\Spec\Parser\Parser as UpstreamParser;
 use PoP\Root\App;
 use PoP\Root\Feedback\FeedbackItemResolution;
 
+use function array_unshift;
+use function array_shift;
+use function array_flip;
+use function count;
+use function array_pop;
+use function is_array;
+use function is_int;
+use function str_starts_with;
+use function substr;
+use function strlen;
+use function in_array;
+use function array_values;
+use function array_unique;
+
 abstract class AbstractParser extends UpstreamParser implements ParserInterface
 {
     /**
@@ -903,7 +917,7 @@ abstract class AbstractParser extends UpstreamParser implements ParserInterface
      */
     protected function isObjectResolvedFieldValueReferenceName(string $name): bool
     {
-        return \str_starts_with(
+        return str_starts_with(
             $name,
             QuerySyntax::OBJECT_RESOLVED_FIELD_VALUE_REFERENCE_PREFIX
         );

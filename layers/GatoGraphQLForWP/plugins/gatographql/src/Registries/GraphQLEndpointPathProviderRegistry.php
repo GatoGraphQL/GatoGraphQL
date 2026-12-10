@@ -6,6 +6,9 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 
 use GatoGraphQL\GatoGraphQL\Services\GraphQLEndpointPathProviders\GraphQLEndpointPathProviderInterface;
 
+use function array_values;
+use function array_filter;
+
 class GraphQLEndpointPathProviderRegistry implements GraphQLEndpointPathProviderRegistryInterface
 {
     /**

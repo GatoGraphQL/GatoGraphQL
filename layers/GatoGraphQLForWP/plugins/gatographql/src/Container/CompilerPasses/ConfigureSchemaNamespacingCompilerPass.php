@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\Container\CompilerPasses;
 
 use PoP\Root\Module\ModuleInterface;
+use GraphQLByPoP\GraphQLServer\Module;
 
 class ConfigureSchemaNamespacingCompilerPass extends AbstractConfigureSchemaNamespacingCompilerPass
 {
@@ -30,7 +31,7 @@ class ConfigureSchemaNamespacingCompilerPass extends AbstractConfigureSchemaName
     {
         return [
             // Gato-owned schema
-            \GraphQLByPoP\GraphQLServer\Module::class,
+            Module::class,
             \PoP\ComponentModel\Module::class,
             \PoP\Engine\Module::class,
             \PoPSchema\HTTPRequests\Module::class,

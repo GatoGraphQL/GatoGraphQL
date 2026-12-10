@@ -9,6 +9,15 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\ValueObject\OptionValues;
 use PoP\Root\Exception\ShouldNotHappenException;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 
+use function array_filter;
+use function array_diff;
+use function array_keys;
+use function sprintf;
+use function implode;
+use function in_array;
+use function array_merge;
+use function array_values;
+
 final class PluginConfigEntriesJsonProvider
 {
     /**

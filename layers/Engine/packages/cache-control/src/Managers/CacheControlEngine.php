@@ -6,6 +6,8 @@ namespace PoP\CacheControl\Managers;
 
 use PoP\Root\App;
 
+use function sprintf;
+
 class CacheControlEngine implements CacheControlEngineInterface
 {
     protected ?int $minimumMaxAge = null;

@@ -11,6 +11,10 @@ use GatoGraphQL\GatoGraphQL\Plugin;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 
+use function array_merge;
+use function __;
+use function sprintf;
+
 class PowerBundleExtensionModuleResolver extends AbstractBundleExtensionModuleResolver
 {
     // public const PRO = Plugin::NAMESPACE . '\\bundle-extensions\\pro';
@@ -59,23 +63,23 @@ class PowerBundleExtensionModuleResolver extends AbstractBundleExtensionModuleRe
 
     public function getName(string $module): string
     {
-        $bundlePlaceholder = \__('“%s” bundle', 'gatographql');
-        $extensionPlaceholder = \__('%s', 'gatographql');
+        $bundlePlaceholder = __('“%s” bundle', 'gatographql');
+        $extensionPlaceholder = __('%s', 'gatographql');
         return match ($module) {
             // self::PRO => \__('Gato GraphQL PRO', 'gatographql'),
-            self::ALL_INCLUSIVE => sprintf($bundlePlaceholder, \__('All Inclusive', 'gatographql')),
-            self::POWER_EXTENSIONS => sprintf($bundlePlaceholder, \__('Power Extensions', 'gatographql')),
+            self::ALL_INCLUSIVE => sprintf($bundlePlaceholder, __('All Inclusive', 'gatographql')),
+            self::POWER_EXTENSIONS => sprintf($bundlePlaceholder, __('Power Extensions', 'gatographql')),
 
-            self::ACCESS_CONTROL => sprintf($extensionPlaceholder, \__('Access Control', 'gatographql')),
-            self::CACHING => sprintf($extensionPlaceholder, \__('Caching', 'gatographql')),
-            self::CUSTOM_ENDPOINTS => sprintf($extensionPlaceholder, \__('Custom Endpoints', 'gatographql')),
-            self::DEPRECATION => sprintf($extensionPlaceholder, \__('Deprecation', 'gatographql')),
-            self::HTTP_CLIENT => sprintf($extensionPlaceholder, \__('HTTP Client', 'gatographql')),
-            self::INTERNAL_GRAPHQL_SERVER => sprintf($extensionPlaceholder, \__('Internal GraphQL Server', 'gatographql')),
-            self::MULTIPLE_QUERY_EXECUTION => sprintf($extensionPlaceholder, \__('Multiple Query Execution', 'gatographql')),
-            self::PERSISTED_QUERIES => sprintf($extensionPlaceholder, \__('Persisted Queries', 'gatographql')),
-            self::QUERY_FUNCTIONS => sprintf($extensionPlaceholder, \__('Query Functions', 'gatographql')),
-            self::SCHEMA_FUNCTIONS => sprintf($extensionPlaceholder, \__('Schema Functions', 'gatographql')),
+            self::ACCESS_CONTROL => sprintf($extensionPlaceholder, __('Access Control', 'gatographql')),
+            self::CACHING => sprintf($extensionPlaceholder, __('Caching', 'gatographql')),
+            self::CUSTOM_ENDPOINTS => sprintf($extensionPlaceholder, __('Custom Endpoints', 'gatographql')),
+            self::DEPRECATION => sprintf($extensionPlaceholder, __('Deprecation', 'gatographql')),
+            self::HTTP_CLIENT => sprintf($extensionPlaceholder, __('HTTP Client', 'gatographql')),
+            self::INTERNAL_GRAPHQL_SERVER => sprintf($extensionPlaceholder, __('Internal GraphQL Server', 'gatographql')),
+            self::MULTIPLE_QUERY_EXECUTION => sprintf($extensionPlaceholder, __('Multiple Query Execution', 'gatographql')),
+            self::PERSISTED_QUERIES => sprintf($extensionPlaceholder, __('Persisted Queries', 'gatographql')),
+            self::QUERY_FUNCTIONS => sprintf($extensionPlaceholder, __('Query Functions', 'gatographql')),
+            self::SCHEMA_FUNCTIONS => sprintf($extensionPlaceholder, __('Schema Functions', 'gatographql')),
             default => $module,
         };
     }
@@ -84,19 +88,19 @@ class PowerBundleExtensionModuleResolver extends AbstractBundleExtensionModuleRe
     {
         return match ($module) {
             // self::PRO => \__('All the PRO extensions for Gato GraphQL, the most powerful GraphQL server for WordPress', 'gatographql'),
-            self::ALL_INCLUSIVE => \__('All Gato GraphQL PRO extensions (including upcoming ones): All the “Power Extensions”, plus all the “Premium Extensions”', 'gatographql'),
-            self::POWER_EXTENSIONS => \__('All of Gato GraphQL\'s power extensions, in a single plugin', 'gatographql'),
+            self::ALL_INCLUSIVE => __('All Gato GraphQL PRO extensions (including upcoming ones): All the “Power Extensions”, plus all the “Premium Extensions”', 'gatographql'),
+            self::POWER_EXTENSIONS => __('All of Gato GraphQL\'s power extensions, in a single plugin', 'gatographql'),
 
-            self::ACCESS_CONTROL => \__('Define Access Control Lists to manage granular access to the API for your users', 'gatographql'),
-            self::CACHING => \__('Make your application faster by providing HTTP Caching for the GraphQL response, and by caching the results of expensive operations', 'gatographql'),
-            self::CUSTOM_ENDPOINTS => \__('Create custom schemas, with custom access rules for different users, each available under its own endpoint', 'gatographql'),
-            self::DEPRECATION => \__('Evolve the GraphQL schema by deprecating fields, and explaining how to replace them, through a user interface', 'gatographql'),
-            self::HTTP_CLIENT => \__('Connect to and interact with external services via their APIs', 'gatographql'),
-            self::INTERNAL_GRAPHQL_SERVER => \__('Execute GraphQL queries directly within your application, using PHP code', 'gatographql'),
-            self::MULTIPLE_QUERY_EXECUTION => \__('Combine multiple GraphQL queries together, and execute them as a single operation, to improve performance and make your queries more manageable', 'gatographql'),
-            self::PERSISTED_QUERIES => \__('Use GraphQL queries to create pre-defined endpoints as in REST, obtaining the benefits from both APIs', 'gatographql'),
-            self::QUERY_FUNCTIONS => \__('Manipulate the values of fields within the GraphQL query, via a collection of utilities and special directives providing meta-programming capabilities', 'gatographql'),
-            self::SCHEMA_FUNCTIONS => \__('Collection of fields and directives added to the GraphQL schema, providing useful functionality', 'gatographql'),
+            self::ACCESS_CONTROL => __('Define Access Control Lists to manage granular access to the API for your users', 'gatographql'),
+            self::CACHING => __('Make your application faster by providing HTTP Caching for the GraphQL response, and by caching the results of expensive operations', 'gatographql'),
+            self::CUSTOM_ENDPOINTS => __('Create custom schemas, with custom access rules for different users, each available under its own endpoint', 'gatographql'),
+            self::DEPRECATION => __('Evolve the GraphQL schema by deprecating fields, and explaining how to replace them, through a user interface', 'gatographql'),
+            self::HTTP_CLIENT => __('Connect to and interact with external services via their APIs', 'gatographql'),
+            self::INTERNAL_GRAPHQL_SERVER => __('Execute GraphQL queries directly within your application, using PHP code', 'gatographql'),
+            self::MULTIPLE_QUERY_EXECUTION => __('Combine multiple GraphQL queries together, and execute them as a single operation, to improve performance and make your queries more manageable', 'gatographql'),
+            self::PERSISTED_QUERIES => __('Use GraphQL queries to create pre-defined endpoints as in REST, obtaining the benefits from both APIs', 'gatographql'),
+            self::QUERY_FUNCTIONS => __('Manipulate the values of fields within the GraphQL query, via a collection of utilities and special directives providing meta-programming capabilities', 'gatographql'),
+            self::SCHEMA_FUNCTIONS => __('Collection of fields and directives added to the GraphQL schema, providing useful functionality', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

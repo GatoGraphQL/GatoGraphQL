@@ -6,6 +6,11 @@ namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use RuntimeException;
 
+use function file_get_contents;
+use function sprintf;
+use function json_encode;
+use function json_decode;
+
 abstract class AbstractOrderedFieldsFixtureQueryExecutionGraphQLServerTestCase extends AbstractFixtureQueryExecutionGraphQLServerTestCase
 {
     /**

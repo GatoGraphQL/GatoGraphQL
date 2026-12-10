@@ -9,6 +9,8 @@ use PoP\ComponentModel\TypeResolvers\InputObjectType\AbstractQueryableInputObjec
 use PoPSchema\SchemaCommons\TypeResolvers\ScalarType\DateScalarTypeResolver;
 use stdClass;
 
+use function is_array;
+
 class DateQueryInputObjectTypeResolver extends AbstractQueryableInputObjectTypeResolver
 {
     private ?DateScalarTypeResolver $dateScalarTypeResolver = null;

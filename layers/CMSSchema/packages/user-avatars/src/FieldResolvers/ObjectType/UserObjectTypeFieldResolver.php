@@ -22,6 +22,9 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\IntScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\App;
 
+use function hash;
+use function json_encode;
+
 class UserObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?UserAvatarTypeAPIInterface $userAvatarTypeAPI = null;

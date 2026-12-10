@@ -11,6 +11,8 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function array_merge;
+
 abstract class AbstractAddAuthorInputFieldsInputObjectTypeHookSet extends AbstractHookSet
 {
     use AddOrRemoveAuthorInputFieldsInputObjectTypeHookSetTrait;

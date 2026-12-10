@@ -12,6 +12,10 @@ use PoP\ComponentModel\FieldResolvers\ObjectType\ObjectTypeFieldResolverInterfac
 use PoP\ComponentModel\TypeResolvers\InterfaceType\InterfaceTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 
+use function array_values;
+use function array_diff;
+use function array_filter;
+
 trait ExcludeFieldNamesFromSchemaTypeResolverTrait
 {
     /**

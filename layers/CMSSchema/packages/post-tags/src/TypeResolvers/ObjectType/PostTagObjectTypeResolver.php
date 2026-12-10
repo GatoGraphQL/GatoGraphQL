@@ -10,6 +10,8 @@ use PoPCMSSchema\PostTags\TypeAPIs\PostTagTypeAPIInterface;
 use PoPCMSSchema\Tags\TypeAPIs\TagTypeAPIInterface;
 use PoPCMSSchema\Tags\TypeResolvers\ObjectType\AbstractTagObjectTypeResolver;
 
+use function sprintf;
+
 class PostTagObjectTypeResolver extends AbstractTagObjectTypeResolver
 {
     private ?PostTagObjectTypeDataLoader $postTagObjectTypeDataLoader = null;

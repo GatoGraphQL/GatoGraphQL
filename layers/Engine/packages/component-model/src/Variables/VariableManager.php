@@ -9,6 +9,9 @@ use PoP\Root\App;
 use PoP\Root\Module as RootModule;
 use PoP\Root\ModuleConfiguration as RootModuleConfiguration;
 
+use function array_merge;
+use function is_array;
+
 class VariableManager implements VariableManagerInterface
 {
     /**

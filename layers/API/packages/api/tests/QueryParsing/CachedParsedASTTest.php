@@ -9,6 +9,10 @@ use PoP\GraphQLParser\Spec\Parser\Ast\Document;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\GraphQLParser\Spec\Parser\Parser;
 
+use function unserialize;
+use function serialize;
+use function count;
+
 class CachedParsedASTTest extends TestCase
 {
     private const QUERY = <<<'GQL'

@@ -17,6 +17,10 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use WP_Term;
 
+use function get_nav_menu_locations;
+use function array_keys;
+use function array_filter;
+
 class MenuObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;
@@ -129,7 +133,7 @@ class MenuObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
             case 'count':
                 return $menu->count;
             case 'locations':
-                $locationMenuIDs = \get_nav_menu_locations();
+                $locationMenuIDs = get_nav_menu_locations();
                 return array_keys(
                     array_filter(
                         $locationMenuIDs,

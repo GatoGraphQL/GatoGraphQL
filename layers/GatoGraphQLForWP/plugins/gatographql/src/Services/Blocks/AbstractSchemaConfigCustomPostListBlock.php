@@ -12,6 +12,13 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\CPTUtils;
 use PoP\Root\App;
 use WP_Post;
 
+use function get_posts;
+use function get_permalink;
+use function sprintf;
+use function array_diff;
+use function __;
+use function implode;
+
 abstract class AbstractSchemaConfigCustomPostListBlock extends AbstractSchemaConfigCustomizableConfigurationBlock
 {
     private ?BlockRenderingHelpers $blockRenderingHelpers = null;
@@ -52,7 +59,7 @@ abstract class AbstractSchemaConfigCustomPostListBlock extends AbstractSchemaCon
             /**
              * @var WP_Post[]
              */
-            $postObjects = \get_posts([
+            $postObjects = get_posts([
                 'include' => $postListIDs,
                 'posts_per_page' => -1,
                 'post_type' => $this->getCustomPostType(),
@@ -67,14 +74,14 @@ abstract class AbstractSchemaConfigCustomPostListBlock extends AbstractSchemaCon
             foreach ($postObjects as $postObject) {
                 $foundPostListIDs[] = $postObject->ID;
                 $postDescription = $cptUtils->getCustomPostDescription($postObject);
-                $permalink = \get_permalink($postObject->ID);
+                $permalink = get_permalink($postObject->ID);
                 $postContentElems[] = ($permalink ?
-                    \sprintf(
+                    sprintf(
                         '<code><a href="%s">%s</a></code>',
                         $permalink,
                         $blockRenderingHelpers->getCustomPostTitle($postObject)
                     ) :
-                    \sprintf(
+                    sprintf(
                         '<code>%s</code>',
                         $blockRenderingHelpers->getCustomPostTitle($postObject)
                     )
@@ -89,10 +96,10 @@ abstract class AbstractSchemaConfigCustomPostListBlock extends AbstractSchemaCon
                 $foundPostListIDs
             );
             foreach ($notFoundPostListIDs as $notFoundPostID) {
-                $postContentElems[] = \sprintf(
+                $postContentElems[] = sprintf(
                     '<code>%s</code>',
-                    \sprintf(
-                        \__('Undefined item with ID %s', 'gatographql'),
+                    sprintf(
+                        __('Undefined item with ID %s', 'gatographql'),
                         $notFoundPostID
                     )
                 );

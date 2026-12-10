@@ -9,6 +9,9 @@ use GatoGraphQL\GatoGraphQL\PluginSkeleton\MainPluginInitializationConfiguration
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\PluginInfoInterface;
 use PoP\Root\Environment as RootEnvironment;
 
+use function dirname;
+use function plugin_dir_url;
+
 /**
  * This class is not used by Gato GraphQL.
  *
@@ -26,8 +29,8 @@ abstract class AbstractStandalonePlugin extends Plugin
         ?string $commitHash = null, /** Useful for development to regenerate the container when testing the generated plugin */
         ?MainPluginInitializationConfigurationInterface $pluginInitializationConfiguration = null,
     ) {
-        $pluginFolder = \dirname($pluginFile) . '/' . $this->getGatoGraphQLComposerRelativePath();
-        $pluginURL = \plugin_dir_url($pluginFile) . $this->getGatoGraphQLComposerRelativePath() . '/';
+        $pluginFolder = dirname($pluginFile) . '/' . $this->getGatoGraphQLComposerRelativePath();
+        $pluginURL = plugin_dir_url($pluginFile) . $this->getGatoGraphQLComposerRelativePath() . '/';
 
         parent::__construct(
             $pluginFile,

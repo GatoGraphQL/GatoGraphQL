@@ -6,6 +6,8 @@ namespace PoPSchema\SchemaCommons\TypeResolvers\ScalarType;
 
 use DateTimeInterface;
 
+use function array_merge;
+
 class DateScalarTypeResolver extends AbstractDateTimeScalarTypeResolver
 {
     public function getTypeName(): string

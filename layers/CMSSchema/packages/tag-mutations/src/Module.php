@@ -7,6 +7,8 @@ namespace PoPCMSSchema\TagMutations;
 use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ModuleInterface;
 
+use function dirname;
+
 class Module extends AbstractModule
 {
     protected function requiresSatisfyingModule(): bool

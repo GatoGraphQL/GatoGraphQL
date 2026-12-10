@@ -7,6 +7,8 @@ namespace PoP\ComponentModel\TypeResolvers\UnionType;
 use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 
 use function explode;
+use function is_int;
+use function count;
 
 class UnionTypeHelpers
 {

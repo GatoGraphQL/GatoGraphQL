@@ -9,6 +9,12 @@ use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 use PoP\ComponentModel\Misc\GeneralUtils;
 
+use function sprintf;
+use function implode;
+use function str_replace;
+use function array_keys;
+use function array_values;
+
 /**
  * About menu page
  */

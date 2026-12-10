@@ -20,6 +20,12 @@ use GraphQLByPoP\GraphQLEndpointForWP\ModuleConfiguration as GraphQLEndpointForW
 use PoP\ComponentModel\Misc\GeneralUtils;
 use PoP\Root\App;
 
+use function __;
+use function sprintf;
+use function in_array;
+use function ltrim;
+use function admin_url;
+
 class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityModuleResolver
 {
     use ModuleResolverTrait;
@@ -96,8 +102,8 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
     public function getName(string $module): string
     {
         return match ($module) {
-            self::PRIVATE_ENDPOINT => \__('Private Endpoint', 'gatographql'),
-            self::SINGLE_ENDPOINT => \__('Single Endpoint', 'gatographql'),
+            self::PRIVATE_ENDPOINT => __('Private Endpoint', 'gatographql'),
+            self::SINGLE_ENDPOINT => __('Single Endpoint', 'gatographql'),
             default => $module,
         };
     }
@@ -107,12 +113,12 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
         /** @var GraphQLEndpointForWPModuleConfiguration */
         $moduleConfiguration = App::getModule(GraphQLEndpointForWPModule::class)->getConfiguration();
         return match ($module) {
-            self::PRIVATE_ENDPOINT => \sprintf(
-                \__('Private GraphQL endpoint, accessible only within the wp-admin, under <code>%s</code>', 'gatographql'),
+            self::PRIVATE_ENDPOINT => sprintf(
+                __('Private GraphQL endpoint, accessible only within the wp-admin, under <code>%s</code>', 'gatographql'),
                 $this->getEndpointHelpers()->getAdminGraphQLEndpoint()
             ),
-            self::SINGLE_ENDPOINT => \sprintf(
-                \__('Expose the single GraphQL endpoint under <code>%s</code>', 'gatographql'),
+            self::SINGLE_ENDPOINT => sprintf(
+                __('Expose the single GraphQL endpoint under <code>%s</code>', 'gatographql'),
                 $moduleConfiguration->getGraphQLAPIEndpoint()
             ),
             default => parent::getDescription($module)
@@ -182,8 +188,8 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Endpoint path', 'gatographql'),
-                Properties::DESCRIPTION => \__('The URL path of the single GraphQL endpoint.', 'gatographql'),
+                Properties::TITLE => __('Endpoint path', 'gatographql'),
+                Properties::DESCRIPTION => __('The URL path of the single GraphQL endpoint.', 'gatographql'),
                 Properties::DOCS_URL => 'https://gatographql.com/guides/config/enabling-and-configuring-the-single-endpoint',
                 Properties::TYPE => Properties::TYPE_STRING,
             ];
@@ -200,7 +206,7 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
                 self::PRIVATE_ENDPOINT => sprintf(
                     '%s%s',
                     sprintf(
-                        \__('The Schema Configuration of private endpoint <code>%s</code>.', 'gatographql'),
+                        __('The Schema Configuration of private endpoint <code>%s</code>.', 'gatographql'),
                         ltrim(
                             GeneralUtils::removeDomain($this->getEndpointHelpers()->getAdminGraphQLEndpoint()),
                             '/'
@@ -208,12 +214,12 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
                     ),
                     $this->getCollapsible(
                         sprintf(
-                            \__('The private endpoint powers the admin\'s <a href="%1$s" target="_blank">GraphiQL%4$s</a> and <a href="%2$s" target="_blank">Interactive Schema%4$s</a> clients, and can <a href="%3$s" target="_blank">feed data to blocks%4$s</a>.', 'gatographql'),
-                            \admin_url(sprintf(
+                            __('The private endpoint powers the admin\'s <a href="%1$s" target="_blank">GraphiQL%4$s</a> and <a href="%2$s" target="_blank">Interactive Schema%4$s</a> clients, and can <a href="%3$s" target="_blank">feed data to blocks%4$s</a>.', 'gatographql'),
+                            admin_url(sprintf(
                                 'admin.php?page=%s',
                                 $this->getGraphiQLMenuPage()->getScreenID()
                             )),
-                            \admin_url(sprintf(
+                            admin_url(sprintf(
                                 'admin.php?page=%s',
                                 $this->getGraphQLVoyagerMenuPage()->getScreenID()
                             )),
@@ -222,11 +228,11 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
                         )
                     ),
                 ),
-                self::SINGLE_ENDPOINT => \__('The Schema Configuration of the single endpoint.', 'gatographql'),
+                self::SINGLE_ENDPOINT => __('The Schema Configuration of the single endpoint.', 'gatographql'),
             };
             // Build all the possible values by fetching all the Schema Configuration posts
             $possibleValues = [
-                ModuleSettingOptionValues::NO_VALUE_ID => \__('None', 'gatographql'),
+                ModuleSettingOptionValues::NO_VALUE_ID => __('None', 'gatographql'),
             ];
             foreach ($this->getSchemaConfigurationCustomPosts() as $customPost) {
                 $possibleValues[$customPost->ID] = $customPost->post_title;
@@ -242,8 +248,8 @@ class EndpointFunctionalityModuleResolver extends AbstractEndpointFunctionalityM
                     self::PRIVATE_ENDPOINT,
                     self::SINGLE_ENDPOINT,
                 ])
-                    ? \__('Schema Configuration', 'gatographql')
-                    : \__('Default Schema Configuration', 'gatographql'),
+                    ? __('Schema Configuration', 'gatographql')
+                    : __('Default Schema Configuration', 'gatographql'),
                 Properties::DESCRIPTION => $description,
                 Properties::TYPE => Properties::TYPE_INT,
                 // Fetch all Schema Configurations from the DB

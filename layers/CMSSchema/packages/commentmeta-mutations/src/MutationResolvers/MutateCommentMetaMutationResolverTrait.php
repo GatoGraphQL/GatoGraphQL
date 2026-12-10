@@ -8,6 +8,8 @@ use PoPCMSSchema\MetaMutations\MutationResolvers\MutateEntityMetaMutationResolve
 use PoPCMSSchema\Meta\TypeAPIs\MetaTypeAPIInterface;
 use PoPCMSSchema\CommentMeta\TypeAPIs\CommentMetaTypeAPIInterface;
 
+use function in_array;
+
 trait MutateCommentMetaMutationResolverTrait
 {
     use MutateEntityMetaMutationResolverTrait;

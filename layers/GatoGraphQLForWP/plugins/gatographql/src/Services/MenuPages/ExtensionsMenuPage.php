@@ -12,6 +12,10 @@ use GatoGraphQL\GatoGraphQL\Module;
 use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 
+use function __;
+use function admin_url;
+use function sprintf;
+
 /**
  * Extension menu page
  */
@@ -51,7 +55,7 @@ class ExtensionsMenuPage extends AbstractTableMenuPage
 
     protected function getScreenOptionLabel(): string
     {
-        return \__('Extensions', 'gatographql');
+        return __('Extensions', 'gatographql');
     }
 
     /**
@@ -99,7 +103,7 @@ class ExtensionsMenuPage extends AbstractTableMenuPage
         parent::printHeader();
 
         $headerMessage_safe = $this->getHeaderMessage();
-        $extensionDocsURL = \admin_url(sprintf(
+        $extensionDocsURL = admin_url(sprintf(
             'admin.php?page=%s',
             $this->getExtensionDocsMenuPage()->getScreenID()
         ));

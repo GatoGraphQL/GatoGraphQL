@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use PoP\ComponentModel\Module;
+use PoP\ComponentModel\Environment;
 
 class FixtureQueryExecutionGraphQLServerTest extends AbstractFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -24,8 +26,8 @@ class FixtureQueryExecutionGraphQLServerTest extends AbstractFixtureQueryExecuti
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::EXPOSE_CORE_FUNCTIONALITY_GLOBAL_FIELDS => true,
+                Module::class => [
+                    Environment::EXPOSE_CORE_FUNCTIONALITY_GLOBAL_FIELDS => true,
                 ],
             ]
         ];

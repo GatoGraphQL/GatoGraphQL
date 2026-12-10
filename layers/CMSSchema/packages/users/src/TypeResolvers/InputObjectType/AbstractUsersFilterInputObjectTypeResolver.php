@@ -7,6 +7,8 @@ namespace PoPCMSSchema\Users\TypeResolvers\InputObjectType;
 use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\AbstractObjectsFilterInputObjectTypeResolver;
 
+use function array_merge;
+
 abstract class AbstractUsersFilterInputObjectTypeResolver extends AbstractObjectsFilterInputObjectTypeResolver
 {
     private ?UserSearchByOneofInputObjectTypeResolver $userSearchByOneofInputObjectTypeResolver = null;

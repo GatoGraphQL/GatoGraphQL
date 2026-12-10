@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace GraphQLByPoP\GraphQLServer\Schema;
 
+use function sprintf;
+use function is_array;
+use function array_values;
+use function implode;
+use function array_map;
+use function is_string;
+use function json_encode;
+
 class GraphQLSchemaHelpers
 {
     /**

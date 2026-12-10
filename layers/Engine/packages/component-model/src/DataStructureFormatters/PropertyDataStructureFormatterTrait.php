@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\DataStructureFormatters;
 
+use function implode;
+use function is_array;
+use function is_int;
+use function sprintf;
+
 trait PropertyDataStructureFormatterTrait
 {
     public function getContentType(): string

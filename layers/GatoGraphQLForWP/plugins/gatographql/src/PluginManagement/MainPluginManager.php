@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\PluginManagement;
 use GatoGraphQL\GatoGraphQL\Exception\MainPluginNotRegisteredException;
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\MainPluginInterface;
 
+use function sprintf;
+
 class MainPluginManager extends AbstractPluginManager
 {
     private ?MainPluginInterface $mainPlugin = null;

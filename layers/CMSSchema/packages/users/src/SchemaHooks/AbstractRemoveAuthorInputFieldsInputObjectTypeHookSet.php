@@ -11,6 +11,8 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function array_keys;
+
 abstract class AbstractRemoveAuthorInputFieldsInputObjectTypeHookSet extends AbstractHookSet
 {
     use AddOrRemoveAuthorInputFieldsInputObjectTypeHookSetTrait;

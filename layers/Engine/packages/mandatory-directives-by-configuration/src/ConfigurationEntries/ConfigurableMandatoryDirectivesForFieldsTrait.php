@@ -10,6 +10,13 @@ use PoP\ComponentModel\FieldResolvers\ObjectType\ObjectTypeFieldResolverInterfac
 use PoP\ComponentModel\TypeResolvers\InterfaceType\InterfaceTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 
+use function array_values;
+use function array_unique;
+use function array_map;
+use function get_class;
+use function array_filter;
+use function in_array;
+
 trait ConfigurableMandatoryDirectivesForFieldsTrait
 {
     /**

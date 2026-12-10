@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 
 use GatoGraphQL\GatoGraphQL\Services\Taxonomies\TaxonomyInterface;
 
+use function array_filter;
+
 class TaxonomyRegistry implements TaxonomyRegistryInterface
 {
     /**

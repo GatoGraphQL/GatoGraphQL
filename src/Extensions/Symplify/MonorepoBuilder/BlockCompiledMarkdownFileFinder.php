@@ -8,6 +8,8 @@ use Symfony\Component\Finder\Finder;
 use Symplify\SmartFileSystem\Finder\FinderSanitizer;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function array_map;
+
 final class BlockCompiledMarkdownFileFinder
 {
     public function __construct(

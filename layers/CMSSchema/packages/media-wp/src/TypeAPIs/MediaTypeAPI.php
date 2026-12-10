@@ -11,6 +11,12 @@ use WP_Post;
 
 use function get_post;
 use function wp_get_attachment_image_src;
+use function is_object;
+use function wp_get_attachment_url;
+use function wp_get_attachment_image_srcset;
+use function wp_calculate_image_sizes;
+use function array_merge;
+use function implode;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
@@ -36,7 +42,7 @@ class MediaTypeAPI extends AbstractCustomPostTypeAPI implements MediaTypeAPIInte
         } else {
             $mediaItemID = $mediaItemObjectOrID;
         }
-        $url = \wp_get_attachment_url((int)$mediaItemID);
+        $url = wp_get_attachment_url((int)$mediaItemID);
         if ($url === false) {
             return null;
         }
@@ -79,7 +85,7 @@ class MediaTypeAPI extends AbstractCustomPostTypeAPI implements MediaTypeAPIInte
         } else {
             $mediaItemID = $mediaItemObjectOrID;
         }
-        $srcSet = \wp_get_attachment_image_srcset((int)$mediaItemID, $size ?? '');
+        $srcSet = wp_get_attachment_image_srcset((int)$mediaItemID, $size ?? '');
         if ($srcSet === false) {
             return null;
         }
@@ -101,7 +107,7 @@ class MediaTypeAPI extends AbstractCustomPostTypeAPI implements MediaTypeAPIInte
         }
         /** @var int[] */
         $imageSize = [(int)$imageProperties['width'], (int)$imageProperties['height']];
-        $sizes = \wp_calculate_image_sizes($imageSize, $imageProperties['src'], null, (int)$mediaItemID);
+        $sizes = wp_calculate_image_sizes($imageSize, $imageProperties['src'], null, (int)$mediaItemID);
         if ($sizes === false) {
             return null;
         }

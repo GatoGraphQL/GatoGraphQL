@@ -7,6 +7,10 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 use GatoGraphQL\GatoGraphQL\Exception\SettingsCategoryNotExistsException;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolverInterface;
 
+use function sprintf;
+use function __;
+use function uksort;
+
 class SettingsCategoryRegistry implements SettingsCategoryRegistryInterface
 {
     /**
@@ -37,7 +41,7 @@ class SettingsCategoryRegistry implements SettingsCategoryRegistryInterface
     {
         if (!isset($this->settingsCategorySettingsCategoryResolvers[$settingsCategory])) {
             throw new SettingsCategoryNotExistsException(sprintf(
-                \__('Settings Category \'%s\' does not exist', 'gatographql'),
+                __('Settings Category \'%s\' does not exist', 'gatographql'),
                 $settingsCategory
             ));
         }

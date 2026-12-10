@@ -8,6 +8,8 @@ use PoP\ComponentModel\Component\Component;
 use PoP\ComponentModel\Constants\HookNames;
 use PoP\Root\App;
 
+use function array_merge;
+
 trait DataloadComponentProcessorTrait
 {
     use FormattableModuleTrait;

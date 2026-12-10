@@ -8,6 +8,9 @@ use PoP\GraphQLParser\Spec\Parser\Ast\Argument;
 use PoP\GraphQLParser\Spec\Parser\Ast\Directive;
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function count;
+use function array_unshift;
+
 class MetaDirective extends Directive
 {
     /**

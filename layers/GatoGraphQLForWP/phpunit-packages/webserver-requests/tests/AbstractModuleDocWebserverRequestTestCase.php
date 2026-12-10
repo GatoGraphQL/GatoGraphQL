@@ -6,6 +6,9 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
 use Psr\Http\Message\ResponseInterface;
 
+use function strrpos;
+use function substr;
+
 abstract class AbstractModuleDocWebserverRequestTestCase extends AbstractWPAdminPageWebserverRequestTestCase
 {
     use WordPressAuthenticatedUserWebserverRequestTestCaseTrait;

@@ -10,6 +10,8 @@ use PoPCMSSchema\Users\ModuleConfiguration;
 use PoPCMSSchema\Users\TypeResolvers\EnumType\UserOrderByEnumTypeResolver as UpstreamUserOrderByEnumTypeResolver;
 use PoPWPSchema\Users\Constants\UserOrderBy;
 
+use function array_merge;
+
 /**
  * The "order by" parameters are defined here:
  *

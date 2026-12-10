@@ -6,6 +6,9 @@ namespace GatoGraphQL\GatoGraphQL\StaticHelpers;
 
 use GatoGraphQL\GatoGraphQL\PluginApp;
 
+use function constant;
+use function defined;
+
 class PluginEnvironmentHelpers
 {
     /**

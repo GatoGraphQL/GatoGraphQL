@@ -11,6 +11,8 @@ use Symplify\MonorepoBuilder\FileSystem\ComposerJsonProvider;
 use Symplify\MonorepoBuilder\Package\PackageNamesProvider;
 use Symplify\MonorepoBuilder\Release\Contract\ReleaseWorker\ReleaseWorkerInterface;
 
+use function sprintf;
+
 /**
  * Same as Symplify's worker, but using the custom VersionUtils,
  * which can also open the next "major" version.

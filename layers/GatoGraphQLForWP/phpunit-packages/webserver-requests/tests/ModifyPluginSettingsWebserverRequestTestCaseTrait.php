@@ -11,6 +11,14 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Constants\Params;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Response\ResponseKeys;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Constants\RESTAPIEndpoints;
 
+use function sprintf;
+use function is_array;
+use function json_encode;
+use function array_values;
+use function array_filter;
+use function count;
+use function json_decode;
+
 trait ModifyPluginSettingsWebserverRequestTestCaseTrait
 {
     use RequestRESTAPIWordPressAuthenticatedUserWebserverRequestTestTrait;

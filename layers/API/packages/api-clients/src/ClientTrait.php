@@ -7,6 +7,15 @@ namespace PoPAPI\APIClients;
 use PoP\ComponentModel\Configuration\RequestHelpers;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function file_get_contents;
+use function sprintf;
+use function str_replace;
+use function trim;
+use function str_starts_with;
+use function preg_replace;
+use function str_contains;
+use function urlencode;
+
 trait ClientTrait
 {
     private ?string $clientHTMLCache = null;
@@ -62,7 +71,7 @@ trait ClientTrait
         // Read from the static HTML files and replace their endpoints
         $assetRelativePath = $this->getClientRelativePath();
         $file = $this->getModuleBaseDir() . $assetRelativePath . '/' . $this->getIndexFilename();
-        $fileContents = \file_get_contents($file, true);
+        $fileContents = file_get_contents($file, true);
         if ($fileContents === false) {
             throw new ShouldNotHappenException(
                 sprintf(
@@ -82,9 +91,9 @@ trait ClientTrait
             // GraphiQL Explorer loads under "/assets...", so the dirname starts with "/"
             // But otherwise it does not. So don't add "/" again if it already has
             $assetDirname = $this->getAssetDirname();
-            $fileContents = \str_replace(
+            $fileContents = str_replace(
                 '"' . $assetDirname . '/',
-                '"' . \trim($moduleBaseURL, '/') . $assetRelativePath . (\str_starts_with($assetDirname, '/') ? '' : '/') . $assetDirname . '/',
+                '"' . trim($moduleBaseURL, '/') . $assetRelativePath . (str_starts_with($assetDirname, '/') ? '' : '/') . $assetDirname . '/',
                 $fileContents
             );
         }
@@ -120,8 +129,8 @@ trait ClientTrait
         // }
         // Modify the endpoint, as a param to the script.
         // GraphiQL Explorer doesn't have other params. Otherwise it does, so check for "?"
-        $jsFileHasParams = \str_contains($fileContents, '/' . $jsFileName . '?');
-        $fileContents = \str_replace(
+        $jsFileHasParams = str_contains($fileContents, '/' . $jsFileName . '?');
+        $fileContents = str_replace(
             '/' . $jsFileName . ($jsFileHasParams ? '?' : ''),
             '/' . $jsFileName . '?endpoint=' . urlencode($endpoint) . ($jsFileHasParams ? '&' : ''),
             $fileContents

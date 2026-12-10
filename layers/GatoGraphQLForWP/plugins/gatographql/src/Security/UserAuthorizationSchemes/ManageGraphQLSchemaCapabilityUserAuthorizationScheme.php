@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes;
 
 use GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes\AbstractByCapabilityUserAuthorizationScheme;
 
+use function constant;
+
 class ManageGraphQLSchemaCapabilityUserAuthorizationScheme extends AbstractByCapabilityUserAuthorizationScheme
 {
     public function getSchemaEditorAccessCapability(): string

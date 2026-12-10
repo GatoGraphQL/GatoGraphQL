@@ -12,6 +12,10 @@ use PoPCMSSchema\SchemaCommons\CMS\CMSServiceInterface;
 use PoPCMSSchema\SchemaCommons\Module;
 use PoPCMSSchema\SchemaCommons\ModuleConfiguration;
 
+use function preg_replace;
+use function substr;
+use function strlen;
+
 class RoutingHookSet extends AbstractHookSet
 {
     private ?CMSServiceInterface $cmsService = null;

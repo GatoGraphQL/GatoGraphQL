@@ -9,6 +9,11 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\AbstractScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function libxml_use_internal_errors;
+use function simplexml_load_string;
+use function libxml_get_errors;
+use function libxml_clear_errors;
+
 /**
  * @see https://spec.graphql.org/draft/#sec-Scalars.Custom-Scalars
  */
@@ -54,8 +59,8 @@ class XMLScalarTypeResolver extends AbstractScalarTypeResolver
         AstInterface $astNode,
         ObjectTypeFieldResolutionFeedbackStore $objectTypeFieldResolutionFeedbackStore,
     ): void {
-        \libxml_use_internal_errors(true);
-        $parsed = \simplexml_load_string($inputValue);
+        libxml_use_internal_errors(true);
+        $parsed = simplexml_load_string($inputValue);
         if ($parsed !== false) {
             return;
         }
@@ -70,6 +75,6 @@ class XMLScalarTypeResolver extends AbstractScalarTypeResolver
             $objectTypeFieldResolutionFeedbackStore,
             ['problems' => $errorMessages]
         );
-        \libxml_clear_errors();
+        libxml_clear_errors();
     }
 }

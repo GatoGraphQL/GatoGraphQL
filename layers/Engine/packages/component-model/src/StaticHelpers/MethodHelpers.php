@@ -9,6 +9,11 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 use stdClass;
 
+use function array_values;
+use function array_intersect;
+use function is_array;
+use function array_is_list;
+
 class MethodHelpers
 {
     /**

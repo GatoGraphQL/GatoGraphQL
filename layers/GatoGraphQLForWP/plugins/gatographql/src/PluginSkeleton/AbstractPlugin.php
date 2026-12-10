@@ -22,6 +22,23 @@ use function add_action;
 use function delete_option;
 use function get_option;
 use function flush_rewrite_rules;
+use function plugin_basename;
+use function dirname;
+use function plugin_dir_url;
+use function get_called_class;
+use function class_exists;
+use function array_values;
+use function array_filter;
+use function str_starts_with;
+use function register_deactivation_hook;
+use function update_option;
+use function strpos;
+use function substr;
+use function get_transient;
+use function set_transient;
+use function delete_transient;
+use function strtoupper;
+use function strtolower;
 
 abstract class AbstractPlugin implements PluginInterface
 {
@@ -44,11 +61,11 @@ abstract class AbstractPlugin implements PluginInterface
         ?string $pluginFolder = null, /** Useful to override by standalone plugins */
         ?string $pluginURL = null, /** Useful to override by standalone plugins */
     ) {
-        $this->pluginBaseName = \plugin_basename($pluginFile);
+        $this->pluginBaseName = plugin_basename($pluginFile);
         $this->pluginSlug = dirname($this->pluginBaseName);
         $this->pluginName = $pluginName ?? $this->pluginBaseName;
         $this->pluginFolder = $pluginFolder ?? dirname($this->pluginFile);
-        $this->pluginURL = $pluginURL ?? \plugin_dir_url($this->pluginFile);
+        $this->pluginURL = $pluginURL ?? plugin_dir_url($this->pluginFile);
         $this->pluginScopingTopLevelNamespace = ScopingHelpers::getPluginInternalScopingTopLevelNamespace($this->pluginName);
 
         // Have the Plugin set its own info on the corresponding PluginInfo
@@ -181,7 +198,7 @@ abstract class AbstractPlugin implements PluginInterface
      */
     protected function getPluginInfoClass(): ?string
     {
-        return $this->getPluginInfoClassFromPluginClass(\get_called_class());
+        return $this->getPluginInfoClassFromPluginClass(get_called_class());
     }
 
     /**
@@ -251,7 +268,7 @@ abstract class AbstractPlugin implements PluginInterface
      */
     protected function getModuleClass(): string
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         /** @var class-string<ModuleInterface> */
         return $classNamespace . '\\' . $this->getModuleClassname();
     }
@@ -373,7 +390,7 @@ abstract class AbstractPlugin implements PluginInterface
     public function setup(): void
     {
         // Functions to execute when activating/deactivating the plugin
-        \register_deactivation_hook($this->getPluginFile(), $this->deactivate(...));
+        register_deactivation_hook($this->getPluginFile(), $this->deactivate(...));
 
         /**
          * PoP depends on hook "init" to set-up the endpoint rewrite,
@@ -429,7 +446,7 @@ abstract class AbstractPlugin implements PluginInterface
         $option = $optionNamespacer->namespaceOption(PluginOptions::PLUGIN_VERSIONS);
         $pluginVersions = get_option($option, []);
         unset($pluginVersions[$this->pluginBaseName]);
-        \update_option($option, $pluginVersions, false);
+        update_option($option, $pluginVersions, false);
 
         /**
          * Have the next request compare the versions in full, so that
@@ -539,15 +556,15 @@ abstract class AbstractPlugin implements PluginInterface
          * this logic
          */
         $transientName = $this->getPluginNamespace() . '-installing-plugin-setup-data';
-        $transient = \get_transient($transientName);
+        $transient = get_transient($transientName);
         if ($transient !== false) {
             // Another instance is executing this code right now
             return;
         }
 
-        \set_transient($transientName, true, 30);
+        set_transient($transientName, true, 30);
         $this->installPluginSetupData($previousVersion);
-        \delete_transient($transientName);
+        delete_transient($transientName);
     }
 
     /**

@@ -15,6 +15,11 @@ use PoP\Root\Services\AbstractBasicService;
 
 use function is_admin;
 use function sanitize_file_name;
+use function hash;
+use function implode;
+use function substr;
+
+use const DIRECTORY_SEPARATOR;
 
 /**
  * Inject configuration to the cache
@@ -163,7 +168,7 @@ abstract class AbstractCacheConfigurationManager extends AbstractBasicService im
         /** @var MainPluginInfoInterface */
         $mainPluginInfo = PluginApp::getMainPlugin()->getInfo();
         $mainPluginCacheDir = $mainPluginInfo->getCacheDir();
-        return $mainPluginCacheDir . \DIRECTORY_SEPARATOR . $this->getDirectoryName();
+        return $mainPluginCacheDir . DIRECTORY_SEPARATOR . $this->getDirectoryName();
     }
 
     /**

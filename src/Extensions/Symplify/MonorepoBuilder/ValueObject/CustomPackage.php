@@ -8,6 +8,8 @@ use Nette\Utils\Strings;
 use Symplify\ComposerJsonManipulator\ValueObject\ComposerJsonSection;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function file_exists;
+
 final class CustomPackage
 {
     private SmartFileInfo $rootDirectoryFileInfo;

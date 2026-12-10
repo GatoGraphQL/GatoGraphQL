@@ -11,6 +11,9 @@ use Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function trim;
+use function sprintf;
+
 final class GuardOnDefaultBranchReleaseWorker implements ReleaseWorkerInterface
 {
     private string $branchName;

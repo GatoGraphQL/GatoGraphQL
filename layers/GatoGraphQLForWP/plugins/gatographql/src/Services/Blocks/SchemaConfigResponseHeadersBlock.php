@@ -7,6 +7,10 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 use GatoGraphQL\GatoGraphQL\Constants\BlockAttributeNames;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 
+use function sprintf;
+use function implode;
+use function __;
+
 class SchemaConfigResponseHeadersBlock extends AbstractSchemaConfigCustomizableConfigurationBlock
 {
     use MainPluginBlockTrait;
@@ -43,14 +47,14 @@ class SchemaConfigResponseHeadersBlock extends AbstractSchemaConfigCustomizableC
                 ) :
                 sprintf(
                     '<p><em>%s</em></p>',
-                    \__('(not set)', 'gatographql')
+                    __('(not set)', 'gatographql')
                 )
         );
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Response Headers', 'gatographql');
+        return __('Response Headers', 'gatographql');
     }
 
     /**

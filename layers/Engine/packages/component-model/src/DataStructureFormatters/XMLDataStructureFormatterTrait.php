@@ -6,6 +6,10 @@ namespace PoP\ComponentModel\DataStructureFormatters;
 
 use SimpleXMLElement;
 
+use function is_numeric;
+use function is_array;
+use function htmlspecialchars;
+
 trait XMLDataStructureFormatterTrait
 {
     public function getContentType(): string

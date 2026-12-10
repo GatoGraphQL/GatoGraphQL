@@ -15,6 +15,15 @@ use PoP\GraphQLParser\Spec\Parser\Ast\OperationInterface;
 use PoP\Root\App;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function count;
+use function sprintf;
+use function spl_object_id;
+use function is_array;
+use function array_values;
+use function array_unique;
+use function array_merge;
+use function array_map;
+
 abstract class AbstractExecutableDocument extends ExecutableDocument implements ExecutableDocumentInterface
 {
     /**

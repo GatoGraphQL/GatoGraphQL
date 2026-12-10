@@ -27,6 +27,13 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\LooseContracts\NameResolverInterface;
 use PoP\Root\App;
 
+use function get_class;
+use function class_parents;
+use function in_array;
+use function array_key_exists;
+use function array_filter;
+use function array_keys;
+
 abstract class AbstractInterfaceTypeFieldResolver extends AbstractFieldResolver implements InterfaceTypeFieldResolverInterface
 {
     use AttachableExtensionTrait;

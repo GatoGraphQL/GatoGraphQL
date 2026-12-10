@@ -19,6 +19,8 @@ use PoP\Root\AbstractTestCase;
 use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Feedback\FeedbackItemResolution;
 
+use function sprintf;
+
 class ExecutableDocumentTest extends AbstractTestCase
 {
     private ?ParserInterface $parser = null;

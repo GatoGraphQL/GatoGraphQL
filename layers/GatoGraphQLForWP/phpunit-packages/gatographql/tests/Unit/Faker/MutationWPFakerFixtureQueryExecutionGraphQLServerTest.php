@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Users\Module;
+use PoPCMSSchema\CommentMutations\Environment;
 
 class MutationWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +27,7 @@ class MutationWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFa
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Users\Module::class,
+                Module::class,
                 \PoPWPSchema\Posts\Module::class,
                 \PoPWPSchema\Pages\Module::class,
                 \PoPWPSchema\Comments\Module::class,
@@ -43,7 +45,7 @@ class MutationWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFa
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
                 \PoPCMSSchema\CommentMutations\Module::class => [
-                    \PoPCMSSchema\CommentMutations\Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
+                    Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
                 ],
             ]
         ];

@@ -6,6 +6,8 @@ namespace PoP\PoP\Config\Symplify\MonorepoBuilder\DataSourceAccessors;
 
 use PoP\PoP\Config\Symplify\MonorepoBuilder\DataSources\PluginDataSource;
 
+use function file_exists;
+
 class PluginDataSourceAccessor
 {
     public function __construct(protected PluginDataSource $pluginDataSource)

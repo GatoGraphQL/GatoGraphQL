@@ -36,6 +36,21 @@ use PoP\Root\Services\AbstractBasicService;
 use PoP\Root\StateManagers\AppStateManagerInterface;
 use SplObjectStorage;
 
+use function array_merge_recursive;
+use function array_merge;
+use function is_null;
+use function reset;
+use function key;
+use function is_array;
+use function array_map;
+use function array_unshift;
+use function array_pop;
+use function array_unique;
+use function array_push;
+use function array_values;
+use function array_filter;
+use function in_array;
+
 abstract class AbstractComponentProcessor extends AbstractBasicService implements ComponentProcessorInterface
 {
     use ComponentPathProcessorTrait;

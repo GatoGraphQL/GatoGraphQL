@@ -9,6 +9,9 @@ use GatoGraphQL\GatoGraphQL\Security\UserAuthorizationInterface;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\EndpointHelpers;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function add_action;
+use function sprintf;
+
 class PrintEndpointInEditorHookSet extends AbstractHookSet
 {
     private ?UserAuthorizationInterface $userAuthorization = null;
@@ -51,7 +54,7 @@ class PrintEndpointInEditorHookSet extends AbstractHookSet
         /**
          * Print the global JS variables, required by the blocks
          */
-        \add_action(
+        add_action(
             'admin_print_scripts',
             $this->printAdminGraphQLEndpointVariables(...)
         );
@@ -79,7 +82,7 @@ class PrintEndpointInEditorHookSet extends AbstractHookSet
          * Endpoint to allow developers to feed data to their Gutenberg blocks,
          * with pre-defined config (avoiding the user preferences from the plugin).
          */
-        wp_add_inline_script('wp-blocks', \sprintf(
+        wp_add_inline_script('wp-blocks', sprintf(
             $jsScriptCode,
             'GATOGRAPHQL_BLOCK_EDITOR_ADMIN_ENDPOINT',
             $this->getEndpointHelpers()->getAdminBlockEditorGraphQLEndpoint()

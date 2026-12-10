@@ -22,6 +22,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_merge;
+
 abstract class AbstractCacheControlFieldDirectiveResolver extends AbstractGlobalFieldDirectiveResolver implements CacheControlFieldDirectiveResolverInterface
 {
     private ?CacheControlEngineInterface $cacheControlEngine = null;

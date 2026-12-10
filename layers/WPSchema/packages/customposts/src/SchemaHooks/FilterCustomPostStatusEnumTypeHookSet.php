@@ -11,6 +11,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\FilterCustomPostStatusEnumTypeResolver;
 use PoPWPSchema\CustomPosts\Enums\CustomPostStatus;
 
+use function array_merge;
+
 /**
  * Add the additional WordPress Post Statuses
  *

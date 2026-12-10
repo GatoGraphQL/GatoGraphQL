@@ -15,6 +15,18 @@ use PoP\ComponentModel\App;
 use PoP\Root\Services\AbstractBasicService;
 use WP_Taxonomy;
 
+use function get_post_types;
+use function array_map;
+use function apply_filters;
+use function array_merge;
+use function array_values;
+use function array_diff;
+use function sort;
+use function array_keys;
+use function get_taxonomies;
+use function array_filter;
+use function array_intersect;
+
 class WPDataModelProvider extends AbstractBasicService implements WPDataModelProviderInterface
 {
     /** @var array<string,WP_Taxonomy>|null */
@@ -52,7 +64,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
     public function getFilteredNonGatoGraphQLPluginCustomPostTypes(array $customPostTypeArgs = []): array
     {
         // Get the list of custom post types from the system
-        $possibleCustomPostTypes = \get_post_types($customPostTypeArgs);
+        $possibleCustomPostTypes = get_post_types($customPostTypeArgs);
         /**
          * Not all custom post types make sense or are allowed.
          * Remove the ones that do not
@@ -61,7 +73,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             fn (CustomPostTypeInterface $customPostType) => $customPostType->getCustomPostType(),
             $this->getCustomPostTypeRegistry()->getCustomPostTypes()
         );
-        $rejectedQueryableCustomPostTypes = \apply_filters(
+        $rejectedQueryableCustomPostTypes = apply_filters(
             HookNames::REJECTED_QUERYABLE_CUSTOMPOST_TYPES,
             array_merge(
                 /**
@@ -89,7 +101,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             $rejectedQueryableCustomPostTypes
         ));
         // Allow plugins to further remove unwanted custom post types
-        $possibleCustomPostTypes = \apply_filters(
+        $possibleCustomPostTypes = apply_filters(
             HookNames::QUERYABLE_CUSTOMPOST_TYPES,
             $possibleCustomPostTypes
         );
@@ -141,7 +153,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             fn (TaxonomyInterface $taxonomy) => $taxonomy->getTaxonomy(),
             $this->getTaxonomyRegistry()->getTaxonomies(false)
         );
-        $rejectedQueryableTagTaxonomies = \apply_filters(
+        $rejectedQueryableTagTaxonomies = apply_filters(
             HookNames::REJECTED_QUERYABLE_TAG_TAXONOMIES,
             []
         );
@@ -151,7 +163,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             $rejectedQueryableTagTaxonomies
         ));
         // Allow plugins to further remove unwanted tag taxonomies
-        $possibleTagTaxonomies = \apply_filters(
+        $possibleTagTaxonomies = apply_filters(
             HookNames::QUERYABLE_TAG_TAXONOMIES,
             $possibleTagTaxonomies
         );
@@ -175,7 +187,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             fn (TaxonomyInterface $taxonomy) => $taxonomy->getTaxonomy(),
             $this->getTaxonomyRegistry()->getTaxonomies(true)
         );
-        $rejectedQueryableCategoryTaxonomies = \apply_filters(
+        $rejectedQueryableCategoryTaxonomies = apply_filters(
             HookNames::REJECTED_QUERYABLE_CATEGORY_TAXONOMIES,
             []
         );
@@ -185,7 +197,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
             $rejectedQueryableCategoryTaxonomies
         ));
         // Allow plugins to further remove unwanted category taxonomies
-        $possibleCategoryTaxonomies = \apply_filters(
+        $possibleCategoryTaxonomies = apply_filters(
             HookNames::QUERYABLE_CATEGORY_TAXONOMIES,
             $possibleCategoryTaxonomies
         );
@@ -229,7 +241,7 @@ class WPDataModelProvider extends AbstractBasicService implements WPDataModelPro
         }
 
         /** @var WP_Taxonomy[] */
-        $possibleTaxonomyObjects = \get_taxonomies(
+        $possibleTaxonomyObjects = get_taxonomies(
             [
                 'hierarchical' => $isHierarchical,
             ],

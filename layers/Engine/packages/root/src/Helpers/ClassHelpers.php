@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\Root\Helpers;
 
+use function explode;
+use function count;
+
 class ClassHelpers
 {
     /**

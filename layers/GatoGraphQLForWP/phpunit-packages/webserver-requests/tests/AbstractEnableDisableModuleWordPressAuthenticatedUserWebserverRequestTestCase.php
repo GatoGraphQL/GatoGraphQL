@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
+use function str_ends_with;
+
 /**
  * Test that enabling/disabling a module works well.
  *

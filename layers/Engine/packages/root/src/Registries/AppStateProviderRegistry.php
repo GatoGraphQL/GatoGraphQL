@@ -6,6 +6,9 @@ namespace PoP\Root\Registries;
 
 use PoP\Root\State\AppStateProviderInterface;
 
+use function array_values;
+use function array_filter;
+
 class AppStateProviderRegistry implements AppStateProviderRegistryInterface
 {
     /**

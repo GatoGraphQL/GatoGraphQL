@@ -11,6 +11,11 @@ use WP_Comment;
 use function current_user_can;
 use function get_comment_meta;
 use function is_protected_meta;
+use function is_object;
+use function is_array;
+use function array_map;
+use function maybe_unserialize;
+use function array_keys;
 
 class CommentMetaTypeAPI extends AbstractCommentMetaTypeAPI
 {
@@ -94,7 +99,7 @@ class CommentMetaTypeAPI extends AbstractCommentMetaTypeAPI
              */
             function (array $items): array {
                 return array_map(
-                    \maybe_unserialize(...),
+                    maybe_unserialize(...),
                     $items
                 );
             },
