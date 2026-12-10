@@ -11,6 +11,9 @@ use WP_Error;
 use stdClass;
 
 use function wp_slash;
+use function is_string;
+use function count;
+use function is_array;
 
 trait EntityMetaTypeMutationAPITrait
 {

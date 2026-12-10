@@ -10,6 +10,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Pages\Constants\ModelInstanceComponentTypes;
 use PoPCMSSchema\Pages\Routing\RequestNature;
 
+use function in_array;
+
 class VarsHookSet extends AbstractHookSet
 {
     protected function init(): void

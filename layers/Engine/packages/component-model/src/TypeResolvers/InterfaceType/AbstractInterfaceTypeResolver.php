@@ -9,6 +9,17 @@ use PoP\ComponentModel\FieldResolvers\InterfaceType\InterfaceTypeFieldResolverIn
 use PoP\ComponentModel\TypeResolvers\AbstractTypeResolver;
 use PoP\ComponentModel\TypeResolvers\ExcludeFieldNamesFromSchemaTypeResolverTrait;
 
+use function array_merge;
+use function array_values;
+use function array_unique;
+use function get_class;
+use function get_called_class;
+use function array_shift;
+use function array_diff;
+use function array_keys;
+use function array_map;
+use function get_parent_class;
+
 abstract class AbstractInterfaceTypeResolver extends AbstractTypeResolver implements InterfaceTypeResolverInterface
 {
     use ExcludeFieldNamesFromSchemaTypeResolverTrait;

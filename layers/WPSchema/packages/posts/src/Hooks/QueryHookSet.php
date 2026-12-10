@@ -8,6 +8,9 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\PostsWP\TypeAPIs\PostTypeAPI;
 
+use function get_option;
+use function array_merge;
+
 class QueryHookSet extends AbstractHookSet
 {
     public final const NON_EXISTING_CUSTOM_POST_ID = 'non-existing-id';
@@ -30,7 +33,7 @@ class QueryHookSet extends AbstractHookSet
     public function convertCustomPostsQuery(array $query, array $options): array
     {
         if (isset($query['is-sticky'])) {
-            $stickyPosts = \get_option('sticky_posts', []);
+            $stickyPosts = get_option('sticky_posts', []);
 
             // Add the sticky posts to whichever posts were already set
             if ($query['is-sticky']) {

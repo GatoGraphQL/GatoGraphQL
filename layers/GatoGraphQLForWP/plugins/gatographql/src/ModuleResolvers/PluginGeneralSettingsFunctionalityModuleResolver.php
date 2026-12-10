@@ -17,6 +17,13 @@ use PoP\Root\Environment as RootEnvironment;
 use PoPSchema\Logger\Module as LoggerModule;
 use PoPSchema\Logger\ModuleConfiguration as LoggerModuleConfiguration;
 
+use function __;
+use function in_array;
+use function str_replace;
+use function constant;
+use function sprintf;
+use function implode;
+
 class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctionalityModuleResolver
 {
     use ModuleResolverTrait;
@@ -102,10 +109,10 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
     public function getName(string $module): string
     {
         return match ($module) {
-            self::GENERAL => \__('General', 'gatographql'),
-            self::LOGS => \__('Logs', 'gatographql'),
-            self::SERVER_IP_CONFIGURATION => \__('Server IP', 'gatographql'),
-            self::SCHEMA_EDITING_ACCESS => \__('Schema Editing Access', 'gatographql'),
+            self::GENERAL => __('General', 'gatographql'),
+            self::LOGS => __('Logs', 'gatographql'),
+            self::SERVER_IP_CONFIGURATION => __('Server IP', 'gatographql'),
+            self::SCHEMA_EDITING_ACCESS => __('Schema Editing Access', 'gatographql'),
             default => $module,
         };
     }
@@ -113,10 +120,10 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::GENERAL => \__('General options for the plugin', 'gatographql'),
-            self::LOGS => \__('Store and browse plugin logs', 'gatographql'),
-            self::SERVER_IP_CONFIGURATION => \__('Configure retrieving the Client IP depending on the platform/environment', 'gatographql'),
-            self::SCHEMA_EDITING_ACCESS => \__('Grant access to users other than admins to edit the GraphQL schema', 'gatographql'),
+            self::GENERAL => __('General options for the plugin', 'gatographql'),
+            self::LOGS => __('Store and browse plugin logs', 'gatographql'),
+            self::SERVER_IP_CONFIGURATION => __('Configure retrieving the Client IP depending on the platform/environment', 'gatographql'),
+            self::SCHEMA_EDITING_ACCESS => __('Grant access to users other than admins to edit the GraphQL schema', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -186,8 +193,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Enable the Schema tutorial', 'gatographql'),
-                    Properties::DESCRIPTION => \__('Add a menu page that explains the GraphQL schema, element by element.', 'gatographql'),
+                    Properties::TITLE => __('Enable the Schema tutorial', 'gatographql'),
+                    Properties::DESCRIPTION => __('Add a menu page that explains the GraphQL schema, element by element.', 'gatographql'),
                     Properties::DOCS_URL => 'https://gatographql.com/guides/config/enabling-the-schema-tutorial-page',
                     Properties::TYPE => Properties::TYPE_BOOL,
                 ];
@@ -204,8 +211,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Install Persisted Queries for admin tasks', 'gatographql'),
-                    Properties::DESCRIPTION => \__('Create Persisted Queries for common admin tasks when installing or updating the plugin.', 'gatographql'),
+                    Properties::TITLE => __('Install Persisted Queries for admin tasks', 'gatographql'),
+                    Properties::DESCRIPTION => __('Create Persisted Queries for common admin tasks when installing or updating the plugin.', 'gatographql'),
                     Properties::DOCS_URL => 'https://gatographql.com/guides/config/managing-plugin-setup-data',
                     Properties::TYPE => Properties::TYPE_BOOL,
                 ];
@@ -219,8 +226,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Show the release notes after upgrading', 'gatographql'),
-                    Properties::DESCRIPTION => \__('After an upgrade, an admin notice links to the latest release notes.', 'gatographql'),
+                    Properties::TITLE => __('Show the release notes after upgrading', 'gatographql'),
+                    Properties::DESCRIPTION => __('After an upgrade, an admin notice links to the latest release notes.', 'gatographql'),
                     Properties::DOCS_URL => 'https://gatographql.com/guides/config/displaying-the-plugins-new-features',
                     Properties::TYPE => Properties::TYPE_BOOL,
                 ];
@@ -234,9 +241,9 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Organize these settings under tabs', 'gatographql'),
-                    Properties::DESCRIPTION => \__('Show each module of this page under its own tab.', 'gatographql'),
-                    Properties::HELP => \__('The page shows the new layout once you save the settings.', 'gatographql'),
+                    Properties::TITLE => __('Organize these settings under tabs', 'gatographql'),
+                    Properties::DESCRIPTION => __('Show each module of this page under its own tab.', 'gatographql'),
+                    Properties::HELP => __('The page shows the new layout once you save the settings.', 'gatographql'),
                     Properties::DOCS_URL => 'https://gatographql.com/guides/config/printing-the-settings-page-with-tabs-or-long-format',
                     Properties::TYPE => Properties::TYPE_BOOL,
                 ];
@@ -257,7 +264,7 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     'group-logging'
                 ),
-                Properties::TITLE => \__('Logging', 'gatographql'),
+                Properties::TITLE => __('Logging', 'gatographql'),
                 Properties::CONTROL => Properties::CONTROL_GROUP,
                 Properties::TYPE => Properties::TYPE_NULL,
             ];
@@ -269,13 +276,13 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Enable logs', 'gatographql'),
+                Properties::TITLE => __('Enable logs', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('Store the GraphQL execution logs, to browse under the <strong>%s</strong> menu.', 'gatographql'),
-                    \__('Logs', 'gatographql')
+                    __('Store the GraphQL execution logs, to browse under the <strong>%s</strong> menu.', 'gatographql'),
+                    __('Logs', 'gatographql')
                 ),
                 Properties::HELP => sprintf(
-                    \__('The plugin stores the log files under folder <code>%s</code>.<br/><br/>Log files can grow very large, so clear them every now and then.', 'gatographql'),
+                    __('The plugin stores the log files under folder <code>%s</code>.<br/><br/>Log files can grow very large, so clear them every now and then.', 'gatographql'),
                     $relativeLogFolder,
                 ),
                 Properties::TYPE => Properties::TYPE_BOOL,
@@ -289,7 +296,7 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Enable logs by severity', 'gatographql'),
+                Properties::TITLE => __('Enable logs by severity', 'gatographql'),
                 Properties::DESCRIPTION => $this->getEnableLogsBySeverityDescription(),
                 Properties::TYPE => Properties::TYPE_PROPERTY_ARRAY,
                 Properties::KEY_LABELS => $severityKeyLabels,
@@ -306,8 +313,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Newest entries first', 'gatographql'),
-                Properties::DESCRIPTION => \__('A log file shows its newest entries at the top.', 'gatographql'),
+                Properties::TITLE => __('Newest entries first', 'gatographql'),
+                Properties::DESCRIPTION => __('A log file shows its newest entries at the top.', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_BOOL,
                 Properties::DEPENDS_ON => [
                     self::OPTION_ENABLE_LOGS => true,
@@ -319,7 +326,7 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     'group-notifications'
                 ),
-                Properties::TITLE => \__('Notifications', 'gatographql'),
+                Properties::TITLE => __('Notifications', 'gatographql'),
                 Properties::CONTROL => Properties::CONTROL_GROUP,
                 Properties::TYPE => Properties::TYPE_NULL,
             ];
@@ -331,10 +338,10 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Enable log notifications', 'gatographql'),
+                Properties::TITLE => __('Enable log notifications', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('The <strong>%s</strong> menu shows a badge with the number of new entries.', 'gatographql'),
-                    \__('Logs', 'gatographql')
+                    __('The <strong>%s</strong> menu shows a badge with the number of new entries.', 'gatographql'),
+                    __('Logs', 'gatographql')
                 ),
                 Properties::TYPE => Properties::TYPE_BOOL,
             ];
@@ -346,8 +353,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Enable log notifications by severity', 'gatographql'),
-                Properties::DESCRIPTION => \__('The severities that the badge counts.', 'gatographql'),
+                Properties::TITLE => __('Enable log notifications by severity', 'gatographql'),
+                Properties::DESCRIPTION => __('The severities that the badge counts.', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_PROPERTY_ARRAY,
                 Properties::KEY_LABELS => $severityKeyLabels,
                 Properties::SUBTYPE => Properties::TYPE_BOOL,
@@ -365,18 +372,18 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Client IP property', 'gatographql'),
-                    Properties::DESCRIPTION => \__('The property in <code>$_SERVER</code> that holds the visitor\'s IP address.', 'gatographql'),
+                    Properties::TITLE => __('Client IP property', 'gatographql'),
+                    Properties::DESCRIPTION => __('The property in <code>$_SERVER</code> that holds the visitor\'s IP address.', 'gatographql'),
                     Properties::HELP => sprintf(
                         '%s<br/><br/>%s<ul>%s</ul>',
-                        \__('The default property is <code>\'REMOTE_ADDR\'</code>. Some platforms and hosting providers use a different one.', 'gatographql'),
-                        \__('For instance:', 'gatographql'),
+                        __('The default property is <code>\'REMOTE_ADDR\'</code>. Some platforms and hosting providers use a different one.', 'gatographql'),
+                        __('For instance:', 'gatographql'),
                         '<li>' . implode(
                             '</li><li>',
                             [
-                                \__('Cloudflare might use <code>\'HTTP_CF_CONNECTING_IP\'</code>', 'gatographql'),
-                                \__('AWS might use <code>\'HTTP_X_FORWARDED_FOR\'</code>', 'gatographql'),
-                                \__('others', 'gatographql'),
+                                __('Cloudflare might use <code>\'HTTP_CF_CONNECTING_IP\'</code>', 'gatographql'),
+                                __('AWS might use <code>\'HTTP_X_FORWARDED_FOR\'</code>', 'gatographql'),
+                                __('others', 'gatographql'),
                             ]
                         ) . '</li>'
                     ),
@@ -401,8 +408,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Who can edit the schema', 'gatographql'),
-                Properties::DESCRIPTION => \__('The users who can create and update Persisted Queries, Custom Endpoints and others.', 'gatographql'),
+                Properties::TITLE => __('Who can edit the schema', 'gatographql'),
+                Properties::DESCRIPTION => __('The users who can create and update Persisted Queries, Custom Endpoints and others.', 'gatographql'),
                 Properties::DOCS_URL => 'https://gatographql.com/guides/config/managing-who-can-edit-the-schema',
                 Properties::TYPE => Properties::TYPE_STRING,
                 Properties::POSSIBLE_VALUES => $possibleValues,
@@ -429,10 +436,10 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
     protected function getLogSeverityDescriptions(): array
     {
         return [
-            LoggerSeverity::ERROR->value => \__('Critical issues that prevent the operation from completing', 'gatographql'),
-            LoggerSeverity::WARNING->value => \__('Non-critical issues that may affect the operation', 'gatographql'),
-            LoggerSeverity::INFO->value => \__('General information about the operation', 'gatographql'),
-            LoggerSeverity::DEBUG->value => \__('Detailed information for debugging purposes', 'gatographql'),
+            LoggerSeverity::ERROR->value => __('Critical issues that prevent the operation from completing', 'gatographql'),
+            LoggerSeverity::WARNING->value => __('Non-critical issues that may affect the operation', 'gatographql'),
+            LoggerSeverity::INFO->value => __('General information about the operation', 'gatographql'),
+            LoggerSeverity::DEBUG->value => __('Detailed information for debugging purposes', 'gatographql'),
         ];
     }
 
@@ -454,7 +461,7 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
 
         return sprintf(
             '%s%s',
-            \__('The severities that the plugin logs.', 'gatographql'),
+            __('The severities that the plugin logs.', 'gatographql'),
             $this->getCollapsible(
                 sprintf(
                     '<ul>%s</ul>',
@@ -471,12 +478,12 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends AbstractFunctiona
      */
     protected function getSeverityKeyLabels(): array
     {
-        $placeholder = \__('%s %s', 'gatographql');
+        $placeholder = __('%s %s', 'gatographql');
         return [
-            LoggerSeverity::ERROR->value => sprintf($placeholder, LoggerSeverity::ERROR->sign(), \__('Error', 'gatographql')),
-            LoggerSeverity::WARNING->value => sprintf($placeholder, LoggerSeverity::WARNING->sign(), \__('Warning', 'gatographql')),
-            LoggerSeverity::INFO->value => sprintf($placeholder, LoggerSeverity::INFO->sign(), \__('Info', 'gatographql')),
-            LoggerSeverity::DEBUG->value => sprintf($placeholder, LoggerSeverity::DEBUG->sign(), \__('Debug', 'gatographql')),
+            LoggerSeverity::ERROR->value => sprintf($placeholder, LoggerSeverity::ERROR->sign(), __('Error', 'gatographql')),
+            LoggerSeverity::WARNING->value => sprintf($placeholder, LoggerSeverity::WARNING->sign(), __('Warning', 'gatographql')),
+            LoggerSeverity::INFO->value => sprintf($placeholder, LoggerSeverity::INFO->sign(), __('Info', 'gatographql')),
+            LoggerSeverity::DEBUG->value => sprintf($placeholder, LoggerSeverity::DEBUG->sign(), __('Debug', 'gatographql')),
         ];
     }
 }

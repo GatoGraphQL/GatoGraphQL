@@ -8,6 +8,8 @@ use PoPCMSSchema\CustomPosts\Module;
 use PoPCMSSchema\CustomPosts\ModuleConfiguration;
 use PoP\ComponentModel\App;
 
+use function in_array;
+
 trait CustomPostObjectTypeResolverPickerTrait
 {
     abstract public function getCustomPostType(): string;

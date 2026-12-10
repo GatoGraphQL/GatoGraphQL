@@ -6,6 +6,8 @@ namespace PoP\Root\Container;
 
 use PoP\Root\Services\AutomaticallyInstantiatedServiceInterface;
 
+use function array_filter;
+
 /**
  * Collect the services that must be automatically instantiated,
  * i.e. that no piece of code will explicitly reference, but whose

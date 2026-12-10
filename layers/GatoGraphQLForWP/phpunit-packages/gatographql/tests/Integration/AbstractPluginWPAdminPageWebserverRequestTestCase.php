@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
 use PHPUnitForGatoGraphQL\WebserverRequests\AbstractWPAdminPageWebserverRequestTestCase;
 
+use function sprintf;
+
 abstract class AbstractPluginWPAdminPageWebserverRequestTestCase extends AbstractWPAdminPageWebserverRequestTestCase
 {
     /**

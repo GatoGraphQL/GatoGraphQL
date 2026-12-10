@@ -6,6 +6,8 @@ namespace PoP\EngineWP;
 
 use PoP\Root\Module\AbstractModuleInfo;
 
+use function dirname;
+
 class ModuleInfo extends AbstractModuleInfo
 {
     protected function initialize(): void

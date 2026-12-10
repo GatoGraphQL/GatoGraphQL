@@ -11,6 +11,14 @@ use WP_User;
 use function current_user_can;
 use function get_user_meta;
 use function is_protected_meta;
+use function strtolower;
+use function preg_match;
+use function preg_quote;
+use function is_object;
+use function is_array;
+use function array_map;
+use function maybe_unserialize;
+use function array_keys;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
@@ -144,7 +152,7 @@ class UserMetaTypeAPI extends AbstractUserMetaTypeAPI
              */
             function (array $items): array {
                 return array_map(
-                    \maybe_unserialize(...),
+                    maybe_unserialize(...),
                     $items
                 );
             },

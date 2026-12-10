@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\Root\Module;
 
+use function sprintf;
+
 /**
  * Helpers for the ModuleConfiguration class
  */

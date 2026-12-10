@@ -6,6 +6,12 @@ namespace GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes;
 
 use WP_User;
 
+use function sprintf;
+use function implode;
+use function count;
+use function __;
+use function array_intersect;
+
 abstract class AbstractByRoleUserAuthorizationScheme extends AbstractUserAuthorizationScheme
 {
     public function getName(): string
@@ -21,12 +27,12 @@ abstract class AbstractByRoleUserAuthorizationScheme extends AbstractUserAuthori
         $schemaEditorAccessRoles = $this->getSchemaEditorAccessRoles();
         if (count($schemaEditorAccessRoles) === 1) {
             return sprintf(
-                \__('Users with role: "%s"', 'gatographql'),
+                __('Users with role: "%s"', 'gatographql'),
                 $schemaEditorAccessRoles[0]
             );
         }
         return sprintf(
-            \__('Users with any role: "%s"', 'gatographql'),
+            __('Users with any role: "%s"', 'gatographql'),
             implode('", "', $schemaEditorAccessRoles)
         );
     }

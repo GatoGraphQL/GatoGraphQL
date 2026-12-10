@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Scripts;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\ExtensionInterface;
 
+use function trim;
+
 trait ExtensionScriptTrait
 {
     /**

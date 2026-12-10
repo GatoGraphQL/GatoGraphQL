@@ -10,6 +10,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 
+use function implode;
+
 final class SkipMonorepoSplitPackagesCommand extends AbstractSymplifyCommand
 {
     public function __construct(private SkipMonorepoSplitPackagesProvider $skipMonorepoSplitPackagesProvider)

@@ -6,6 +6,15 @@ namespace PoPSchema\SchemaCommons\Services;
 
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
+use function array_filter;
+use function array_map;
+use function trim;
+use function str_starts_with;
+use function str_ends_with;
+use function preg_match;
+use function count;
+use function strtolower;
+
 class AllowOrDenySettingsService implements AllowOrDenySettingsServiceInterface
 {
     /**

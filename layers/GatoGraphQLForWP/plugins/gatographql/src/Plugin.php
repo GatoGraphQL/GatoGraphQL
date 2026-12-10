@@ -30,6 +30,11 @@ use function get_transient;
 use function is_admin;
 use function set_transient;
 use function wp_doing_ajax;
+use function wp_enqueue_style;
+use function wp_enqueue_script;
+use function admin_url;
+use function sprintf;
+use function explode;
 
 class Plugin extends AbstractMainPlugin
 {
@@ -121,10 +126,10 @@ class Plugin extends AbstractMainPlugin
             /**
              * Hack to open the modal thickbox iframe with the documentation
              */
-            \wp_enqueue_style(
+            wp_enqueue_style(
                 'thickbox'
             );
-            \wp_enqueue_script(
+            wp_enqueue_script(
                 'plugin-install'
             );
         });
@@ -139,7 +144,7 @@ class Plugin extends AbstractMainPlugin
             // Calculate the minor release version.
             // Eg: if current version is 0.6.3, minor version is 0.6
             $minorReleaseVersion = $this->getMinorReleaseVersion($this->pluginVersion);
-            $releaseNotesURL = \admin_url(sprintf(
+            $releaseNotesURL = admin_url(sprintf(
                 'admin.php?page=%s&%s=%s&%s=%s&TB_iframe=true',
                 $aboutMenuPage->getScreenID(),
                 RequestParams::TAB,
@@ -157,7 +162,7 @@ class Plugin extends AbstractMainPlugin
             $moduleRegistry = ModuleRegistryFacade::getInstance();
             $generalSettingsModuleResolver = $moduleRegistry->getModuleResolver(PluginGeneralSettingsFunctionalityModuleResolver::GENERAL);
             $generalSettingsCategory = $generalSettingsModuleResolver->getSettingsCategory(PluginGeneralSettingsFunctionalityModuleResolver::GENERAL);
-            $generalSettingsURL = \admin_url(sprintf(
+            $generalSettingsURL = admin_url(sprintf(
                 'admin.php?page=%s&%s=%s&%s=%s',
                 $settingsMenuPage->getScreenID(),
                 RequestParams::CATEGORY,

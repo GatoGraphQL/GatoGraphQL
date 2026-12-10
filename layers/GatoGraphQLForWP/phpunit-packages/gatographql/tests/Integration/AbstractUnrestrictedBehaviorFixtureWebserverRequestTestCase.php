@@ -9,6 +9,9 @@ use PHPUnitForGatoGraphQL\WebserverRequests\AbstractEndpointWebserverRequestTest
 use PHPUnitForGatoGraphQL\WebserverRequests\WordPressAuthenticatedUserWebserverRequestTestCaseTrait;
 
 use function file_get_contents;
+use function file_exists;
+
+use const DIRECTORY_SEPARATOR;
 
 abstract class AbstractUnrestrictedBehaviorFixtureWebserverRequestTestCase extends AbstractEndpointWebserverRequestTestCase
 {
@@ -52,12 +55,12 @@ abstract class AbstractUnrestrictedBehaviorFixtureWebserverRequestTestCase exten
              */
             $fileName = $graphQLQueryFileInfo->getFilenameWithoutExtension();
             $filePath = $graphQLQueryFileInfo->getPath();
-            $grantedAccessGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . '-access-granted.json';
-            if (!\file_exists($grantedAccessGraphQLResponseFile)) {
+            $grantedAccessGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . '-access-granted.json';
+            if (!file_exists($grantedAccessGraphQLResponseFile)) {
                 static::throwFileNotExistsException($grantedAccessGraphQLResponseFile);
             }
-            $forbiddenAccessGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . '-access-forbidden.json';
-            if (!\file_exists($forbiddenAccessGraphQLResponseFile)) {
+            $forbiddenAccessGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . '-access-forbidden.json';
+            if (!file_exists($forbiddenAccessGraphQLResponseFile)) {
                 static::throwFileNotExistsException($forbiddenAccessGraphQLResponseFile);
             }
 

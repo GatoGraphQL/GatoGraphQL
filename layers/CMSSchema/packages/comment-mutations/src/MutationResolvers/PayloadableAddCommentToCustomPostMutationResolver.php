@@ -21,6 +21,8 @@ use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedbackStore;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\Root\Exception\AbstractException;
 
+use function array_map;
+
 class PayloadableAddCommentToCustomPostMutationResolver extends AddCommentToCustomPostMutationResolver
 {
     use PayloadableMutationResolverTrait;

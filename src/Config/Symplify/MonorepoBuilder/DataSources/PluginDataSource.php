@@ -6,6 +6,9 @@ namespace PoP\PoP\Config\Symplify\MonorepoBuilder\DataSources;
 
 use PoP\PoP\Monorepo\MonorepoMetadata;
 
+use function implode;
+use function sprintf;
+
 class PluginDataSource
 {
     public function __construct(protected string $rootDir)

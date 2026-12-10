@@ -16,6 +16,9 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use WP_Post;
 
+use function get_post_format;
+use function is_sticky;
+
 class PostObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;
@@ -100,14 +103,14 @@ class PostObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolv
         $post = $object;
         switch ($fieldDataAccessor->getFieldName()) {
             case 'postFormat':
-                $postFormat = \get_post_format($post);
+                $postFormat = get_post_format($post);
                 // @see https://developer.wordpress.org/reference/functions/get_post_format/#more-information
                 if ($postFormat === false) {
                     return 'standard';
                 }
                 return $postFormat;
             case 'isSticky':
-                return \is_sticky($post->ID);
+                return is_sticky($post->ID);
         }
 
         return parent::resolveValue($objectTypeResolver, $object, $fieldDataAccessor, $objectTypeFieldResolutionFeedbackStore);

@@ -12,6 +12,22 @@ use Symfony\Component\Config\ConfigCache;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Dumper\PhpDumper;
 
+use function sys_get_temp_dir;
+use function preg_match;
+use function sprintf;
+use function is_dir;
+use function mkdir;
+use function str_replace;
+use function strlen;
+use function unlink;
+use function set_time_limit;
+use function dirname;
+use function file_exists;
+use function file_put_contents;
+use function chmod;
+
+use const DIRECTORY_SEPARATOR;
+
 trait ContainerBuilderFactoryTrait
 {
     protected ContainerInterface $instance;
@@ -48,7 +64,7 @@ trait ContainerBuilderFactoryTrait
              * @see https://github.com/symfony/cache/blob/master/Traits/FilesystemCommonTrait.php
              */
             if (!$directory) {
-                $directory = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . 'pop' . \DIRECTORY_SEPARATOR . 'container-cache';
+                $directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pop' . DIRECTORY_SEPARATOR . 'container-cache';
             }
             if ($namespace) {
                 if (preg_match('#[^-+_.A-Za-z0-9]#', $namespace, $match)) {
@@ -62,7 +78,7 @@ trait ContainerBuilderFactoryTrait
                     }
                     $cacheSetupSuccess = false;
                 }
-                $directory .= \DIRECTORY_SEPARATOR . $namespace;
+                $directory .= DIRECTORY_SEPARATOR . $namespace;
             }
             if ($cacheSetupSuccess && !is_dir($directory)) {
                 if (@mkdir($directory, 0777, true) === false) {
@@ -75,14 +91,14 @@ trait ContainerBuilderFactoryTrait
                     $cacheSetupSuccess = false;
                 }
             }
-            $directory .= \DIRECTORY_SEPARATOR;
+            $directory .= DIRECTORY_SEPARATOR;
             // Since we have 2 containers, store each under its namespace and classname
             $containerNamespace = $this->getContainerNamespace();
             $containerClassName = $this->getContainerClassName();
-            $directory .= str_replace('\\', '_', $containerNamespace) . \DIRECTORY_SEPARATOR;
-            $directory .= $containerClassName . \DIRECTORY_SEPARATOR;
+            $directory .= str_replace('\\', '_', $containerNamespace) . DIRECTORY_SEPARATOR;
+            $directory .= $containerClassName . DIRECTORY_SEPARATOR;
             // On Windows the whole path is limited to 258 chars
-            if ($cacheSetupSuccess && '\\' === \DIRECTORY_SEPARATOR && \strlen($directory) > 234) {
+            if ($cacheSetupSuccess && '\\' === DIRECTORY_SEPARATOR && strlen($directory) > 234) {
                 if ($throwExceptionIfCacheSetupError) {
                     throw new InvalidArgumentException(
                         sprintf(
@@ -193,7 +209,7 @@ trait ContainerBuilderFactoryTrait
          *
          * @see https://github.com/GatoGraphQL/GatoGraphQL/issues/2631
          */
-        \set_time_limit(0); // 0 = no limits
+        set_time_limit(0); // 0 = no limits
 
         // Compile the container.
         $containerBuilder->compile();

@@ -8,6 +8,10 @@ use GatoGraphQL\GatoGraphQL\Registries\CustomPostTypeRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\CustomPostTypeInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\GraphQLEndpointCustomPostTypeInterface;
 
+use function __;
+use function array_values;
+use function array_filter;
+
 class GraphQLEndpointCategoryTaxonomy extends AbstractCategory
 {
     /** @var CustomPostTypeInterface[]|null */
@@ -40,7 +44,7 @@ class GraphQLEndpointCategoryTaxonomy extends AbstractCategory
 
     public function getTaxonomyName(bool $titleCase = true): string
     {
-        return $titleCase ? \__('GraphQL Endpoint Category', 'gatographql') : \__('GraphQL endpoint category', 'gatographql');
+        return $titleCase ? __('GraphQL Endpoint Category', 'gatographql') : __('GraphQL endpoint category', 'gatographql');
     }
 
     /**
@@ -48,7 +52,7 @@ class GraphQLEndpointCategoryTaxonomy extends AbstractCategory
      */
     public function getTaxonomyPluralNames(bool $titleCase = true): string
     {
-        return $titleCase ? \__('Endpoint Categories', 'gatographql') : \__('endpoint categories', 'gatographql');
+        return $titleCase ? __('Endpoint Categories', 'gatographql') : __('endpoint categories', 'gatographql');
     }
 
     public function showInMenu(): ?string

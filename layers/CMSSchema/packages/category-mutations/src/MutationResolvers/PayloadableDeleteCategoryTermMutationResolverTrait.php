@@ -11,6 +11,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\Root\Exception\AbstractException;
 use PoPCMSSchema\TaxonomyMutations\Constants\MutationInputProperties;
 
+use function array_map;
+
 trait PayloadableDeleteCategoryTermMutationResolverTrait
 {
     use PayloadableMutationResolverTrait, DeleteCategoryTermMutationResolverTrait {

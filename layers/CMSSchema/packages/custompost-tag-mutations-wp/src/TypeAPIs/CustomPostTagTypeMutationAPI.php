@@ -7,6 +7,7 @@ namespace PoPCMSSchema\CustomPostTagMutationsWP\TypeAPIs;
 use PoPCMSSchema\CustomPostTagMutations\TypeAPIs\CustomPostTagTypeMutationAPIInterface;
 
 use function wp_set_post_terms;
+use function wp_set_object_terms;
 
 class CustomPostTagTypeMutationAPI implements CustomPostTagTypeMutationAPIInterface
 {
@@ -38,6 +39,6 @@ class CustomPostTagTypeMutationAPI implements CustomPostTagTypeMutationAPIInterf
          * To use this method, make sure that tags with the provided slugs exist!
          * Otherwise, it will create them as terms.
          */
-        \wp_set_object_terms((int)$customPostID, $tagSlugs, $taxonomyName, $append);
+        wp_set_object_terms((int)$customPostID, $tagSlugs, $taxonomyName, $append);
     }
 }

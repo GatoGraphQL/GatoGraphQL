@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
+use function ltrim;
+use function array_merge;
+use function sprintf;
+
 /**
  * Test that accepting a URL produces the expected status code
  */

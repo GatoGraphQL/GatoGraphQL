@@ -9,6 +9,9 @@ use PoP\ComponentModel\TypeResolvers\InputObjectType\QueryableInputObjectTypeRes
 use PoP\Root\App;
 use stdClass;
 
+use function array_key_exists;
+use function is_array;
+
 abstract class AbstractQueryableInputObjectTypeResolver extends AbstractInputObjectTypeResolver implements QueryableInputObjectTypeResolverInterface
 {
     /** @var array<string,?FilterInputInterface> */

@@ -7,6 +7,8 @@ namespace PoPCMSSchema\CustomPosts\FilterInputs;
 use PoP\ComponentModel\FilterInputs\AbstractValueToQueryFilterInput;
 use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\FilterCustomPostStatusEnumTypeResolver;
 
+use function array_intersect;
+
 class CustomPostStatusFilterInput extends AbstractValueToQueryFilterInput
 {
     private ?FilterCustomPostStatusEnumTypeResolver $filterCustomPostStatusEnumTypeResolver = null;

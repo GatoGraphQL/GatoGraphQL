@@ -7,6 +7,9 @@ namespace GatoGraphQL\GatoGraphQL\ModuleResolvers;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\ContentParserOptions;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentRetrieverTrait;
 
+use function sprintf;
+use function __;
+
 trait HasMarkdownDocumentationModuleResolverTrait
 {
     use MarkdownContentRetrieverTrait;
@@ -48,7 +51,7 @@ trait HasMarkdownDocumentationModuleResolverTrait
             $markdownFilename,
         ) ?? sprintf(
             '<p>%s</p>',
-            \__('Oops, the documentation for this module is not available', 'gatographql')
+            __('Oops, the documentation for this module is not available', 'gatographql')
         );
     }
 

@@ -9,6 +9,13 @@ use PoP\ComponentModel\ModuleInfo;
 use PoP\ComponentModel\Constants\CachePlaceholders;
 use PoP\Root\App;
 
+use function str_replace;
+use function array_keys;
+use function array_values;
+use function is_array;
+use function json_decode;
+use function json_encode;
+
 trait ReplaceCurrentExecutionDataWithPlaceholdersTrait
 {
     /**

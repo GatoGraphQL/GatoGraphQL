@@ -7,6 +7,10 @@ namespace PoPCMSSchema\CustomPosts\TypeAPIs;
 use PoP\Root\Services\AbstractBasicService;
 use PoPCMSSchema\SchemaCommons\CMS\CMSHelperServiceInterface;
 
+use function array_unshift;
+use function implode;
+use function is_object;
+
 abstract class AbstractCustomPostTypeAPI extends AbstractBasicService implements CustomPostTypeAPIInterface
 {
     private ?CMSHelperServiceInterface $cmsHelperService = null;

@@ -15,6 +15,8 @@ use PoP\Engine\Environment as EngineEnvironment;
 use PoP\Engine\Module as EngineModule;
 use PoP\Root\Module\ModuleConfigurationHelpers;
 
+use function in_array;
+
 class MutationSchemeBlockSchemaConfigurationExecuter extends AbstractBlockSchemaConfigurationExecuter implements PersistedQueryEndpointSchemaConfigurationExecuterServiceTagInterface, EndpointSchemaConfigurationExecuterServiceTagInterface
 {
     private ?SchemaConfigMutationSchemeBlock $schemaConfigMutationSchemeBlock = null;

@@ -29,6 +29,12 @@ use function wp_localize_script;
 use function wp_register_script;
 use function wp_register_style;
 use function wp_set_script_translations;
+use function sprintf;
+use function in_array;
+use function file_exists;
+use function __;
+use function array_merge;
+use function filemtime;
 
 /**
  * Base class for a Gutenberg block, within a multi-block plugin.
@@ -409,7 +415,7 @@ abstract class AbstractBlock extends AbstractAutomaticallyInstantiatedService im
         if (!file_exists($script_asset_path)) {
             throw new Error(
                 sprintf(
-                    \__('You need to run `npm start` or `npm run build` for the "%s" block first.', 'gatographql'),
+                    __('You need to run `npm start` or `npm run build` for the "%s" block first.', 'gatographql'),
                     $blockFullName
                 )
             );

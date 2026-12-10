@@ -33,6 +33,9 @@ use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\App;
 
+use function array_merge;
+use function array_key_exists;
+
 class RootObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?CommentTypeAPIInterface $commentTypeAPI = null;

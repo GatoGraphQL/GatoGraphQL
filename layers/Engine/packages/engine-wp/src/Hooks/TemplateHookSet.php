@@ -9,6 +9,8 @@ use PoP\EngineWP\HelperServices\TemplateHelpersInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function add_filter;
+
 class TemplateHookSet extends AbstractHookSet
 {
     private ?ApplicationStateHelperServiceInterface $applicationStateHelperService = null;
@@ -43,7 +45,7 @@ class TemplateHookSet extends AbstractHookSet
             return;
         }
 
-        \add_filter(
+        add_filter(
             'template_include',
             $this->getTemplate(...),
             PHP_INT_MAX // Execute last

@@ -14,6 +14,9 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoPSchema\SchemaCommons\FeedbackItemProviders\InputValueCoercionErrorFeedbackItemProvider;
 use stdClass;
 
+use function sprintf;
+use function array_sum;
+
 /**
  * GraphQL Custom Scalar
  *

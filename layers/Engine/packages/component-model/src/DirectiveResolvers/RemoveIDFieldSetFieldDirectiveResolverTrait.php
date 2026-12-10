@@ -6,6 +6,10 @@ namespace PoP\ComponentModel\DirectiveResolvers;
 
 use PoP\ComponentModel\Engine\EngineIterationFieldSet;
 
+use function array_key_exists;
+use function array_values;
+use function array_diff;
+
 trait RemoveIDFieldSetFieldDirectiveResolverTrait
 {
     /**

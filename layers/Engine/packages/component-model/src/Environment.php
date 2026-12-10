@@ -6,6 +6,9 @@ namespace PoP\ComponentModel;
 
 use PoP\Definitions\Configuration\Request as DefinitionsRequest;
 
+use function getenv;
+use function strtolower;
+
 class Environment
 {
     public final const INCLUDE_SCHEMA_TYPE_DIRECTIVES_IN_SCHEMA = 'INCLUDE_SCHEMA_TYPE_DIRECTIVES_IN_SCHEMA';

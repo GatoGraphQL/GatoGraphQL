@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\AttachableExtensions;
 
 use PoP\Root\Services\ActivableServiceInterface;
 
+use function array_filter;
+
 class AttachExtensionService implements AttachExtensionServiceInterface
 {
     /**

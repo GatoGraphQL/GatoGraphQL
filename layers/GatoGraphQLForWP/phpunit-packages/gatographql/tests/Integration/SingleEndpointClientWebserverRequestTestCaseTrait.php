@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function sprintf;
+
 trait SingleEndpointClientWebserverRequestTestCaseTrait
 {
     /**

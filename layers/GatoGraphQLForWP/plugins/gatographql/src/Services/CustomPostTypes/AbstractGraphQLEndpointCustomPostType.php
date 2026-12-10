@@ -16,6 +16,26 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\EndpointBlockHelpers;
 use PoP\Root\App;
 use WP_Post;
 
+use function get_post_type_object;
+use function is_post_type_viewable;
+use function _draft_or_post_title;
+use function in_array;
+use function current_user_can;
+use function get_preview_post_link;
+use function sprintf;
+use function esc_url;
+use function add_query_arg;
+use function esc_attr;
+use function get_permalink;
+use function add_action;
+use function __;
+use function array_search;
+use function array_keys;
+use function array_merge;
+use function array_slice;
+use function get_post;
+use function esc_html;
+
 abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostType implements GraphQLEndpointCustomPostTypeInterface
 {
     private ?BlockHelpers $blockHelpers = null;
@@ -72,59 +92,59 @@ abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostT
     protected function getCustomPostTypeTableActions(WP_Post $post): array
     {
         $actions = parent::getCustomPostTypeTableActions($post);
-        $post_type_object = \get_post_type_object($post->post_type);
+        $post_type_object = get_post_type_object($post->post_type);
 
         /**
          * Code copied from function `handle_row_actions` in file
          * wp-admin/includes/class-wp-posts-list-table.php
          */
-        if ($post_type_object !== null && \is_post_type_viewable($post_type_object)) {
-            $title = \_draft_or_post_title();
+        if ($post_type_object !== null && is_post_type_viewable($post_type_object)) {
+            $title = _draft_or_post_title();
             $isEndpointEnabled = $this->isEndpointEnabled($post);
             $executeLabel = $this->getExecuteActionLabel();
             if (in_array($post->post_status, array('pending', 'draft', 'future'))) {
-                $can_edit_post = \current_user_can('edit_post', $post->ID);
+                $can_edit_post = current_user_can('edit_post', $post->ID);
                 if ($can_edit_post) {
-                    $preview_link = \get_preview_post_link($post);
+                    $preview_link = get_preview_post_link($post);
                     if ($preview_link !== null) {
                         $actions['view'] = sprintf(
                             '<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
-                            \esc_url(\add_query_arg(
+                            esc_url(add_query_arg(
                                 RequestParams::VIEW,
                                 RequestParams::VIEW_SOURCE,
                                 $preview_link
                             )),
                             /* translators: %s: Post title. */
-                            \esc_attr(sprintf(__('Preview source &#8220;%s&#8221;', 'gatographql'), $title)),
+                            esc_attr(sprintf(__('Preview source &#8220;%s&#8221;', 'gatographql'), $title)),
                             __('Preview source', 'gatographql')
                         );
                         if ($isEndpointEnabled) {
                             $actions['execute'] = sprintf(
                                 '<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
-                                \esc_url($preview_link),
-                                \esc_attr(sprintf(__('%s &#8220;%s&#8221;', 'gatographql'), $executeLabel, $title)),
+                                esc_url($preview_link),
+                                esc_attr(sprintf(__('%s &#8220;%s&#8221;', 'gatographql'), $executeLabel, $title)),
                                 $executeLabel
                             );
                         }
                     }
                 }
             } elseif ('trash' !== $post->post_status) {
-                if ($permalink = \get_permalink($post->ID)) {
+                if ($permalink = get_permalink($post->ID)) {
                     $actions['view'] = sprintf(
                         '<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
-                        \add_query_arg(
+                        add_query_arg(
                             RequestParams::VIEW,
                             RequestParams::VIEW_SOURCE,
                             $permalink
                         ),
-                        \esc_attr(sprintf(__('View source &#8220;%s&#8221;', 'gatographql'), $title)),
+                        esc_attr(sprintf(__('View source &#8220;%s&#8221;', 'gatographql'), $title)),
                         __('View source', 'gatographql')
                     );
                     if ($isEndpointEnabled) {
                         $actions['execute'] = sprintf(
                             '<a href="%s" rel="bookmark" aria-label="%s">%s</a>',
                             $permalink,
-                            \esc_attr(sprintf(__('%s &#8220;%s&#8221;', 'gatographql'), $executeLabel, $title)),
+                            esc_attr(sprintf(__('%s &#8220;%s&#8221;', 'gatographql'), $executeLabel, $title)),
                             $executeLabel
                         );
                     }
@@ -161,9 +181,9 @@ abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostT
         }
 
         // Execute at the beginning. If access is forbidden, the process must end
-        \add_action('init', function (): void {
+        add_action('init', function (): void {
             if ($this->isAccessForbidden()) {
-                wp_die(\__('Access forbidden', 'gatographql'));
+                wp_die(__('Access forbidden', 'gatographql'));
             }
         }, 0);
     }
@@ -241,11 +261,11 @@ abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostT
                 true
             ),
             [
-                'state' => \__('State', 'gatographql'),
+                'state' => __('State', 'gatographql'),
             ],
             $this->getModuleRegistry()->isModuleEnabled(SchemaConfigurationFunctionalityModuleResolver::SCHEMA_CONFIGURATION)
                 ? [
-                    'schema-config' => \__('Schema Configuration', 'gatographql'),
+                    'schema-config' => __('Schema Configuration', 'gatographql'),
                 ] : [],
             array_slice(
                 $columns,
@@ -264,18 +284,18 @@ abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostT
                 /**
                  * @var WP_Post|null
                  */
-                $post = \get_post($post_id);
+                $post = get_post($post_id);
                 if ($post === null) {
                     break;
                 }
-                echo \esc_html($this->isEndpointEnabled($post)
+                echo esc_html($this->isEndpointEnabled($post)
                     ? sprintf(
-                        \__('✅ %s', 'gatographql'),
-                        \__('Enabled', 'gatographql')
+                        __('✅ %s', 'gatographql'),
+                        __('Enabled', 'gatographql')
                     )
                     : sprintf(
-                        \__('❌ %s', 'gatographql'),
-                        \__('Disabled', 'gatographql')
+                        __('❌ %s', 'gatographql'),
+                        __('Disabled', 'gatographql')
                     ));
                 break;
             case 'schema-config':
@@ -302,8 +322,8 @@ abstract class AbstractGraphQLEndpointCustomPostType extends AbstractCustomPostT
                 /** @var string */
                 $schemaConfigurationURL = get_edit_post_link($schemaConfigurationID);
                 ?>
-                    <a href="<?php echo \esc_url($schemaConfigurationURL) ?>">
-                        <?php echo \esc_html($schemaConfiguration->post_title) ?>
+                    <a href="<?php echo esc_url($schemaConfigurationURL) ?>">
+                        <?php echo esc_html($schemaConfiguration->post_title) ?>
                     </a>
                 <?php
                 break;

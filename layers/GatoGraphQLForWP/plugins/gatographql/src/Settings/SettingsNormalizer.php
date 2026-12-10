@@ -20,6 +20,8 @@ use function is_string;
 use function preg_split;
 use function sprintf;
 use function trim;
+use function is_array;
+use function array_map;
 
 class SettingsNormalizer extends AbstractBasicService implements SettingsNormalizerInterface
 {

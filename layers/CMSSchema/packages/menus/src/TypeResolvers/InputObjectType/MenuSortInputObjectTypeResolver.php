@@ -9,6 +9,8 @@ use PoPCMSSchema\Menus\Constants\MenuOrderBy;
 use PoPCMSSchema\Menus\TypeResolvers\EnumType\MenuOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class MenuSortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?MenuOrderByEnumTypeResolver $menuSortByEnumTypeResolver = null;

@@ -7,6 +7,15 @@ namespace PoP\FileStore\Store;
 use PoP\FileStore\File\AbstractFile;
 use RuntimeException;
 
+use function dirname;
+use function file_exists;
+use function mkdir;
+use function fopen;
+use function fwrite;
+use function fclose;
+use function unlink;
+use function file_get_contents;
+
 class FileStore implements FileStoreInterface
 {
     public function save(AbstractFile $file, mixed $contents): void

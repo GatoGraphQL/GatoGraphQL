@@ -77,6 +77,7 @@ use function wp_strip_all_tags;
 use function wp_unslash;
 use function wp_validate_redirect;
 use function wp_verify_nonce;
+use function preg_match;
 
 /**
  * Settings menu page

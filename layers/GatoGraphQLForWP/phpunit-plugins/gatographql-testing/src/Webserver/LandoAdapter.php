@@ -12,6 +12,10 @@ use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 
 use function add_filter;
 use function remove_filter;
+use function add_action;
+use function preg_match;
+use function sprintf;
+use function str_starts_with;
 
 /**
  * When not using Lando with a proxy, the assigned URL
@@ -24,7 +28,7 @@ class LandoAdapter
 {
     public function __construct()
     {
-        \add_action(
+        add_action(
             'init',
             function (): void {
                 $applicationStateHelperService = PrematureRequestServiceFacade::getInstance();
@@ -69,11 +73,11 @@ class LandoAdapter
     {
         $convertToHostDockerInternal = false;
         if ($convertToHostDockerInternal) { // @phpstan-ignore-line
-            if (\preg_match('#^(https?)://localhost:(\d+)(/.*)?$#', $url, $matches) === 1) {
+            if (preg_match('#^(https?)://localhost:(\d+)(/.*)?$#', $url, $matches) === 1) {
                 $scheme = $matches[1];
                 $port = $matches[2];
                 $path = $matches[3] ?? '';
-                return \sprintf('%s://host.docker.internal:%s%s', $scheme, $port, $path);
+                return sprintf('%s://host.docker.internal:%s%s', $scheme, $port, $path);
             }
         } else {
             if (str_starts_with($url, 'https://localhost:')) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\PoP\Config\Symplify\MonorepoBuilder\DataSources;
 
+use function array_merge;
+
 class SkipDowngradeTestPathsDataSource
 {
     public function __construct(protected string $rootDir)

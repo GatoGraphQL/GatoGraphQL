@@ -8,6 +8,8 @@ use PoP\ComponentModel\Component\Component;
 use PoP\ComponentRouting\Helpers\Methods;
 use PoP\Root\App;
 
+use function count;
+
 abstract class AbstractComponentRoutingProcessorManager implements ComponentRoutingProcessorManagerInterface
 {
     /**

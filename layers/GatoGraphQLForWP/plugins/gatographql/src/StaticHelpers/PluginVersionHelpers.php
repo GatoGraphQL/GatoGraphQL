@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\StaticHelpers;
 
+use function str_ends_with;
+
 class PluginVersionHelpers
 {
     /**

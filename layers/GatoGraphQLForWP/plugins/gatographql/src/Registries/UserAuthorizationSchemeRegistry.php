@@ -7,6 +7,11 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 use GatoGraphQL\GatoGraphQL\Exception\UserAuthorizationException;
 use GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes\UserAuthorizationSchemeInterface;
 
+use function array_values;
+use function usort;
+use function sprintf;
+use function __;
+
 class UserAuthorizationSchemeRegistry implements UserAuthorizationSchemeRegistryInterface
 {
     /**
@@ -43,7 +48,7 @@ class UserAuthorizationSchemeRegistry implements UserAuthorizationSchemeRegistry
     {
         if (!isset($this->userAuthorizationSchemes[$name])) {
             throw new UserAuthorizationException(sprintf(
-                \__('User authorization scheme with name \'%s\' does not exist', 'gatographql'),
+                __('User authorization scheme with name \'%s\' does not exist', 'gatographql'),
                 $name
             ));
         }
@@ -57,7 +62,7 @@ class UserAuthorizationSchemeRegistry implements UserAuthorizationSchemeRegistry
             $userAuthorizationSchemes = $this->getUserAuthorizationSchemes();
             if ($userAuthorizationSchemes === []) {
                 throw new UserAuthorizationException(
-                    \__('No user authorization scheme has been registered', 'gatographql')
+                    __('No user authorization scheme has been registered', 'gatographql')
                 );
             }
             $this->defaultUserAuthorizationScheme = $userAuthorizationSchemes[0];

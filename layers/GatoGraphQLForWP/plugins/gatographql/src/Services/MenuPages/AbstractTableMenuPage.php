@@ -7,6 +7,15 @@ namespace GatoGraphQL\GatoGraphQL\Services\MenuPages;
 use GatoGraphQL\GatoGraphQL\Admin\Tables\TableInterface;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 
+use function sprintf;
+use function __;
+use function esc_html;
+use function str_replace;
+use function strtolower;
+use function add_screen_option;
+use function add_filter;
+use function add_action;
+
 /**
  * Table menu page
  */
@@ -17,7 +26,7 @@ abstract class AbstractTableMenuPage extends AbstractPluginMenuPage
     protected function getHeader(): string
     {
         return sprintf(
-            \__('%s — %s', 'gatographql'),
+            __('%s — %s', 'gatographql'),
             PluginApp::getMainPlugin()->getPluginName(),
             $this->getMenuPageTitle()
         );
@@ -35,7 +44,7 @@ abstract class AbstractTableMenuPage extends AbstractPluginMenuPage
         }
         ?>
         <div class="wrap">
-            <h1><?php echo \esc_html($this->getHeader()) ?></h1>
+            <h1><?php echo esc_html($this->getHeader()) ?></h1>
             <?php $this->printHeader() ?>
             <?php $this->printBody() ?>
         </div>
@@ -103,7 +112,7 @@ abstract class AbstractTableMenuPage extends AbstractPluginMenuPage
                 'default' => $this->getScreenOptionDefault(),
                 'option'  => $this->getScreenOptionName(),
             ];
-            \add_screen_option($option, $args);
+            add_screen_option($option, $args);
         }
 
         $this->tableObject = $this->createTableObject();
@@ -131,7 +140,7 @@ abstract class AbstractTableMenuPage extends AbstractPluginMenuPage
             /**
              * Save the screen options
              */
-            \add_filter(
+            add_filter(
                 'set-screen-option',
                 fn ($status, $option, $value) => $value,
                 10,
@@ -142,13 +151,13 @@ abstract class AbstractTableMenuPage extends AbstractPluginMenuPage
         /**
          * Priority: execute after all `addMenuPages`, so by then we have the hookName
          */
-        \add_action(
+        add_action(
             'admin_menu',
             function (): void {
                 /**
                  * Attach to the hook corresponding to this page
                  */
-                \add_action(
+                add_action(
                     'load-' . $this->getHookName(),
                     $this->initializeTable(...)
                 );

@@ -7,6 +7,11 @@ namespace GatoGraphQL\TestingSchema;
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\AbstractExtensionModule;
 use GatoGraphQL\TestingSchema\Constants\Actions;
 use PoP\Root\Module\ModuleInterface;
+use PoP\Engine\Environment;
+
+use function is_array;
+use function in_array;
+use function dirname;
 
 class Module extends AbstractExtensionModule
 {
@@ -38,7 +43,7 @@ class Module extends AbstractExtensionModule
         }
         /** @var string[] $actions */
         if (in_array(Actions::ENABLE_APP_STATE_FIELDS, $actions)) {
-            $moduleClassConfiguration[\PoP\Engine\Module::class][\PoP\Engine\Environment::ENABLE_QUERYING_APP_STATE_FIELDS] = true;
+            $moduleClassConfiguration[\PoP\Engine\Module::class][Environment::ENABLE_QUERYING_APP_STATE_FIELDS] = true;
         }
     }
 

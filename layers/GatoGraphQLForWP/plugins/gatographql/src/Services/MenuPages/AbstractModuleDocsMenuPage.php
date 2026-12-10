@@ -15,6 +15,13 @@ use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use PoP\ComponentModel\HelperServices\RequestHelperServiceInterface;
 use PoP\Root\App;
 
+use function sprintf;
+use function urldecode;
+use function parse_str;
+use function __;
+use function remove_query_arg;
+use function add_query_arg;
+
 abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
 {
     use PluginMarkdownContentRetrieverTrait;
@@ -116,7 +123,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
     protected function getModuleCannotBeEmpty(): string
     {
         return sprintf(
-            \__('URL param \'%s\' cannot be empty', 'gatographql'),
+            __('URL param \'%s\' cannot be empty', 'gatographql'),
             RequestParams::MODULE
         );
     }
@@ -124,7 +131,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
     protected function getModuleDoesNotExistErrorMessage(string $module): string
     {
         return sprintf(
-            \__('Oops, module \'%s\' does not exist', 'gatographql'),
+            __('Oops, module \'%s\' does not exist', 'gatographql'),
             $module
         );
     }
@@ -134,7 +141,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
         ModuleResolverInterface $moduleResolver,
     ): string {
         return sprintf(
-            \__('Oops, module \'%s\' has no documentation', 'gatographql'),
+            __('Oops, module \'%s\' has no documentation', 'gatographql'),
             $moduleResolver->getName($module)
         );
     }
@@ -167,7 +174,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
 
         $documentation = '';
         $requestedURL = $this->getRequestHelperService()->getRequestedFullURL() ?? '';
-        $bundleURL = \remove_query_arg(
+        $bundleURL = remove_query_arg(
             RequestParams::DOC,
             $requestedURL
         );
@@ -185,7 +192,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
             $elementURLParams = [
                 RequestParams::DOC => $doc,
             ];
-            $internalLink = \add_query_arg(
+            $internalLink = add_query_arg(
                 $elementURLParams,
                 $requestedURL
             );
@@ -217,7 +224,7 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
                 //     && !PluginStaticModuleConfiguration::displayGatoGraphQLPROAllExtensionsBundleOnExtensionsPage()
                 //     ? \__('%s extension reference docs', 'gatographql') //\__('Modules included in the %s extension', 'gatographql')
                 //     : \__('Modules included in the %s bundle', 'gatographql'),
-                \__('%s - Extension reference docs', 'gatographql'),
+                __('%s - Extension reference docs', 'gatographql'),
                 $isPrintingBundledModule
                     ? sprintf(
                         '<a href="%s">%s</a>',
@@ -291,11 +298,11 @@ abstract class AbstractModuleDocsMenuPage extends AbstractDocsMenuPage
             $description,
             $internalLink,
             $externalLink,
-            \__('Website', 'gatographql') . HTMLCodes::OPEN_IN_NEW_WINDOW,
-            \__('More details', 'gatographql'),
+            __('Website', 'gatographql') . HTMLCodes::OPEN_IN_NEW_WINDOW,
+            __('More details', 'gatographql'),
             sprintf(
                 '<span class="compatibility-compatible">%s</span>',
-                \__('<strong>Compatible</strong> with your version of WordPress', 'gatographql')
+                __('<strong>Compatible</strong> with your version of WordPress', 'gatographql')
             )
         );
     }

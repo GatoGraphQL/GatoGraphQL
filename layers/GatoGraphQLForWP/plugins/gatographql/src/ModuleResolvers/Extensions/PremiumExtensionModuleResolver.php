@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions;
 
 use GatoGraphQL\GatoGraphQL\Plugin;
 
+use function __;
+
 class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
 {
     use PremiumExtensionModuleResolverTrait;
@@ -61,25 +63,25 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
     public function getName(string $module): string
     {
         return match ($module) {
-            self::AUTOMATION => \__('Automation', 'gatographql'),
-            self::BRICKS => \__('Bricks', 'gatographql'),
-            self::CHATGPT_TRANSLATION => \__('ChatGPT Translation', 'gatographql'),
-            self::CLAUDE_TRANSLATION => \__('Claude Translation', 'gatographql'),
-            self::DEEPL => \__('DeepL', 'gatographql'),
-            self::DEEPSEEK_TRANSLATION => \__('DeepSeek', 'gatographql'),
-            self::ELEMENTOR => \__('Elementor', 'gatographql'),
-            self::EVENTS_MANAGER => \__('Events Manager', 'gatographql'),
-            self::FLUENTCART => \__('FluentCart', 'gatographql'),
-            self::GEMINI_TRANSLATION => \__('Gemini Translation', 'gatographql'),
-            self::GOOGLE_TRANSLATE => \__('Google Translate', 'gatographql'),
-            self::JETENGINE_CCTS => \__('JetEngine CCTs', 'gatographql'),
-            self::MISTRALAI_TRANSLATION => \__('Mistral AI Translation', 'gatographql'),
-            self::MULTILINGUALPRESS => \__('MultilingualPress', 'gatographql'),
-            self::OPENROUTER_TRANSLATION => \__('OpenRouter Translation', 'gatographql'),
-            self::POLYLANG => \__('Polylang', 'gatographql'),
-            self::SELF_HOSTED_LLM_TRANSLATION => \__('Self-Hosted LLM Translation', 'gatographql'),
-            self::TRANSLATION => \__('Translation', 'gatographql'),
-            self::WOOCOMMERCE => \__('WooCommerce', 'gatographql'),
+            self::AUTOMATION => __('Automation', 'gatographql'),
+            self::BRICKS => __('Bricks', 'gatographql'),
+            self::CHATGPT_TRANSLATION => __('ChatGPT Translation', 'gatographql'),
+            self::CLAUDE_TRANSLATION => __('Claude Translation', 'gatographql'),
+            self::DEEPL => __('DeepL', 'gatographql'),
+            self::DEEPSEEK_TRANSLATION => __('DeepSeek', 'gatographql'),
+            self::ELEMENTOR => __('Elementor', 'gatographql'),
+            self::EVENTS_MANAGER => __('Events Manager', 'gatographql'),
+            self::FLUENTCART => __('FluentCart', 'gatographql'),
+            self::GEMINI_TRANSLATION => __('Gemini Translation', 'gatographql'),
+            self::GOOGLE_TRANSLATE => __('Google Translate', 'gatographql'),
+            self::JETENGINE_CCTS => __('JetEngine CCTs', 'gatographql'),
+            self::MISTRALAI_TRANSLATION => __('Mistral AI Translation', 'gatographql'),
+            self::MULTILINGUALPRESS => __('MultilingualPress', 'gatographql'),
+            self::OPENROUTER_TRANSLATION => __('OpenRouter Translation', 'gatographql'),
+            self::POLYLANG => __('Polylang', 'gatographql'),
+            self::SELF_HOSTED_LLM_TRANSLATION => __('Self-Hosted LLM Translation', 'gatographql'),
+            self::TRANSLATION => __('Translation', 'gatographql'),
+            self::WOOCOMMERCE => __('WooCommerce', 'gatographql'),
             default => $module,
         };
     }
@@ -87,25 +89,25 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::AUTOMATION => \__('Use GraphQL to automate tasks in your app: Execute queries when some event happens, chain queries, and schedule and trigger queries via WP-Cron. (The Internal GraphQL Server extension is required).', 'gatographql'),
-            self::BRICKS => \__('Integration with plugin "Bricks", adding fields to parse and update data in Bricks pages and templates.', 'gatographql'),
-            self::CHATGPT_TRANSLATION => \__('Translate content to multiple languages using the ChatGPT API.', 'gatographql'),
-            self::CLAUDE_TRANSLATION => \__('Translate content to multiple languages using the Claude API.', 'gatographql'),
-            self::DEEPL => \__('Translate content to multiple languages using the DeepL API.', 'gatographql'),
-            self::DEEPSEEK_TRANSLATION => \__('Translate content to multiple languages using the DeepSeek API.', 'gatographql'),
-            self::ELEMENTOR => \__('Integration with plugin "Elementor", adding fields to parse and update data in Elementor pages and templates.', 'gatographql'),
-            self::EVENTS_MANAGER => \__('Integration with plugin "Events Manager", adding fields to the schema to fetch event data.', 'gatographql'),
-            self::FLUENTCART => \__('Integration with FluentCart, to fetch store data: products, orders, customers, subscriptions and more.', 'gatographql'),
-            self::GEMINI_TRANSLATION => \__('Translate content to multiple languages using the Gemini API.', 'gatographql'),
-            self::GOOGLE_TRANSLATE => \__('Translate content to multiple languages using the Google Translate API.', 'gatographql'),
-            self::JETENGINE_CCTS => \__('Integration with plugin "JetEngine", adding fields to the schema to fetch Custom Content Type data.', 'gatographql'),
-            self::MISTRALAI_TRANSLATION => \__('Translate content to multiple languages using the Mistral AI API.', 'gatographql'),
-            self::MULTILINGUALPRESS => \__('Integration with plugin "MultilingualPress", adding fields to the schema to fetch multilingual data.', 'gatographql'),
-            self::OPENROUTER_TRANSLATION => \__('Translate content to multiple languages using the OpenRouter API.', 'gatographql'),
-            self::POLYLANG => \__('Integration with plugin "Polylang", adding fields to the schema to fetch multilingual data.', 'gatographql'),
-            self::SELF_HOSTED_LLM_TRANSLATION => \__('Translate content to multiple languages using a Self-Hosted LLM provider.', 'gatographql'),
-            self::TRANSLATION => \__('Translate content to multiple languages using any provider\'s API.', 'gatographql'),
-            self::WOOCOMMERCE => \__('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
+            self::AUTOMATION => __('Use GraphQL to automate tasks in your app: Execute queries when some event happens, chain queries, and schedule and trigger queries via WP-Cron. (The Internal GraphQL Server extension is required).', 'gatographql'),
+            self::BRICKS => __('Integration with plugin "Bricks", adding fields to parse and update data in Bricks pages and templates.', 'gatographql'),
+            self::CHATGPT_TRANSLATION => __('Translate content to multiple languages using the ChatGPT API.', 'gatographql'),
+            self::CLAUDE_TRANSLATION => __('Translate content to multiple languages using the Claude API.', 'gatographql'),
+            self::DEEPL => __('Translate content to multiple languages using the DeepL API.', 'gatographql'),
+            self::DEEPSEEK_TRANSLATION => __('Translate content to multiple languages using the DeepSeek API.', 'gatographql'),
+            self::ELEMENTOR => __('Integration with plugin "Elementor", adding fields to parse and update data in Elementor pages and templates.', 'gatographql'),
+            self::EVENTS_MANAGER => __('Integration with plugin "Events Manager", adding fields to the schema to fetch event data.', 'gatographql'),
+            self::FLUENTCART => __('Integration with FluentCart, to fetch store data: products, orders, customers, subscriptions and more.', 'gatographql'),
+            self::GEMINI_TRANSLATION => __('Translate content to multiple languages using the Gemini API.', 'gatographql'),
+            self::GOOGLE_TRANSLATE => __('Translate content to multiple languages using the Google Translate API.', 'gatographql'),
+            self::JETENGINE_CCTS => __('Integration with plugin "JetEngine", adding fields to the schema to fetch Custom Content Type data.', 'gatographql'),
+            self::MISTRALAI_TRANSLATION => __('Translate content to multiple languages using the Mistral AI API.', 'gatographql'),
+            self::MULTILINGUALPRESS => __('Integration with plugin "MultilingualPress", adding fields to the schema to fetch multilingual data.', 'gatographql'),
+            self::OPENROUTER_TRANSLATION => __('Translate content to multiple languages using the OpenRouter API.', 'gatographql'),
+            self::POLYLANG => __('Integration with plugin "Polylang", adding fields to the schema to fetch multilingual data.', 'gatographql'),
+            self::SELF_HOSTED_LLM_TRANSLATION => __('Translate content to multiple languages using a Self-Hosted LLM provider.', 'gatographql'),
+            self::TRANSLATION => __('Translate content to multiple languages using any provider\'s API.', 'gatographql'),
+            self::WOOCOMMERCE => __('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

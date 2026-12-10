@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\PluginSkeleton;
 
+use function array_map;
+
 /**
  * How the plugin's namespace is joined to the name of everything it stores.
  *

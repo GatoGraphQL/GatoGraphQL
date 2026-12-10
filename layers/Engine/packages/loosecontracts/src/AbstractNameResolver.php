@@ -6,6 +6,8 @@ namespace PoP\LooseContracts;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_keys;
+
 abstract class AbstractNameResolver extends AbstractBasicService implements NameResolverInterface
 {
     private ?LooseContractManagerInterface $looseContractManager = null;

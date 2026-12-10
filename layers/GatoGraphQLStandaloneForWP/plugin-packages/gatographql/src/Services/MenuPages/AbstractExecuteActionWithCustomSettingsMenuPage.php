@@ -28,6 +28,18 @@ use function preg_match;
 use function sprintf;
 use function submit_button;
 use function wp_validate_redirect;
+use function ob_start;
+use function ob_get_clean;
+use function implode;
+use function array_map;
+use function preg_replace;
+use function explode;
+use function printf;
+use function is_object;
+use function is_array;
+use function array_values;
+use function array_filter;
+use function array_intersect;
 
 abstract class AbstractExecuteActionWithCustomSettingsMenuPage extends AbstractSettingsMenuPage
 {

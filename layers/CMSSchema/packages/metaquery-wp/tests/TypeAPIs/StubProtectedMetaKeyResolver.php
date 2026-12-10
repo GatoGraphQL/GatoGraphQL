@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoPCMSSchema\MetaQueryWP\TypeAPIs;
 
+use function str_starts_with;
+
 class StubProtectedMetaKeyResolver
 {
     use ProtectedMetaKeyResolverTrait;

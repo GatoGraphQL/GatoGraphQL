@@ -17,6 +17,11 @@ use PoP\Root\Exception\AbstractException;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use stdClass;
 
+use function count;
+use function sprintf;
+use function key;
+use function implode;
+
 abstract class AbstractOneofMutationResolver extends AbstractMutationResolver
 {
     /** @var array<string,MutationResolverInterface>|null */

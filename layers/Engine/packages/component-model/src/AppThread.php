@@ -12,6 +12,9 @@ use PoP\ComponentModel\Stores\MutationResolutionStoreInterface;
 use PoP\ComponentModel\Tracing\TracingStore;
 use PoP\Root\AppThread as RootAppThread;
 
+use function array_unshift;
+use function array_shift;
+
 /**
  * The state items are arrays, where a single one of them
  * will be active at a given time in the AppThread: the

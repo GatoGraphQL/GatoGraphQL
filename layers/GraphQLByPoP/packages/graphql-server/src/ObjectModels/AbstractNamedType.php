@@ -6,6 +6,8 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoP\ComponentModel\Schema\SchemaDefinition;
 
+use function array_merge;
+
 abstract class AbstractNamedType extends AbstractSchemaDefinitionReferenceObject implements NamedTypeInterface
 {
     protected NamedTypeExtensions $namedTypeExtensions;

@@ -18,6 +18,13 @@ use PoPWPSchema\Blocks\ObjectModels\BlockTypeAttribute;
 use PoPWPSchema\Blocks\TypeResolvers\ObjectType\BlockTypeAttributeObjectTypeResolver;
 use PoPWPSchema\Blocks\TypeResolvers\ScalarType\BlockTypeAttributeFieldTypeEnumStringScalarTypeResolver;
 
+use function is_array;
+use function array_values;
+use function array_filter;
+use function array_map;
+use function is_string;
+use function trim;
+
 class BlockTypeAttributeObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;

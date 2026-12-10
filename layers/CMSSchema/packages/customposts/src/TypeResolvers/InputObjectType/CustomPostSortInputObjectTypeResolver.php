@@ -9,6 +9,8 @@ use PoPCMSSchema\CustomPosts\Constants\CustomPostOrderBy;
 use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\CustomPostOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class CustomPostSortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?CustomPostOrderByEnumTypeResolver $customPostSortByEnumTypeResolver = null;

@@ -17,6 +17,7 @@ use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 use function did_action;
 use function in_array;
 use function is_array;
+use function trim;
 
 /**
  * Helper class with functions to set the configuration in PoP components.

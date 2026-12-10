@@ -8,6 +8,12 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Services\AbstractBasicService;
 use stdClass;
 
+use function get_parent_class;
+use function method_exists;
+use function sprintf;
+use function get_class;
+use function is_array;
+
 class ObjectSerializationManager extends AbstractBasicService implements ObjectSerializationManagerInterface
 {
     /**

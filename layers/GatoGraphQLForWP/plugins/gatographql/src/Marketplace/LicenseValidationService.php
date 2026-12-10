@@ -27,6 +27,11 @@ use function add_action;
 use function add_settings_error;
 use function get_option;
 use function update_option;
+use function sprintf;
+use function printf;
+use function esc_html;
+use function function_exists;
+use function trim;
 
 class LicenseValidationService extends AbstractBasicService implements LicenseValidationServiceInterface
 {
@@ -394,7 +399,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
         add_action('admin_notices', function () use ($errorMessage) {
             printf(
                 '<div class="notice notice-error"><p>%s</p></div>',
-                \esc_html($errorMessage)
+                esc_html($errorMessage)
             );
         });
 

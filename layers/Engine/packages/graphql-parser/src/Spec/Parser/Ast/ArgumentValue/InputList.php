@@ -11,6 +11,11 @@ use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\Root\Exception\ShouldNotHappenException;
 use stdClass;
 
+use function count;
+use function is_object;
+use function get_class;
+use function sprintf;
+
 class InputList extends AbstractAst implements ArgumentValueAstInterface, WithAstValueInterface
 {
     /**

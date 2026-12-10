@@ -8,6 +8,9 @@ use PoP\ComponentModel\FieldResolvers\InterfaceType\IdentifiableObjectInterfaceT
 use PoP\ComponentModel\FieldResolvers\InterfaceType\InterfaceTypeFieldResolverInterface;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
+use function array_values;
+use function array_filter;
+
 /**
  * To be used together with:
  *

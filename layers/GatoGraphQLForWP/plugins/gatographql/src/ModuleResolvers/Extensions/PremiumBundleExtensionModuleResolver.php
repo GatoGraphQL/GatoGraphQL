@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\Plugin;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 
+use function __;
+
 class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModuleResolver
 {
     use PremiumExtensionModuleResolverTrait;
@@ -48,16 +50,16 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
     public function getName(string $module): string
     {
         return match ($module) {
-            self::AUTOMATION => \__('Automation', 'gatographql'),
-            self::BRICKS => \__('Bricks', 'gatographql'),
-            self::ELEMENTOR => \__('Elementor', 'gatographql'),
-            self::EVENTS_MANAGER => \__('Events Manager', 'gatographql'),
-            self::FLUENTCART => \__('FluentCart', 'gatographql'),
-            self::JETENGINE => \__('JetEngine', 'gatographql'),
-            self::MULTILINGUALPRESS => \__('MultilingualPress', 'gatographql'),
-            self::POLYLANG => \__('Polylang', 'gatographql'),
-            self::TRANSLATION => \__('Translation', 'gatographql'),
-            self::WOOCOMMERCE => \__('WooCommerce', 'gatographql'),
+            self::AUTOMATION => __('Automation', 'gatographql'),
+            self::BRICKS => __('Bricks', 'gatographql'),
+            self::ELEMENTOR => __('Elementor', 'gatographql'),
+            self::EVENTS_MANAGER => __('Events Manager', 'gatographql'),
+            self::FLUENTCART => __('FluentCart', 'gatographql'),
+            self::JETENGINE => __('JetEngine', 'gatographql'),
+            self::MULTILINGUALPRESS => __('MultilingualPress', 'gatographql'),
+            self::POLYLANG => __('Polylang', 'gatographql'),
+            self::TRANSLATION => __('Translation', 'gatographql'),
+            self::WOOCOMMERCE => __('WooCommerce', 'gatographql'),
             default => $module,
         };
     }
@@ -65,16 +67,16 @@ class PremiumBundleExtensionModuleResolver extends AbstractBundleExtensionModule
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::AUTOMATION => \__('Use GraphQL to automate tasks in your app: Execute queries when some event happens, chain queries, and schedule and trigger queries via WP-Cron. (The Internal GraphQL Server extension is required).', 'gatographql'),
-            self::BRICKS => \__('Integration with plugin "Bricks", adding fields to parse and update data in Bricks pages and templates.', 'gatographql'),
-            self::ELEMENTOR => \__('Integration with plugin "Elementor", adding fields to parse and update data in Elementor pages and templates.', 'gatographql'),
-            self::EVENTS_MANAGER => \__('Integration with plugin "Events Manager", adding fields to the schema to fetch event data.', 'gatographql'),
-            self::FLUENTCART => \__('Integration with plugin "FluentCart", adding fields to the schema to interact with the e-commerce store.', 'gatographql'),
-            self::JETENGINE => \__('Integration with plugin "JetEngine", adding fields to the schema to fetch Custom Content Type data.', 'gatographql'),
-            self::MULTILINGUALPRESS => \__('Integration with plugin "MultilingualPress", adding fields to the schema to fetch multilingual data.', 'gatographql'),
-            self::POLYLANG => \__('Integration with plugin "Polylang", adding fields to the schema to fetch multilingual data.', 'gatographql'),
-            self::TRANSLATION => \__('Translate content to multiple languages using the service provider of your choice, among ChatGPT, Claude, Gemini, DeepSeek, Mistral AI, OpenRouter, self-hosted LLM (eg: via Ollama), DeepL, and Google Translate.', 'gatographql'),
-            self::WOOCOMMERCE => \__('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
+            self::AUTOMATION => __('Use GraphQL to automate tasks in your app: Execute queries when some event happens, chain queries, and schedule and trigger queries via WP-Cron. (The Internal GraphQL Server extension is required).', 'gatographql'),
+            self::BRICKS => __('Integration with plugin "Bricks", adding fields to parse and update data in Bricks pages and templates.', 'gatographql'),
+            self::ELEMENTOR => __('Integration with plugin "Elementor", adding fields to parse and update data in Elementor pages and templates.', 'gatographql'),
+            self::EVENTS_MANAGER => __('Integration with plugin "Events Manager", adding fields to the schema to fetch event data.', 'gatographql'),
+            self::FLUENTCART => __('Integration with plugin "FluentCart", adding fields to the schema to interact with the e-commerce store.', 'gatographql'),
+            self::JETENGINE => __('Integration with plugin "JetEngine", adding fields to the schema to fetch Custom Content Type data.', 'gatographql'),
+            self::MULTILINGUALPRESS => __('Integration with plugin "MultilingualPress", adding fields to the schema to fetch multilingual data.', 'gatographql'),
+            self::POLYLANG => __('Integration with plugin "Polylang", adding fields to the schema to fetch multilingual data.', 'gatographql'),
+            self::TRANSLATION => __('Translate content to multiple languages using the service provider of your choice, among ChatGPT, Claude, Gemini, DeepSeek, Mistral AI, OpenRouter, self-hosted LLM (eg: via Ollama), DeepL, and Google Translate.', 'gatographql'),
+            self::WOOCOMMERCE => __('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

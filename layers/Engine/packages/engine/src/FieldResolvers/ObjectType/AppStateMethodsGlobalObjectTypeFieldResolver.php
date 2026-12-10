@@ -20,6 +20,9 @@ use PoP\Engine\TypeResolvers\ScalarType\JSONObjectScalarTypeResolver;
 use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 
+use function array_merge;
+use function array_keys;
+
 class AppStateMethodsGlobalObjectTypeFieldResolver extends AbstractGlobalObjectTypeFieldResolver
 {
     private ?JSONObjectScalarTypeResolver $jsonObjectScalarTypeResolver = null;

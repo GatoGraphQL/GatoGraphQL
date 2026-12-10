@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\WPFakerSchema\MockFunctions;
 
+use function date_create;
+
 /**
  * Class containing functions copied from WordPress
  * and adapted to mock the desired behavior.

@@ -12,6 +12,8 @@ use PoP\Definitions\Constants\Params as DefinitionsParams;
 use PoP\Root\App;
 use PoP\Root\Services\AbstractBasicService;
 
+use function urldecode;
+
 class RequestHelperService extends AbstractBasicService implements RequestHelperServiceInterface
 {
     public final const HOOK_CURRENT_URL_REMOVE_PARAMS = __CLASS__ . ':current-url:remove-params';

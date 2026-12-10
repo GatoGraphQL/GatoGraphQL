@@ -23,6 +23,11 @@ use Symplify\MonorepoBuilder\Release\ReleaseWorker\SetCurrentMutualDependenciesR
 use Symplify\MonorepoBuilder\Release\ReleaseWorker\TagVersionReleaseWorker;
 use Symplify\MonorepoBuilder\Release\ReleaseWorker\UpdateReplaceReleaseWorker;
 
+use function array_search;
+use function array_values;
+use function array_filter;
+use function array_slice;
+
 class ReleaseWorkersDataSource
 {
     /**

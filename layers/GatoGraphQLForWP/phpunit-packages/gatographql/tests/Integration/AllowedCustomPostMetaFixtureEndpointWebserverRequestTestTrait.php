@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
+use function str_ends_with;
+
 trait AllowedCustomPostMetaFixtureEndpointWebserverRequestTestTrait
 {
     protected static function getFixtureFolder(): string

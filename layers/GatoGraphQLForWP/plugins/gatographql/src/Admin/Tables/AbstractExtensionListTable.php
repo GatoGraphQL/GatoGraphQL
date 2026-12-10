@@ -16,6 +16,19 @@ use function get_plugin_data;
 use function remove_all_filters;
 use function add_filter;
 use function remove_filter;
+use function array_intersect_key;
+use function array_map;
+use function array_merge;
+use function sprintf;
+use function str_starts_with;
+use function __;
+use function esc_html_e;
+use function ob_start;
+use function ob_get_clean;
+use function str_replace;
+use function strpos;
+use function substr_replace;
+use function strlen;
 
 // The file containing class WP_Plugin_Install_List_Table is not
 // loaded by default in WordPress.
@@ -225,7 +238,7 @@ abstract class AbstractExtensionListTable extends WP_Plugin_Install_List_Table i
     {
         return sprintf(
             '%s%s',
-            \__('Website', 'gatographql'),
+            __('Website', 'gatographql'),
             HTMLCodes::OPEN_IN_NEW_WINDOW
         );
     }
@@ -239,7 +252,7 @@ abstract class AbstractExtensionListTable extends WP_Plugin_Install_List_Table i
         if (isset($this->error)) {
             parent::no_items();
         } else { ?>
-            <div class="no-plugin-results"><?php \esc_html_e('Ooops something went wrong: No extensions found. Please contact the admin.', 'gatographql'); ?></div>
+            <div class="no-plugin-results"><?php esc_html_e('Ooops something went wrong: No extensions found. Please contact the admin.', 'gatographql'); ?></div>
             <?php
         }
     }
@@ -389,12 +402,12 @@ abstract class AbstractExtensionListTable extends WP_Plugin_Install_List_Table i
 
         return sprintf(
             $additionalItemHTMLPlaceholder,
-            \__('Missing an Extension?', 'gatographql'),
+            __('Missing an Extension?', 'gatographql'),
             $alternativeGatoGraphQLLogoURL,
             $moduleConfiguration->getGatoGraphQLRequestExtensionPageURL(),
-            \__('Request an Extension', 'gatographql'),
-            \__('Needing an integration with a 3rd-party plugin? Let us know, and we can work on an extension.', 'gatographql'),
-            \__('Contact <strong>Gato GraphQL</strong>', 'gatographql'),
+            __('Request an Extension', 'gatographql'),
+            __('Needing an integration with a 3rd-party plugin? Let us know, and we can work on an extension.', 'gatographql'),
+            __('Contact <strong>Gato GraphQL</strong>', 'gatographql'),
             HTMLCodes::OPEN_IN_NEW_WINDOW
         );
     }

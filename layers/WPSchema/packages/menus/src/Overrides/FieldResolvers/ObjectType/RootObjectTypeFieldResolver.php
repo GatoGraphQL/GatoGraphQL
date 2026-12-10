@@ -10,6 +10,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function get_nav_menu_locations;
+
 class RootObjectTypeFieldResolver extends UpstreamRootObjectTypeFieldResolver
 {
     public function resolveValue(
@@ -25,7 +27,7 @@ class RootObjectTypeFieldResolver extends UpstreamRootObjectTypeFieldResolver
                 if (isset($by->slug)) {
                     $menuParam = $by->slug;
                 } elseif (isset($by->location)) {
-                    $locations = \get_nav_menu_locations();
+                    $locations = get_nav_menu_locations();
                     $menuParam = $locations[$by->location] ?? null;
                     if ($menuParam === null) {
                         return null;

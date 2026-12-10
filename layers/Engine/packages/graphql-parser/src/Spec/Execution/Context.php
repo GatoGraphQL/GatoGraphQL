@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\GraphQLParser\Spec\Execution;
 
+use function trim;
+use function array_key_exists;
+
 class Context
 {
     private readonly string $operationName;

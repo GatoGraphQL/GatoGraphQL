@@ -7,6 +7,9 @@ namespace GatoGraphQL\GatoGraphQL\Services\MenuPages;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\EndpointFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 
+use function wp_localize_script;
+use function wp_create_nonce;
+
 /**
  * Voyager page
  */
@@ -89,11 +92,11 @@ class GraphQLVoyagerMenuPage extends AbstractPluginMenuPage
         );
 
         // Load data into the script
-        \wp_localize_script(
+        wp_localize_script(
             'gatographql-voyager-client',
             'graphQLByPoPGraphiQLSettings',
             array(
-                'nonce' => \wp_create_nonce('wp_rest'),
+                'nonce' => wp_create_nonce('wp_rest'),
                 'endpoint' => $this->getEndpointHelpers()->getAdminGraphQLEndpoint(),
             )
         );

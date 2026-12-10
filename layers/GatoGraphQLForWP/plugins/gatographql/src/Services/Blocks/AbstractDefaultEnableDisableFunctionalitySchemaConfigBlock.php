@@ -9,6 +9,8 @@ use GatoGraphQL\GatoGraphQL\Module;
 use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Constants\BlockAttributeNames;
 
+use function sprintf;
+
 abstract class AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock extends AbstractSchemaConfigBlock
 {
     use OptionsBlockTrait;

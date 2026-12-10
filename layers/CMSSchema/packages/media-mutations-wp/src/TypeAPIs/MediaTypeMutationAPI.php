@@ -33,6 +33,20 @@ use function wp_insert_attachment;
 use function wp_slash;
 use function wp_trash_post;
 use function wp_update_attachment_metadata;
+use function array_merge;
+use function array_filter;
+use function in_array;
+use function sprintf;
+use function basename;
+use function unlink;
+use function wp_upload_bits;
+use function strrpos;
+use function wp_get_default_extension_for_mime_type;
+use function filesize;
+use function sanitize_file_name;
+use function wp_handle_sideload;
+use function array_key_exists;
+use function wp_generate_attachment_metadata;
 
 class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMutationAPIInterface
 {
@@ -236,7 +250,7 @@ class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMuta
             $mediaItemData,
         );
 
-        \unlink($downloadedFile);
+        unlink($downloadedFile);
 
         return $mediaItemID;
     }
@@ -266,7 +280,7 @@ class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMuta
         );
         $mimeType = $this->getFileMimeTypeOrThrowError($filename);
 
-        $uploadedFileOrError = \wp_upload_bits($filename, null, $body);
+        $uploadedFileOrError = wp_upload_bits($filename, null, $body);
         if ($uploadedFileOrError['error']) {
             /** @var string */
             $errorMessage = $uploadedFileOrError['error'];
@@ -310,7 +324,7 @@ class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMuta
             return $filename;
         }
 
-        $extension = \wp_get_default_extension_for_mime_type($explicitMimeType);
+        $extension = wp_get_default_extension_for_mime_type($explicitMimeType);
         if ($extension === false) {
             return $filename;
         }
@@ -335,14 +349,14 @@ class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMuta
             $filesize = 0;
         }
         $fileData = [
-            'name' => \sanitize_file_name($filename),
+            'name' => sanitize_file_name($filename),
             'type' => $mimeType,
             'tmp_name' => $file,
             'error' => 0,
             'size' => $filesize,
         ];
 
-        $uploadedFile = \wp_handle_sideload(
+        $uploadedFile = wp_handle_sideload(
             $fileData,
             [
                 'test_form' => false,
@@ -482,7 +496,7 @@ class MediaTypeMutationAPI extends AbstractBasicService implements MediaTypeMuta
     ): void {
         require_once ABSPATH . 'wp-admin/includes/image.php';
 
-        $mediaItemMetaData = \wp_generate_attachment_metadata((int) $mediaItemID, $filename);
+        $mediaItemMetaData = wp_generate_attachment_metadata((int) $mediaItemID, $filename);
         wp_update_attachment_metadata((int) $mediaItemID, $mediaItemMetaData);
 
         /** @var string|null */

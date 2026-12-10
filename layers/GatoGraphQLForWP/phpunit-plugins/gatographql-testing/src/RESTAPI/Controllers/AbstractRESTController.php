@@ -7,6 +7,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Controllers;
 use WP_REST_Controller;
 
 use function register_rest_route;
+use function sprintf;
 
 abstract class AbstractRESTController extends WP_REST_Controller
 {

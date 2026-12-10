@@ -6,6 +6,29 @@ namespace PoPBackbone\WPDataParser\Parsers;
 
 use PoPBackbone\WPDataParser\Exception\ParserException;
 
+use function is_callable;
+use function rtrim;
+use function preg_match;
+use function strpos;
+use function call_user_func;
+use function trim;
+use function substr;
+use function strlen;
+use function preg_match_all;
+use function preg_replace;
+use function preg_replace_callback;
+use function str_replace;
+use function compact;
+use function strtolower;
+use function gzopen;
+use function fopen;
+use function gzeof;
+use function feof;
+use function gzgets;
+use function fgets;
+use function gzclose;
+use function fclose;
+
 /**
  * WXR Parser that uses regular expressions. Fallback for installs without an XML parser.
  *
@@ -24,7 +47,7 @@ class WXR_Parser_Regex
 
     public function __construct()
     {
-        $this->has_gzip = \is_callable('gzopen'); // @phpstan-ignore-line
+        $this->has_gzip = is_callable('gzopen'); // @phpstan-ignore-line
     }
 
     /**

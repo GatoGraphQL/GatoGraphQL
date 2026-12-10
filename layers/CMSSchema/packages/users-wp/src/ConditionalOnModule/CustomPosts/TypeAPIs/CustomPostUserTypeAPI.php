@@ -7,6 +7,9 @@ namespace PoPCMSSchema\UsersWP\ConditionalOnModule\CustomPosts\TypeAPIs;
 use PoPCMSSchema\Users\ConditionalOnModule\CustomPosts\TypeAPIs\CustomPostUserTypeAPIInterface;
 use WP_Post;
 
+use function is_object;
+use function get_post;
+
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
  */
@@ -22,7 +25,7 @@ class CustomPostUserTypeAPI implements CustomPostUserTypeAPIInterface
 
         $customPostID = $customPostObjectOrID;
         /** @var WP_Post|null */
-        $customPost = \get_post((int)$customPostID);
+        $customPost = get_post((int)$customPostID);
         if ($customPost === null) {
             return null;
         }

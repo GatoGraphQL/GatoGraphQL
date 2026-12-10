@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\QueryInputOutputHandlers;
 
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 
+use function array_merge;
+
 class ActionExecutionQueryInputOutputHandler extends AbstractQueryInputOutputHandler
 {
     /**

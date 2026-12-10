@@ -11,6 +11,9 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoP\Root\Module\ModuleConfigurationHelpers;
 
+use function array_values;
+use function array_unique;
+
 /**
  * Add a default CPT for Custom Posts
  */

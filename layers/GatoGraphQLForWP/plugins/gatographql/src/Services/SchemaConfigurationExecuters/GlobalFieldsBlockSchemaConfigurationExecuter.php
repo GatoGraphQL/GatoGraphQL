@@ -13,6 +13,8 @@ use GraphQLByPoP\GraphQLServer\Environment as GraphQLServerEnvironment;
 use GraphQLByPoP\GraphQLServer\Module as GraphQLServerModule;
 use PoP\Root\Module\ModuleConfigurationHelpers;
 
+use function in_array;
+
 class GlobalFieldsBlockSchemaConfigurationExecuter extends AbstractBlockSchemaConfigurationExecuter implements PersistedQueryEndpointSchemaConfigurationExecuterServiceTagInterface, EndpointSchemaConfigurationExecuterServiceTagInterface
 {
     private ?SchemaConfigGlobalFieldsBlock $schemaConfigGlobalFieldsBlock = null;

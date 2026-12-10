@@ -14,6 +14,11 @@ use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 use PoP\Root\App;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_merge;
+use function in_array;
+use function array_values;
+use function array_filter;
+
 class MandatoryDirectivesForFieldsRootTypeEntryDuplicator extends AbstractBasicService implements MandatoryDirectivesForFieldsRootTypeEntryDuplicatorInterface
 {
     private ?RootObjectTypeResolver $rootObjectTypeResolver = null;

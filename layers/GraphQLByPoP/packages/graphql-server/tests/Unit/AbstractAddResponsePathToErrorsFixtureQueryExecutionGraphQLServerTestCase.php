@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use PoP\ComponentModel\Module;
+use PoP\ComponentModel\Environment;
 
 abstract class AbstractAddResponsePathToErrorsFixtureQueryExecutionGraphQLServerTestCase extends AbstractEnabledDisabledFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -21,8 +23,8 @@ abstract class AbstractAddResponsePathToErrorsFixtureQueryExecutionGraphQLServer
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::ADD_RESPONSE_PATH_TO_ERRORS => static::isEnabled(),
+                Module::class => [
+                    Environment::ADD_RESPONSE_PATH_TO_ERRORS => static::isEnabled(),
                 ],
             ]
         ];

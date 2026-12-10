@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace PoPCMSSchema\MetaQueryWP\TypeAPIs;
 
 use function remove_accents;
+use function trim;
+use function preg_match;
+use function strtolower;
 
 trait ProtectedMetaKeyResolverTrait
 {

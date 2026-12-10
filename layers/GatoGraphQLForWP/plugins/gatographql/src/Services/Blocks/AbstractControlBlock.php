@@ -9,6 +9,10 @@ use GatoGraphQL\GatoGraphQL\Module;
 use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use PoP\ComponentModel\Registries\TypeRegistryInterface;
 
+use function sprintf;
+use function implode;
+use function __;
+
 /**
  * Base Control block
  */
@@ -222,11 +226,11 @@ abstract class AbstractControlBlock extends AbstractBlock
 
     protected function getBlockDataTitle(): string
     {
-        return \__('Select schema elements', 'gatographql');
+        return __('Select schema elements', 'gatographql');
     }
     protected function getBlockContentTitle(): string
     {
-        return \__('Configuration:', 'gatographql');
+        return __('Configuration:', 'gatographql');
     }
     /**
      * @param array<string,mixed> $attributes

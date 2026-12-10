@@ -13,6 +13,8 @@ use PoP\Root\Module\ApplicationEvents;
 use PoP\Root\Module\ModuleInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 
+use function dirname;
+
 class Module extends AbstractModule
 {
     /**

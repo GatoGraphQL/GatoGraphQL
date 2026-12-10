@@ -33,6 +33,17 @@ use function wp_get_nav_menu_items;
 use function wp_insert_term;
 use function wp_update_nav_menu_item;
 use function wp_update_term;
+use function trim;
+use function is_array;
+use function array_key_exists;
+use function array_values;
+use function array_filter;
+use function array_map;
+use function is_numeric;
+use function is_string;
+use function implode;
+use function in_array;
+use function sprintf;
 
 class MenuTypeMutationAPI extends AbstractBasicService implements MenuTypeMutationAPIInterface
 {

@@ -18,6 +18,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\Variable;
 use PoP\Root\AbstractTestCase;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function sprintf;
+
 class AstTest extends AbstractTestCase
 {
     public function testArgument(): void

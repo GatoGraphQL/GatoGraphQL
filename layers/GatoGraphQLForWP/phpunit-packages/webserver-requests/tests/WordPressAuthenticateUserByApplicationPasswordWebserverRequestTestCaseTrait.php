@@ -6,6 +6,9 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
 use GuzzleHttp\RequestOptions;
 
+use function sprintf;
+use function base64_encode;
+
 trait WordPressAuthenticateUserByApplicationPasswordWebserverRequestTestCaseTrait
 {
     /**

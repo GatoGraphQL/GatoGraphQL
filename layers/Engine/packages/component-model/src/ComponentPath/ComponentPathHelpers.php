@@ -14,6 +14,13 @@ use PoP\Root\Module as RootModule;
 use PoP\Root\ModuleConfiguration as RootModuleConfiguration;
 use PoP\Root\Services\AbstractBasicService;
 
+use function implode;
+use function array_map;
+use function explode;
+use function array_filter;
+use function strlen;
+use function str_starts_with;
+
 class ComponentPathHelpers extends AbstractBasicService implements ComponentPathHelpersInterface
 {
     private ?ComponentPathManagerInterface $componentPathManager = null;

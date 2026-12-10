@@ -11,6 +11,9 @@ use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Services\ModuleTypeResolvers\ModuleTypeResolver;
 
+use function sprintf;
+use function array_map;
+
 /**
  * Container modules to display documentation for extensions
  * in the Extensions page.

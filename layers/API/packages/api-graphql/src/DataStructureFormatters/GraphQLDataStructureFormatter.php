@@ -34,6 +34,13 @@ use stdClass;
 use function in_array;
 use function is_array;
 use function is_bool;
+use function array_merge;
+use function count;
+use function array_key_exists;
+use function array_values;
+use function array_filter;
+use function get_class;
+use function json_encode;
 
 class GraphQLDataStructureFormatter extends MirrorQueryDataStructureFormatter
 {

@@ -8,6 +8,8 @@ use PoPCMSSchema\Tags\Module;
 use PoPCMSSchema\Tags\ModuleConfiguration;
 use PoP\ComponentModel\App;
 
+use function array_intersect;
+
 trait TagObjectTypeResolverPickerTrait
 {
     /**

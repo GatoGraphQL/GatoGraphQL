@@ -12,6 +12,8 @@ use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\Root\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\StandaloneServiceTrait;
 
+use function sprintf;
+
 class VariableReference extends AbstractAst implements VariableReferenceInterface
 {
     use StandaloneServiceTrait;

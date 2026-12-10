@@ -6,6 +6,8 @@ namespace PoP\PoP\OnDemand\Symplify\MonorepoBuilder\Release\ReleaseWorker;
 
 use PharIo\Version\Version;
 
+use function preg_quote;
+
 /**
  * Update the plugin version to the new one and add "-dev" again,
  * and bump the version constraint too

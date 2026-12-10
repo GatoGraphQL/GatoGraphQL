@@ -12,6 +12,12 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions\ExtensionModuleResolverIn
 use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\ExtensionsMenuPage;
 
+use function sprintf;
+use function admin_url;
+use function __;
+use function array_merge;
+use function implode;
+
 class ExtensionDocsMenuPage extends AbstractVerticalTabDocsMenuPage
 {
     use OpenInModalTriggerMenuPageTrait;
@@ -94,7 +100,7 @@ class ExtensionDocsMenuPage extends AbstractVerticalTabDocsMenuPage
             sprintf(
                 __('%s <a href="%s" class="button">Back to the <strong>Extensions</strong> page</a></span>', 'gatographql'),
                 $extensionsMenuPage->getHeaderMessage(),
-                \admin_url(sprintf(
+                admin_url(sprintf(
                     'admin.php?page=%s',
                     $extensionsMenuPage->getScreenID()
                 )),
@@ -172,14 +178,14 @@ class ExtensionDocsMenuPage extends AbstractVerticalTabDocsMenuPage
         $displayGatoGraphQLPROBundleOnExtensionsPage = PluginStaticModuleConfiguration::displayGatoGraphQLPROBundleOnExtensionsPage();
         $displayGatoGraphQLPROFeatureBundlesOnExtensionsPage = PluginStaticModuleConfiguration::displayGatoGraphQLPROFeatureBundlesOnExtensionsPage();
         return sprintf(
-            \__('%s <small>(<a href="%s" target="%s" title="%s">%s%s</a>)</small>', 'gatographql'),
+            __('%s <small>(<a href="%s" target="%s" title="%s">%s%s</a>)</small>', 'gatographql'),
             $entryTitle,
             $entryModuleResolver->getWebsiteURL($entryModule),
             '_blank',
-            \__('Open in shop', 'gatographql'),
+            __('Open in shop', 'gatographql'),
             $entryModuleResolver instanceof BundleExtensionModuleResolverInterface
-                ? ($displayGatoGraphQLPROBundleOnExtensionsPage && !$displayGatoGraphQLPROFeatureBundlesOnExtensionsPage ? \__('go PRO', 'gatographql') : \__('website', 'gatographql'))
-                : \__('website', 'gatographql'),
+                ? ($displayGatoGraphQLPROBundleOnExtensionsPage && !$displayGatoGraphQLPROFeatureBundlesOnExtensionsPage ? __('go PRO', 'gatographql') : __('website', 'gatographql'))
+                : __('website', 'gatographql'),
             HTMLCodes::OPEN_IN_NEW_WINDOW
         );
     }
@@ -255,8 +261,8 @@ class ExtensionDocsMenuPage extends AbstractVerticalTabDocsMenuPage
                     PluginStaticModuleConfiguration::displayGatoGraphQLPROFeatureBundlesOnExtensionsPage()
                         && !PluginStaticModuleConfiguration::displayGatoGraphQLPROBundleOnExtensionsPage()
                         // && !PluginStaticModuleConfiguration::displayGatoGraphQLPROAllExtensionsBundleOnExtensionsPage()
-                        ? \__('Modules included in this extension:', 'gatographql')
-                        : \__('Modules included in this bundle:', 'gatographql')
+                        ? __('Modules included in this extension:', 'gatographql')
+                        : __('Modules included in this bundle:', 'gatographql')
                 ) . implode('<br/><hr/>', $contentEntries);
             }
         }

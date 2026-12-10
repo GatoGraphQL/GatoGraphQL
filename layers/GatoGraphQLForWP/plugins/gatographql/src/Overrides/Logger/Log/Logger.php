@@ -10,6 +10,8 @@ use GatoGraphQL\GatoGraphQL\Settings\LogEntryCounterSettingsManagerInterface;
 use PoPSchema\Logger\Enums\LoggerSeverity;
 use PoPSchema\Logger\Log\Logger as UpstreamLogger;
 
+use function time;
+
 class Logger extends UpstreamLogger
 {
     private ?LogEntryCounterSettingsManagerInterface $logEntryCounterSettingsManager = null;

@@ -9,6 +9,10 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Services\StandaloneServiceTrait;
 use stdClass;
 
+use function is_array;
+use function sprintf;
+use function array_key_exists;
+
 class InputObjectListItemSubpropertyFieldDataAccessor extends FieldDataAccessor implements InputObjectListItemSubpropertyFieldDataAccessorInterface
 {
     use StandaloneServiceTrait;

@@ -7,6 +7,9 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 use PoP\GraphQLParser\ExtendedSpec\Execution\ValueResolutionPromiseInterface;
 use stdClass;
 
+use function array_key_exists;
+use function is_array;
+
 trait WithArgumentsTrait
 {
     /** @var Argument[] */

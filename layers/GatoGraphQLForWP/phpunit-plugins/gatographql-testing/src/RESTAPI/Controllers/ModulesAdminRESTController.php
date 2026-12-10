@@ -22,6 +22,9 @@ use WP_REST_Server;
 use function array_map;
 use function rest_ensure_response;
 use function rest_url;
+use function in_array;
+use function sprintf;
+use function implode;
 
 /**
  * Example to enable/disable a module

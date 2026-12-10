@@ -12,6 +12,10 @@ use PoPCMSSchema\Posts\TypeAPIs\PostTypeAPIInterface;
 use PoPCMSSchema\Taxonomies\TypeAPIs\TaxonomyTermTypeAPIInterface;
 use PoP\ComponentModel\App;
 
+use function array_values;
+use function array_intersect;
+use function array_filter;
+
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
  */

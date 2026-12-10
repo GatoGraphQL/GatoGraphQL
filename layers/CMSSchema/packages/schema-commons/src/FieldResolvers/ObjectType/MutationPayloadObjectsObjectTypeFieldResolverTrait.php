@@ -17,6 +17,8 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use stdClass;
 
+use function array_filter;
+
 trait MutationPayloadObjectsObjectTypeFieldResolverTrait
 {
     private ?MutationPayloadObjectsInputObjectTypeResolver $mutationPayloadObjectsInputObjectTypeResolver = null;

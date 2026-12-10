@@ -13,6 +13,11 @@ use PoPCMSSchema\CustomPostsWP\TypeAPIs\CustomPostTypeAPI;
 use PoPSchema\SchemaCommons\Constants\QueryOptions as SchemaCommonsQueryOptions;
 use PoPCMSSchema\SchemaCommons\DataLoading\ReturnTypes;
 
+use function array_values;
+use function array_diff;
+use function is_array;
+use function array_map;
+
 class QueryHookSet extends AbstractHookSet
 {
     public final const NON_EXISTING_ID = "non-existing";

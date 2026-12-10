@@ -9,6 +9,26 @@ use GraphQLByPoP\GraphQLClientsForWP\ModuleConfiguration;
 use PoP\ComponentModel\Configuration\RequestHelpers;
 use PoP\Root\App;
 
+use function rtrim;
+use function json_decode;
+use function file_get_contents;
+use function array_values;
+use function array_intersect_key;
+use function array_flip;
+use function array_keys;
+use function preg_match;
+use function preg_replace;
+use function str_starts_with;
+use function str_contains;
+use function esc_attr;
+use function esc_js;
+use function json_encode;
+
+use const JSON_HEX_TAG;
+use const JSON_HEX_APOS;
+use const JSON_HEX_QUOT;
+use const JSON_HEX_AMP;
+
 /**
  * GraphiQL client for the single endpoint.
  */
@@ -112,15 +132,15 @@ class GraphiQLClient extends AbstractGraphiQLClient
         foreach ($entrypoints as $assetPath) {
             $url = $buildBaseURL . (str_starts_with($assetPath, '/') ? $assetPath : '/' . $assetPath);
             if (str_contains($assetPath, '.css')) {
-                $cssLinks[] = '<link href="' . \esc_attr($url) . '" rel="stylesheet">'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
+                $cssLinks[] = '<link href="' . esc_attr($url) . '" rel="stylesheet">'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
             } else {
                 $jsScripts[] = $url;
             }
         }
 
-        $inlineBuildUrl = 'window.graphqlclientsforwpGraphiQLBuildURL="' . \esc_js($buildBaseURL) . '";'
+        $inlineBuildUrl = 'window.graphqlclientsforwpGraphiQLBuildURL="' . esc_js($buildBaseURL) . '";'
             . 'var __webpack_public_path__=window.graphqlclientsforwpGraphiQLBuildURL;';
-        $settingsJson = json_encode($settings, \JSON_HEX_TAG | \JSON_HEX_APOS | \JSON_HEX_QUOT | \JSON_HEX_AMP);
+        $settingsJson = json_encode($settings, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
         $inlineSettings = 'window.graphQLByPoPGraphiQLSettings=' . $settingsJson . ';';
 
         $html = '<!doctype html><html lang="en"><head><meta charset="utf-8"/>'
@@ -135,7 +155,7 @@ class GraphiQLClient extends AbstractGraphiQLClient
         $html .= '</head><body><noscript>You need to enable JavaScript to run this app.</noscript>';
         $html .= '<div id="graphiql"></div>';
         foreach ($jsScripts as $src) {
-            $html .= '<script defer src="' . \esc_attr($src) . '"></script>'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
+            $html .= '<script defer src="' . esc_attr($src) . '"></script>'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
         }
         $html .= '</body></html>';
 

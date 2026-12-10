@@ -11,6 +11,10 @@ use PoP\GraphQLParser\Module;
 use PoP\GraphQLParser\ModuleConfiguration;
 use stdClass;
 
+use function is_array;
+use function array_keys;
+use function array_key_exists;
+
 trait FieldOrDirectiveDataAccessorTrait
 {
     /**

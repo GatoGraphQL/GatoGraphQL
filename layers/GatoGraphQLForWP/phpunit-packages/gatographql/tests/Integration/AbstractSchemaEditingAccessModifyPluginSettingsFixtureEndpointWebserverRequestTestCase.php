@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes\UserAuthorizationS
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginGeneralSettingsFunctionalityModuleResolver;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Integration\AbstractChangeLoggedInUserModifyPluginSettingsFixtureEndpointWebserverRequestTestCase;
 
+use function array_merge;
+
 abstract class AbstractSchemaEditingAccessModifyPluginSettingsFixtureEndpointWebserverRequestTestCase extends AbstractChangeLoggedInUserModifyPluginSettingsFixtureEndpointWebserverRequestTestCase
 {
     /**

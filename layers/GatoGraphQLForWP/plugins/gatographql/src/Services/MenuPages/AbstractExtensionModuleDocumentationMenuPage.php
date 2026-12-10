@@ -10,6 +10,11 @@ use GatoGraphQL\GatoGraphQL\ContentProcessors\ContentParserOptions;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions\ExtensionModuleResolverInterface;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\ModuleResolverInterface;
 
+use function preg_match;
+use function str_contains;
+use function sprintf;
+use function __;
+
 abstract class AbstractExtensionModuleDocumentationMenuPage extends AbstractModuleDocsMenuPage
 {
     /**
@@ -75,7 +80,7 @@ abstract class AbstractExtensionModuleDocumentationMenuPage extends AbstractModu
     protected function getModuleDoesNotExistErrorMessage(string $module): string
     {
         return sprintf(
-            \__('Oops, extension \'%s\' does not exist', 'gatographql'),
+            __('Oops, extension \'%s\' does not exist', 'gatographql'),
             $module
         );
     }
@@ -85,7 +90,7 @@ abstract class AbstractExtensionModuleDocumentationMenuPage extends AbstractModu
         ModuleResolverInterface $moduleResolver,
     ): string {
         return sprintf(
-            \__('Oops, extension \'%s\' has no documentation', 'gatographql'),
+            __('Oops, extension \'%s\' has no documentation', 'gatographql'),
             $moduleResolver->getName($module)
         );
     }

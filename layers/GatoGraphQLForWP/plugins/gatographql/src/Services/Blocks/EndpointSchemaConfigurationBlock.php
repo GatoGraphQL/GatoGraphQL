@@ -11,6 +11,12 @@ use GatoGraphQL\GatoGraphQL\Services\BlockCategories\EndpointBlockCategory;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\BlockRenderingHelpers;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\CPTUtils;
 
+use function array_merge;
+use function __;
+use function get_post;
+use function get_permalink;
+use function sprintf;
+
 /**
  * SchemaConfiguration block
  */
@@ -113,23 +119,23 @@ class EndpointSchemaConfigurationBlock extends AbstractBlock implements Persiste
         $schemaConfigurationContent = '';
         $schemaConfigurationID = $attributes[self::ATTRIBUTE_NAME_SCHEMA_CONFIGURATION] ?? null;
         if ($schemaConfigurationID === self::ATTRIBUTE_VALUE_SCHEMA_CONFIGURATION_DEFAULT) {
-            $schemaConfigurationContent = \__('Default', 'gatographql');
+            $schemaConfigurationContent = __('Default', 'gatographql');
         } elseif ($schemaConfigurationID === self::ATTRIBUTE_VALUE_SCHEMA_CONFIGURATION_NONE) {
-            $schemaConfigurationContent = \__('None', 'gatographql');
+            $schemaConfigurationContent = __('None', 'gatographql');
         } elseif ($schemaConfigurationID === self::ATTRIBUTE_VALUE_SCHEMA_CONFIGURATION_INHERIT) {
-            $schemaConfigurationContent = \__('Inherit from parent', 'gatographql');
+            $schemaConfigurationContent = __('Inherit from parent', 'gatographql');
         } elseif ($schemaConfigurationID > 0) {
-            $schemaConfigurationObject = \get_post($schemaConfigurationID);
+            $schemaConfigurationObject = get_post($schemaConfigurationID);
             if ($schemaConfigurationObject !== null) {
                 $schemaConfigurationDescription = $this->getCPTUtils()->getCustomPostDescription($schemaConfigurationObject);
-                $permalink = \get_permalink($schemaConfigurationObject->ID);
+                $permalink = get_permalink($schemaConfigurationObject->ID);
                 $schemaConfigurationContent = ($permalink ?
-                    \sprintf(
+                    sprintf(
                         '<code><a href="%s">%s</a></code>',
                         $permalink,
                         $this->getBlockRenderingHelpers()->getCustomPostTitle($schemaConfigurationObject)
                     ) :
-                    \sprintf(
+                    sprintf(
                         '<code>%s</code>',
                         $this->getBlockRenderingHelpers()->getCustomPostTitle($schemaConfigurationObject)
                     )
@@ -144,7 +150,7 @@ class EndpointSchemaConfigurationBlock extends AbstractBlock implements Persiste
             $blockContentPlaceholder,
             $className,
             $className . '-front',
-            \__('Schema Configuration', 'gatographql'),
+            __('Schema Configuration', 'gatographql'),
             $schemaConfigurationContent
         );
     }

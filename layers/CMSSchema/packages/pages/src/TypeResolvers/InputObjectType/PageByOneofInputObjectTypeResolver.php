@@ -9,6 +9,8 @@ use PoP\ComponentModel\FilterInputs\FilterInputInterface;
 use PoPCMSSchema\CustomPosts\TypeResolvers\InputObjectType\AbstractCustomPostByOneofInputObjectTypeResolver;
 use PoPCMSSchema\SchemaCommons\FilterInputs\PathOrPathsFilterInput;
 
+use function array_merge;
+
 class PageByOneofInputObjectTypeResolver extends AbstractCustomPostByOneofInputObjectTypeResolver
 {
     private ?PathOrPathsFilterInput $pathOrPathsFilterInput = null;

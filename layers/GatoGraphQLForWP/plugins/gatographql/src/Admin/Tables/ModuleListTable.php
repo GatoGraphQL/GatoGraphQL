@@ -25,6 +25,24 @@ use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 
+use function __;
+use function in_array;
+use function explode;
+use function sprintf;
+use function array_unique;
+use function add_query_arg;
+use function array_splice;
+use function count;
+use function esc_url;
+use function esc_attr;
+use function array_map;
+use function array_pop;
+use function implode;
+use function array_merge;
+use function wp_create_nonce;
+use function admin_url;
+use function array_diff;
+
 /**
  * Module Table
  */
@@ -44,7 +62,7 @@ class ModuleListTable extends AbstractItemListTable
      */
     public function getItemSingularName(): string
     {
-        return \__('Module', 'gatographql');
+        return __('Module', 'gatographql');
     }
 
     /**
@@ -52,7 +70,7 @@ class ModuleListTable extends AbstractItemListTable
      */
     public function getItemPluralName(): string
     {
-        return \__('Modules', 'gatographql');
+        return __('Modules', 'gatographql');
     }
 
     /**
@@ -155,7 +173,7 @@ class ModuleListTable extends AbstractItemListTable
             '<a href="%s" class="%s">%s</a>',
             $url,
             $currentViews === [] ? 'current' : '',
-            \__('All', 'gatographql')
+            __('All', 'gatographql')
         );
 
         // Entries for every module type: retrieve the moduleType from all modules
@@ -176,7 +194,7 @@ class ModuleListTable extends AbstractItemListTable
             $moduleTypeSlug = $moduleTypeResolver->getSlug($moduleType);
             $views[$moduleTypeSlug] = sprintf(
                 '<a href="%s" class="%s">%s</a>',
-                \add_query_arg(AdminRequestParams::MODULE_TYPE, $moduleTypeSlug, $url),
+                add_query_arg(AdminRequestParams::MODULE_TYPE, $moduleTypeSlug, $url),
                 'module-type-view module-type-' . $moduleTypeSlug . (in_array($moduleTypeSlug, $currentViews) ? ' current' : ''),
                 $moduleTypeResolver->getName($moduleType)
             );
@@ -239,12 +257,12 @@ class ModuleListTable extends AbstractItemListTable
                         $modulesMenuPage->getScreenID(),
                         $item['module']
                     );
-                    $actions['docs'] = \sprintf(
+                    $actions['docs'] = sprintf(
                         '<a href="%s" class="%s" data-title="%s">%s</a>',
-                        \esc_url($url),
+                        esc_url($url),
                         'thickbox open-plugin-details-modal',
-                        \esc_attr($item['name']),
-                        \__('View details', 'gatographql')
+                        esc_attr($item['name']),
+                        __('View details', 'gatographql')
                     );
                 }
                 return sprintf(
@@ -263,7 +281,7 @@ class ModuleListTable extends AbstractItemListTable
                 /** @var DependedOnActiveWordPressTheme[] */
                 $dependsOnActiveThemes = $item['depends-on-active-themes'];
                 if (!$dependedModuleLists && !$dependsOnActivePlugins && !$dependsOnInactivePlugins && !$dependsOnActiveThemes) {
-                    return \__('-', 'gatographql');
+                    return __('-', 'gatographql');
                 }
 
                 $moduleItems = [];
@@ -292,7 +310,7 @@ class ModuleListTable extends AbstractItemListTable
                             if ($moduleRegistry->isInverseDependency($dependedModule)) {
                                 // Revert to the normal module
                                 $dependedModule = $moduleRegistry->getInverseDependency($dependedModule);
-                                $after = \__('⇠ as disabled', 'gatographql');
+                                $after = __('⇠ as disabled', 'gatographql');
                             }
                             $moduleResolver = $moduleRegistry->getModuleResolver($dependedModule);
                             return sprintf(
@@ -307,11 +325,11 @@ class ModuleListTable extends AbstractItemListTable
                     if (count($dependedModuleListNames) >= 2) {
                         $lastElem = array_pop($dependedModuleListNames);
                         $commaElems = implode(
-                            \__(', ', 'gatographql'),
+                            __(', ', 'gatographql'),
                             $dependedModuleListNames
                         );
                         $moduleItems[] = sprintf(
-                            \__('%s or %s', 'gatographql'),
+                            __('%s or %s', 'gatographql'),
                             $commaElems,
                             $lastElem
                         );
@@ -328,7 +346,7 @@ class ModuleListTable extends AbstractItemListTable
                     $dependedPluginHTML = $this->getDependedPluginOrThemeHTML($dependedPlugin);
                     if ($dependedPlugin->versionConstraint !== null) {
                         $dependedPluginHTML = sprintf(
-                            \__('%s (version constraint: <code>%s</code>)', 'gatographql'),
+                            __('%s (version constraint: <code>%s</code>)', 'gatographql'),
                             $dependedPluginHTML,
                             $dependedPlugin->versionConstraint
                         );
@@ -361,7 +379,7 @@ class ModuleListTable extends AbstractItemListTable
                     $dependedThemeHTML = $this->getDependedPluginOrThemeHTML($dependedTheme);
                     if ($dependedTheme->versionConstraint !== null) {
                         $dependedThemeHTML = sprintf(
-                            \__('%s (version constraint: <code>%s</code>)', 'gatographql'),
+                            __('%s (version constraint: <code>%s</code>)', 'gatographql'),
                             $dependedThemeHTML,
                             $dependedTheme->versionConstraint
                         );
@@ -376,9 +394,9 @@ class ModuleListTable extends AbstractItemListTable
                 return implode('<br/>', array_merge($moduleItems, $activePluginItems, $inactivePluginItems, $activeThemeItems));
 
             case 'enabled':
-                return \sprintf(
+                return sprintf(
                     '<span role="img" aria-label="%s">%s</span>',
-                    $item['is-enabled'] ? \__('Yes', 'gatographql') : \__('No', 'gatographql'),
+                    $item['is-enabled'] ? __('Yes', 'gatographql') : __('No', 'gatographql'),
                     $item['is-enabled'] ? '✅' : '❌'
                 );
         }
@@ -441,7 +459,7 @@ class ModuleListTable extends AbstractItemListTable
      */
     protected function getColumnActions(array $item): array
     {
-        $nonce = \wp_create_nonce('gatographql_enable_or_disable_module');
+        $nonce = wp_create_nonce('gatographql_enable_or_disable_module');
         $currentViews = $this->getCurrentViews();
         $maybeCurrentViewParam = $currentViews !== [] ? '&' . AdminRequestParams::MODULE_TYPE . '=' . implode(',', $currentViews) : '';
         $linkPlaceholder = '<a href="?page=%s&action=%s&item=%s&_wpnonce=%s' . ($maybeCurrentViewParam) . '">%s</a>';
@@ -451,16 +469,16 @@ class ModuleListTable extends AbstractItemListTable
             // If it is enabled, offer to disable it
             // Unless the module cannot be disabled
             if ($item['can-be-disabled']) {
-                $actions['disable'] = \sprintf(
+                $actions['disable'] = sprintf(
                     $linkPlaceholder,
                     $page,
                     ModuleListTableAction::ACTION_DISABLE,
                     $item['id'],
                     $nonce,
-                    \__('Disable', 'gatographql')
+                    __('Disable', 'gatographql')
                 );
             } else {
-                $actions['enabled'] = \__('Enabled', 'gatographql');
+                $actions['enabled'] = __('Enabled', 'gatographql');
             }
 
             // Maybe add settings links
@@ -478,10 +496,10 @@ class ModuleListTable extends AbstractItemListTable
                 if (!$this->printSettingsPageWithTabs()) {
                     $settingsURLPlaceholder .= '#%5$s';
                 }
-                $actions['settings'] = \sprintf(
+                $actions['settings'] = sprintf(
                     '<a href="%s">%s</a>',
                     sprintf(
-                        \admin_url(sprintf(
+                        admin_url(sprintf(
                             $settingsURLPlaceholder,
                             $settingsMenuPage->getScreenID(),
                             RequestParams::CATEGORY,
@@ -490,25 +508,25 @@ class ModuleListTable extends AbstractItemListTable
                             $item['id']
                         ))
                     ),
-                    \__('Settings', 'gatographql')
+                    __('Settings', 'gatographql')
                 );
             }
         } elseif ($item['can-be-enabled']) {
             // If not enabled and can be enabled, offer to do it
-            $actions['enable'] = \sprintf(
+            $actions['enable'] = sprintf(
                 $linkPlaceholder,
                 $page,
                 ModuleListTableAction::ACTION_ENABLE,
                 $item['id'],
                 $nonce,
-                \__('Enable', 'gatographql')
+                __('Enable', 'gatographql')
             );
         } else {
             // Not enabled and can't be enabled, mention requirements not met
             // Not enabled for "striped" table style because, without a link, color contrast is not good:
             // gray font color over gray background
             // if ($this->usePluginTableStyle()) {
-            $actions['disabled'] = \__('Disabled', 'gatographql');
+            $actions['disabled'] = __('Disabled', 'gatographql');
             // }
         }
         return $actions;
@@ -546,22 +564,22 @@ class ModuleListTable extends AbstractItemListTable
         return array_merge(
             [
                 'cb' => '<input type="checkbox" />',
-                'name' => \__('Module', 'gatographql'),
+                'name' => __('Module', 'gatographql'),
             ],
             $this->usePluginTableStyle() ?
                 [] :
                 [
-                    'enabled' => \__('Enabled', 'gatographql'),
+                    'enabled' => __('Enabled', 'gatographql'),
                 ],
             [
-                'desc' => \__('Description', 'gatographql'),
+                'desc' => __('Description', 'gatographql'),
                 'depends-on' => sprintf(
-                    \__('%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s', 'gatographql'),
-                    \__('Depends on:', 'gatographql'),
-                    \__('▹ active module', 'gatographql'),
-                    \__('☑︎ active plugin', 'gatographql'),
-                    \__('☒ inactive plugin', 'gatographql'),
-                    \__('✎ active theme', 'gatographql'),
+                    __('%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s', 'gatographql'),
+                    __('Depends on:', 'gatographql'),
+                    __('▹ active module', 'gatographql'),
+                    __('☑︎ active plugin', 'gatographql'),
+                    __('☒ inactive plugin', 'gatographql'),
+                    __('✎ active theme', 'gatographql'),
                 ),
             ]
         );
@@ -576,8 +594,8 @@ class ModuleListTable extends AbstractItemListTable
     public function get_bulk_actions()
     {
         return [
-            ModuleListTableAction::ACTION_ENABLE => \__('Enable', 'gatographql'),
-            ModuleListTableAction::ACTION_DISABLE => \__('Disable', 'gatographql'),
+            ModuleListTableAction::ACTION_ENABLE => __('Enable', 'gatographql'),
+            ModuleListTableAction::ACTION_DISABLE => __('Disable', 'gatographql'),
         ];
     }
 
@@ -649,7 +667,7 @@ class ModuleListTable extends AbstractItemListTable
                 $arrayItem['is-enabled'] ? 'active' : 'inactive'
             );
             ?>
-                <tr class="<?php echo \esc_attr($classnames) ?>">
+                <tr class="<?php echo esc_attr($classnames) ?>">
                 <?php
                     $this->single_row_columns($item);
                 ?>

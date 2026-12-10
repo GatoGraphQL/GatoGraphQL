@@ -12,6 +12,9 @@ use PoP\GraphQLParser\Spec\Parser\Ast\ArgumentValue\VariableReference;
 use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function sprintf;
+use function get_class;
+
 class Argument extends AbstractAst
 {
     public function __construct(

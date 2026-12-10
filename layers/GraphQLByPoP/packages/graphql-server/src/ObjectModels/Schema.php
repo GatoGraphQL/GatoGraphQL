@@ -16,6 +16,11 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Exception\ImpossibleToHappenException;
 
+use function array_keys;
+use function sprintf;
+use function array_map;
+use function str_contains;
+
 class Schema
 {
     use StandaloneServiceTrait;

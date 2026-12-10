@@ -19,6 +19,8 @@ use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\ComponentModel\AbstractTestCase;
 use PoP\Root\Module\ModuleInterface;
 use SplObjectStorage;
+use PoP\GraphQLParser\Module;
+use PoP\GraphQLParser\Environment;
 
 abstract class AbstractMultipleQueryExecutionQueryASTTransformationServiceTestCase extends AbstractTestCase
 {
@@ -28,7 +30,7 @@ abstract class AbstractMultipleQueryExecutionQueryASTTransformationServiceTestCa
     protected static function getModuleClassConfiguration(): array
     {
         $moduleClassConfiguration = parent::getModuleClassConfiguration();
-        $moduleClassConfiguration[\PoP\GraphQLParser\Module::class][\PoP\GraphQLParser\Environment::ENABLE_MULTIPLE_QUERY_EXECUTION] = static::enabled();
+        $moduleClassConfiguration[Module::class][Environment::ENABLE_MULTIPLE_QUERY_EXECUTION] = static::enabled();
         return $moduleClassConfiguration;
     }
 

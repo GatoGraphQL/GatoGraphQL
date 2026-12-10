@@ -7,6 +7,8 @@ namespace PoPWPSchema\Blocks\ObjectModels;
 use PoP\ComponentModel\ObjectModels\AbstractTransientObject;
 use stdClass;
 
+use function array_map;
+
 abstract class AbstractBlock extends AbstractTransientObject implements BlockInterface
 {
     /**

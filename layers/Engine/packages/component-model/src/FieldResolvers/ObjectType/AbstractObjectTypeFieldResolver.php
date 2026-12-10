@@ -43,6 +43,18 @@ use PoP\Root\Exception\AbstractClientException;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_merge;
+use function array_values;
+use function array_unique;
+use function get_class;
+use function in_array;
+use function array_key_exists;
+use function array_filter;
+use function array_keys;
+use function count;
+use function key;
+use function property_exists;
+
 abstract class AbstractObjectTypeFieldResolver extends AbstractFieldResolver implements ObjectTypeFieldResolverInterface
 {
     use AttachableExtensionTrait;
@@ -1041,7 +1053,7 @@ abstract class AbstractObjectTypeFieldResolver extends AbstractFieldResolver imp
             );
         }
         // Base case: If the field->getName() exists as property in the object, then retrieve it
-        if (\property_exists($object, $fieldDataAccessor->getFieldName())) {
+        if (property_exists($object, $fieldDataAccessor->getFieldName())) {
             return $object->{$fieldDataAccessor->getFieldName()};
         }
         return null;

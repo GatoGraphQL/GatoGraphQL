@@ -27,6 +27,13 @@ use PoPAPI\API\ModuleConfiguration as APIModuleConfiguration;
 use PoPAPI\API\Schema\SchemaDefinitionServiceInterface;
 use PoPAPI\API\Schema\TypeKinds;
 
+use function array_merge;
+use function hash;
+use function json_encode;
+use function array_keys;
+use function in_array;
+use function sprintf;
+
 class SchemaDefinitionReferenceRegistry extends AbstractBasicService implements SchemaDefinitionReferenceRegistryInterface
 {
     /**

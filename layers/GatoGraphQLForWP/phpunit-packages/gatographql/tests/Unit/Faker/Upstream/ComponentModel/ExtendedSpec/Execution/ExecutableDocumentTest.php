@@ -14,6 +14,7 @@ use PoP\GraphQLParser\Spec\Execution\ExecutableDocumentInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\Document;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Posts\Module;
 
 class ExecutableDocumentTest extends UpstreamExecutableDocumentTest
 {
@@ -25,7 +26,7 @@ class ExecutableDocumentTest extends UpstreamExecutableDocumentTest
         return [
             ...parent::getModuleClassesToInitialize(),
             ...[
-                \PoPWPSchema\Posts\Module::class,
+                Module::class,
             ]
         ];
     }

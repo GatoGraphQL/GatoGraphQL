@@ -16,6 +16,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\Root\App;
 use stdClass;
 
+use function trim;
+
 abstract class AbstractUpdateCommentMutationResolver extends AbstractEditCommentMutationResolver
 {
     use UpdateCommentMutationResolverTrait;

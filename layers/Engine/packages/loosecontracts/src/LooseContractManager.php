@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\LooseContracts;
 
+use function array_diff;
+use function array_merge;
+
 class LooseContractManager implements LooseContractManagerInterface
 {
     /**

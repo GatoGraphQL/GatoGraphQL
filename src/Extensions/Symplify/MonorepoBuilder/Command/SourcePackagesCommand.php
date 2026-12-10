@@ -13,6 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 
+use function file_exists;
+use function implode;
+
 final class SourcePackagesCommand extends AbstractSymplifyCommand
 {
     public function __construct(

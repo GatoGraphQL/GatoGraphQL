@@ -15,6 +15,9 @@ use PoPCMSSchema\Meta\FeedbackItemProviders\FeedbackItemProvider;
 use PoPCMSSchema\Meta\FieldResolvers\InterfaceType\WithMetaInterfaceTypeFieldResolver;
 use PoPCMSSchema\Meta\TypeAPIs\MetaTypeAPIInterface;
 
+use function count;
+use function implode;
+
 abstract class AbstractWithMetaObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?WithMetaInterfaceTypeFieldResolver $withMetaInterfaceTypeFieldResolver = null;

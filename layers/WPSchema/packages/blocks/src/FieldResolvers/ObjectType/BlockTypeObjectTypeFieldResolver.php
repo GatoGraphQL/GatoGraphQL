@@ -21,6 +21,15 @@ use PoPWPSchema\Blocks\TypeResolvers\InputObjectType\BlockTypeAttributesFilterIn
 use PoPWPSchema\Blocks\TypeResolvers\ObjectType\BlockTypeAttributeObjectTypeResolver;
 use PoPWPSchema\Blocks\TypeResolvers\ObjectType\BlockTypeObjectTypeResolver;
 
+use function array_merge;
+use function array_map;
+use function array_keys;
+use function array_filter;
+use function is_array;
+use function array_intersect;
+use function in_array;
+use function array_key_exists;
+
 class BlockTypeObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;

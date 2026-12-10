@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 use GraphQLByPoP\GraphQLServer\Unit\EnabledDisabledFixtureQueryExecutionGraphQLServerTestCaseTrait;
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Users\Module;
+use PoPCMSSchema\CommentMutations\Environment;
 
 abstract class AbstractEnabledDisabledUsePayloadableCommentMutationsWPFakerFixtureQueryExecutionGraphQLServerTestCase extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +27,7 @@ abstract class AbstractEnabledDisabledUsePayloadableCommentMutationsWPFakerFixtu
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Users\Module::class,
+                Module::class,
                 \PoPCMSSchema\UserStateMutationsWP\Module::class,
                 \PoPWPSchema\Posts\Module::class,
                 \PoPCMSSchema\CustomPostMutationsWP\Module::class,
@@ -44,8 +46,8 @@ abstract class AbstractEnabledDisabledUsePayloadableCommentMutationsWPFakerFixtu
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
                 \PoPCMSSchema\CommentMutations\Module::class => [
-                    \PoPCMSSchema\CommentMutations\Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
-                    \PoPCMSSchema\CommentMutations\Environment::USE_PAYLOADABLE_COMMENT_MUTATIONS => static::isEnabled(),
+                    Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
+                    Environment::USE_PAYLOADABLE_COMMENT_MUTATIONS => static::isEnabled(),
                 ],
             ]
         ];

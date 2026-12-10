@@ -10,6 +10,10 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Constants\Params;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Response\ResponseKeys;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Constants\RESTAPIEndpoints;
 
+use function sprintf;
+use function json_encode;
+use function json_decode;
+
 trait ModifyCPTBlockAttributesWebserverRequestTestCaseTrait
 {
     use RequestRESTAPIWordPressAuthenticatedUserWebserverRequestTestTrait;

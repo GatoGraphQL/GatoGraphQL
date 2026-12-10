@@ -10,6 +10,26 @@ use GatoGraphQL\GatoGraphQL\Settings\InstalledDataSettingsManager;
 use PHPUnit\Framework\TestCase;
 
 use function Brain\Monkey\Functions\when;
+use function array_values;
+use function array_filter;
+use function str_starts_with;
+use function array_map;
+use function substr;
+use function str_contains;
+use function sys_get_temp_dir;
+use function uniqid;
+use function mkdir;
+use function defined;
+use function define;
+use function constant;
+use function is_dir;
+use function array_diff;
+use function scandir;
+use function is_link;
+use function unlink;
+use function rmdir;
+use function touch;
+use function symlink;
 
 /**
  * The uninstaller runs with WordPress loaded but no plugin, so it is driven

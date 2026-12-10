@@ -17,6 +17,28 @@ use PoP\Root\Environment as RootEnvironment;
 use PoP\Root\Services\AbstractBasicService;
 
 use function sanitize_title;
+use function trailingslashit;
+use function file_exists;
+use function sprintf;
+use function __;
+use function in_array;
+use function file_get_contents;
+use function rtrim;
+use function parse_url;
+use function esc_url;
+use function esc_html;
+use function array_merge;
+use function str_replace;
+use function array_keys;
+use function array_values;
+use function strpos;
+use function substr;
+use function preg_replace_callback;
+use function count;
+use function str_starts_with;
+use function strrpos;
+use function add_query_arg;
+use function str_contains;
 
 abstract class AbstractContentParser extends AbstractBasicService implements ContentParserInterface
 {
@@ -141,7 +163,7 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
     ): string {
         // Make sure the relative path ends with "/"
         if ($relativePathDir) {
-            $relativePathDir = \trailingslashit($relativePathDir);
+            $relativePathDir = trailingslashit($relativePathDir);
         }
         $localeLanguage = $this->getLocaleHelper()->getLocaleLanguage();
         $defaultDocsLanguage = $this->getDefaultDocsLanguage();
@@ -154,13 +176,13 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
          * since linking to a non-existent localized site would be pointless.
          */
         $isEnglishOnlyDoc = false;
-        $localizeFile = \trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/' . $localeLanguage . '.' . $extension;
+        $localizeFile = trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/' . $localeLanguage . '.' . $extension;
         if (file_exists($localizeFile)) {
             // First check if the localized version exists
             $file = $localizeFile;
         } else {
             // Otherwise, use the default language version
-            $file = \trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/' . $defaultDocsLanguage . '.' . $extension;
+            $file = trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/' . $defaultDocsLanguage . '.' . $extension;
             // Make sure this file exists
             if (!file_exists($file)) {
                 /**
@@ -171,10 +193,10 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
                  * "<locale>.<ext>" (or "en.<ext>") still wins over it when present,
                  * so Markdown-level localization remains available if ever wanted.
                  */
-                $nonLocalizedFile = \trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/all-locales.' . $extension;
+                $nonLocalizedFile = trailingslashit($this->getFileDir()) . $relativePathDir . $filename . '/all-locales.' . $extension;
                 if (!file_exists($nonLocalizedFile)) {
                     throw new ContentNotExistsException(sprintf(
-                        \__('File \'%s\' does not exist', 'gatographql'),
+                        __('File \'%s\' does not exist', 'gatographql'),
                         $file
                     ));
                 }
@@ -191,15 +213,15 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
         $fileContent = file_get_contents($file);
         if ($fileContent === false) {
             throw new ContentNotExistsException(sprintf(
-                \__('File \'%s\' is corrupted', 'gatographql'),
+                __('File \'%s\' is corrupted', 'gatographql'),
                 $file
             ));
         }
         $htmlContent = $this->getHTMLContent($fileContent);
-        $pathURL = \trailingslashit($this->baseURL . $this->docsFolder) . $relativePathDir . $filename . '/';
+        $pathURL = trailingslashit($this->baseURL . $this->docsFolder) . $relativePathDir . $filename . '/';
         // Include the images from the GitHub repo, unless we are in DEV
         if (!RootEnvironment::isApplicationEnvironmentDev()) {
-            $options[self::PATH_URL_TO_DOCS] = \trailingslashit($this->githubRepoDocsRootPathURL . '/' . $this->docsFolder) . $relativePathDir . $filename . '/';
+            $options[self::PATH_URL_TO_DOCS] = trailingslashit($this->githubRepoDocsRootPathURL . '/' . $this->docsFolder) . $relativePathDir . $filename . '/';
         }
         $htmlContent = $this->processHTMLContent($htmlContent, $pathURL, $options);
         if ($isEnglishOnlyDoc) {
@@ -232,14 +254,14 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
         $path = (string) parse_url($localizedURL, PHP_URL_PATH);
         $link = sprintf(
             '<a href="%s" target="_blank">%s</a>',
-            \esc_url($localizedURL),
-            \esc_html($host !== '' ? $host . $path : $localizedURL)
+            esc_url($localizedURL),
+            esc_html($host !== '' ? $host . $path : $localizedURL)
         );
         return sprintf(
             '<div class="doc-config-highlight">%s</div>',
             sprintf(
                 /* translators: %s: link to this documentation on the localized website */
-                \__('This documentation is in English. You can read it in your language at %s.', 'gatographql'),
+                __('This documentation is in English. You can read it in your language at %s.', 'gatographql'),
                 $link
             )
         );
@@ -488,7 +510,7 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
      */
     protected function isAbsoluteURL(string $href): bool
     {
-        return \str_starts_with($href, 'http://') || \str_starts_with($href, 'https://');
+        return str_starts_with($href, 'http://') || str_starts_with($href, 'https://');
     }
 
     /**
@@ -496,7 +518,7 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
      */
     protected function isMailto(string $href): bool
     {
-        return \str_starts_with($href, 'mailto:');
+        return str_starts_with($href, 'mailto:');
     }
 
     /**
@@ -540,7 +562,7 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
 
                 // The URL is the current one, plus attr to open the .md file
                 // in a modal window
-                $elementURL = \add_query_arg(
+                $elementURL = add_query_arg(
                     $elementURLParams,
                     $this->getRequestHelperService()->getRequestedFullURL()
                 );
@@ -726,7 +748,7 @@ abstract class AbstractContentParser extends AbstractBasicService implements Con
                 if ($this->isAbsoluteURL($matches[1]) || $this->isMailto($matches[1])) {
                     return $matches[0];
                 }
-                $elementURL = \trailingslashit($pathURL) . $matches[1];
+                $elementURL = trailingslashit($pathURL) . $matches[1];
                 return str_replace(
                     "{$attr}=\"{$matches[1]}\"",
                     "{$attr}=\"{$elementURL}\"",

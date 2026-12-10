@@ -14,6 +14,10 @@ use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function array_keys;
+use function array_filter;
+use function in_array;
+
 trait FilterIDsSatisfyingConditionFieldDirectiveResolverTrait
 {
     use RemoveIDFieldSetFieldDirectiveResolverTrait;

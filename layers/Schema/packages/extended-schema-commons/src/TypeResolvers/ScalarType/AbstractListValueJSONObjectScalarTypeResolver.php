@@ -12,6 +12,9 @@ use PoP\Engine\TypeResolvers\ScalarType\AbstractJSONObjectScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function sprintf;
+use function is_array;
+
 abstract class AbstractListValueJSONObjectScalarTypeResolver extends AbstractJSONObjectScalarTypeResolver
 {
     public function getTypeDescription(): ?string

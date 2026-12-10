@@ -13,6 +13,11 @@ use function add_filter;
 use function home_url;
 use function remove_filter;
 use function rest_get_url_prefix;
+use function parse_url;
+use function is_string;
+use function rtrim;
+use function trim;
+use function str_starts_with;
 
 /**
  * These methods cannot rely on the container,

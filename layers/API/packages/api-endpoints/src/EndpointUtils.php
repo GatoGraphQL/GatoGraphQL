@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PoPAPI\APIEndpoints;
 
+use function strpos;
+use function substr;
+use function trim;
+use function strlen;
+
 class EndpointUtils
 {
     /**

@@ -12,6 +12,8 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\RenderingHelpers;
 use PoP\Root\App;
 use WP_Post;
 
+use function add_filter;
+
 abstract class AbstractViewSourceEndpointExecuter extends AbstractCPTEndpointExecuter implements EndpointExecuterServiceTagInterface
 {
     private ?UserAuthorizationInterface $userAuthorization = null;
@@ -44,7 +46,7 @@ abstract class AbstractViewSourceEndpointExecuter extends AbstractCPTEndpointExe
     public function executeEndpoint(): void
     {
         /** Add the excerpt, which is the description of the GraphQL query */
-        \add_filter(
+        add_filter(
             'the_content',
             $this->maybeGetGraphQLQuerySourceContent(...)
         );

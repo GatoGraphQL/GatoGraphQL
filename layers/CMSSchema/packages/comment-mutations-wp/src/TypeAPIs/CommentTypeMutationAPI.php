@@ -19,6 +19,7 @@ use function wp_set_comment_status;
 use function wp_slash;
 use function wp_trash_comment;
 use function wp_update_comment;
+use function sprintf;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
