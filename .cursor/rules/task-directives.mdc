@@ -87,12 +87,8 @@ git checkout -b feature/[TASK_IDENTIFIER]
 
 - Ensure all steps in the scratchpad are marked as complete
 - Update the scratchpad status to "complete"
-- Add a line to [readme.txt](mdc:submodules/ExtensionStarter/submodules/GatoGraphQL/layers/GatoGraphQLForWP/plugins/gatographql/readme.txt) in the appropriate section (typically under the next version number)
-  - Follow the existing writing style (concise, action-oriented)
-  - Format should match: "Added/Improved/Fixed - Description of the change"
-- Add a line to [CHANGELOG.md](mdc:CHANGELOG.md) in the appropriate section (typically under the next version number)
-  - Follow the existing writing style (concise, action-oriented)
-  - Format should match: "Added/Improvements/Fixed/Breaking changes - Description of the change"
+- Add the changelog entry, unless the task fixes a feature that has not been released yet (its own entry covers it): follow the "CHANGELOG:" directive above, which writes the same text to its three files
+  - Follow the existing writing style (concise, action-oriented), under the unreleased version's `### Added` / `### Improvements` / `### Fixed` / `### Breaking changes`
 - Summarize the changes made and any follow-up actions needed
 
 ## Example Workflow
@@ -101,7 +97,7 @@ git checkout -b feature/[TASK_IDENTIFIER]
 2. Update scratchpad with task details and steps
 3. Create branch: `git checkout -b feature/implement-integration-for-meta-field-mutations`
 4. Implement the solution, updating scratchpad as you go
-5. Add to readme.txt: "Added - Integration for meta field mutations"
+5. Add the changelog entry ("CHANGELOG:" directive): "- Added integration for meta field mutations (#NNNN)"
 6. Summarize the changes and mark task as complete
 
 ## Important Guidelines
