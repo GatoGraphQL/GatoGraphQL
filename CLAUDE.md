@@ -186,10 +186,7 @@ The `.json` files are effectively golden/approval files — expect large mechani
 
 `.cursor/rules/core.mdc` lists a canonical example file for every resolver kind (type, field, mutation, bulk mutation, scalar, enum, interface, union, union picker, input object, oneof input, object/union dataloader, directive, global field, enum string, error-payload union, nested mutation, filtering args, custom post type). Read it when doing schema work, and copy the cited file.
 
-Two caveats about that rule file:
-
-- **Its paths are prefixed `submodules/GatoGraphQL/…` and do not resolve here — strip the prefix.** `submodules/GatoGraphQL/layers/CMSSchema/packages/users/…` → `layers/CMSSchema/packages/users/…`.
-- It contains commented-out blocks copy-pasted from an unrelated WP Fusion ruleset (`wpf_log()`, `wp_fusion()->crm->…`) — ignore them. Its "use `wp_error` for WordPress-style errors" line also contradicts the actual codebase, which uses the `FeedbackItemProvider` / Payloadable error-type system. Only the resolver-example table is authoritative.
+**Its paths are prefixed `submodules/GatoGraphQL/…` and do not resolve here — strip the prefix.** `submodules/GatoGraphQL/layers/CMSSchema/packages/users/…` → `layers/CMSSchema/packages/users/…`.
 
 The examples are starting points, not exhaustive — explore sibling resolvers in the same package, or analogous ones in another `layers/CMSSchema/packages/*`, when one doesn't fit.
 
