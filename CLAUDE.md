@@ -203,13 +203,13 @@ The examples are starting points, not exhaustive — explore sibling resolvers i
 - **Explicit types everywhere** — return types on every method, type hints on parameters and properties.
 - **Never prefix function calls or constants with a leading backslash.** In namespaced files, `use function foo;` and call `foo()`. In global-namespace files (plugin entry files), call bare with **no** `use function` import — that's a no-op there and emits a warning.
 - **Extend via WordPress hooks**; never modify core.
-- **Changelog** — a non-trivial change gets an entry in all three of `layers/GatoGraphQLForWP/plugins/gatographql/`: `CHANGELOG.md`, `readme.txt`, and the latest version's `docs/release-notes/{version}/en.md`.
+- **Changelog** — a user-facing change to a released feature gets one entry; a fix to a feature still unreleased folds into that feature's entry instead. The entry goes, with the same text, in all three of `layers/GatoGraphQLForWP/plugins/gatographql/`: `CHANGELOG.md`, `readme.txt`, and the latest version's `docs/release-notes/{version}/en.md` (pick it with `sort -V`; its reference is a link). The `#` is the latest PR in this repo + 1. Never open a new version header yourself: opening the next version (PRO's `/open-version` skill) creates it.
 - **Branches** — branch `feature/…` / `fix/…` off the `versions/{VERSION}` branch of the release being worked on, and target PRs at it: the branch the main checkout is on, or, when that is itself a `feature/…` / `fix/…` branch, the `versions/*` branch it's based on (`git branch -a --list "*versions/*"` lists them; several can exist). With no `versions/*` branch, use `master`. `master` lags the active release line and has no open CHANGELOG section. Housekeeping (skill files, `CLAUDE.md`, regenerated artifacts) skips this: commit it straight to `master`.
 
 ## Workflow directives
 
 `.cursor/rules/task-directives.mdc` defines prompt prefixes. They are project conventions, not Claude Code skills — treat them as plain instructions:
 
-- **`TASK: …`** — update `.cursor/scratchpad.md` with a plan, branch `feature/…` or `fix/…` as **Branches** under Conventions says, work the steps, then add changelog/readme entries.
+- **`TASK: …`** — update `.cursor/scratchpad.md` with a plan, branch `feature/…` or `fix/…` as **Branches** under Conventions says, work the steps, then add the changelog entry (**Changelog** under Conventions).
 - **`CHANGELOG: …`** — add the entry to the three files above, using the latest PR number in this repo **+ 1** as the reference, under the latest version.
 - **`PHPSTAN`** — run `composer analyse` and fix every error.
