@@ -111,16 +111,22 @@ class RootGlobalObjectTypeFieldResolver extends AbstractGlobalObjectTypeFieldRes
             case '_urlToCustomPostID':
                 /** @var string */
                 $url = $fieldDataAccessor->getValue('url');
-                $postID = url_to_postid($url);
+                /**
+                 * Pass along a URL that `url_to_postid()` could not
+                 * resolve (with ID `0`) too, so that a multilingual
+                 * plugin can resolve it (eg: the homepage in another
+                 * language)
+                 *
+                 * @var int
+                 */
+                $postID = App::applyFilters(
+                    HookNames::URL_TO_CUSTOM_POST_ID,
+                    url_to_postid($url),
+                    $url
+                );
                 if ($postID === 0) {
                     return null;
                 }
-                /** @var int */
-                $postID = App::applyFilters(
-                    HookNames::URL_TO_CUSTOM_POST_ID,
-                    $postID,
-                    $url
-                );
                 if (!$this->isCustomPostVisible($postID)) {
                     return null;
                 }

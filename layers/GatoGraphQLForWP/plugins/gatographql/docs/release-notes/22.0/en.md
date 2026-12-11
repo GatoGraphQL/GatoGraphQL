@@ -1,5 +1,9 @@
 # Release Notes: 22.0
 
+## Added
+
+- The Extensions page lists the new WPML extension, which adds fields, filters and mutations to query and translate the content of a multilingual site run by WPML, and the new WPML bundle ([#3488](https://github.com/GatoGraphQL/GatoGraphQL/pull/3488))
+
 ## Fixed
 
 - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click **Check again**), so WordPress offers a new release right away, instead of up to a day later ([#3485](https://github.com/GatoGraphQL/GatoGraphQL/pull/3485))

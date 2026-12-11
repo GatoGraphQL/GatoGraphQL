@@ -16,4 +16,6 @@ class HookNames
     public final const OBJECT_TYPE_FIELD_ARG_DEFAULT_VALUE = __CLASS__ . ':object-type-field-arg-default-value';
     public final const OBJECT_TYPE_FIELD_ARG_TYPE_MODIFIERS = __CLASS__ . ':object-type-field-arg-type-modifiers';
     public final const OBJECT_TYPE_FIELD_ARG_EXTENSIONS = __CLASS__ . ':object-type-field-arg-extensions';
+
+    public final const MUTATION_EXECUTED = __CLASS__ . ':mutation-executed';
 }

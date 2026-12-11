@@ -82,6 +82,8 @@ The available premium extensions are:
 
 [WooCommerce](https://gatographql.com/extensions/woocommerce): Integration with WooCommerce, to fetch and mutate product data.
 
+[WPML](https://gatographql.com/extensions/wpml): Integration with the WPML plugin, adding fields and filters to select the language when fetching data on a multilingual site, and mutations to translate it.
+
 == Built with Gato GraphQL ==
 
 All the plugins by [Gato Plugins](https://gatoplugins.com) use Gato GraphQL under the hook.
@@ -248,6 +250,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 == Changelog ==
 
 = 22.0.0 =
+* Added - The Extensions page lists the new WPML extension, which adds fields, filters and mutations to query and translate the content of a multilingual site run by WPML, and the new WPML bundle (#3488)
 * Fixed - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click <strong>Check again</strong>), so WordPress offers a new release right away, instead of up to a day later (#3485)
 * Fixed - After an update through WP-CLI (such as <code>wp plugin update</code> or <code>wp plugin install --force</code>), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
 
