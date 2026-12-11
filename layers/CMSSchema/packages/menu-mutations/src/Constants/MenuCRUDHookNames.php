@@ -7,6 +7,7 @@ namespace PoPCMSSchema\MenuMutations\Constants;
 class MenuCRUDHookNames
 {
     public final const CREATE_OR_UPDATE_MENU_ITEM = __CLASS__ . ':createOrUpdateMenu';
+    public final const EXECUTE_CREATE_OR_UPDATE_MENU_ITEM = __CLASS__ . ':executeCreateOrUpdateMenu';
     public final const CREATE_MENU_ITEM = __CLASS__ . ':createMenu';
     public final const UPDATE_MENU_ITEM = __CLASS__ . ':updateMenu';
 
