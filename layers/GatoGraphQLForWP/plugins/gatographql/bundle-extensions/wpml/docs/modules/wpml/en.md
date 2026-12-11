@@ -52,7 +52,7 @@ When WPML is installed in the WordPress site, fields get an extra argument `wpml
 }
 ```
 
-Mutations set the language of custom posts, taxonomy terms, media items and menus, connect them as translations of each other, store the translations of the strings of WPML String Translation and of the page builders' packages, mark translations as complete, and duplicate custom posts into other languages.
+Mutations set the language of custom posts, taxonomy terms, media items and menus, connect them as translations of each other, register site strings in WPML String Translation and store their translations, store the translations of the page builders' packages, mark translations as complete, duplicate custom posts into other languages, and turn a duplicate into an independent translation.
 
 <!-- ## List of bundled extensions
 
