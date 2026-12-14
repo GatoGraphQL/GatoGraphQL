@@ -12,6 +12,7 @@ use PHPUnitForGatoGraphQL\WPFakerSchema\DataParsing\WordPressDataParser;
 use PHPUnitForGatoGraphQL\WPFakerSchema\MockFunctions\WordPressMockFunctionContainer;
 use PHPUnitForGatoGraphQL\WPFakerSchema\Seed\FakerWordPressDataSeeder;
 use PoP\Root\Module\ModuleInterface;
+use PHPUnitForGatoGraphQL\WPFakerSchema\Module;
 
 use function Brain\faker;
 use function Brain\fakerReset;
@@ -20,6 +21,7 @@ use function Brain\Monkey\Functions\stubEscapeFunctions;
 use function Brain\Monkey\Functions\when;
 use function Brain\Monkey\setUp;
 use function Brain\Monkey\tearDown;
+use function dirname;
 
 trait WPFakerFixtureQueryExecutionGraphQLServerTestTrait
 {
@@ -148,7 +150,7 @@ trait WPFakerFixtureQueryExecutionGraphQLServerTestTrait
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PHPUnitForGatoGraphQL\WPFakerSchema\Module::class,
+                Module::class,
             ]
         ];
     }

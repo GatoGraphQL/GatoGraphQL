@@ -12,6 +12,8 @@ use GatoGraphQL\GatoGraphQL\Services\Blocks\BlockInterface;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\SchemaConfigResponseHeadersBlock;
 use PoP\ComponentModel\Engine\EngineHookNames;
 
+use function array_merge;
+
 class ResponseHeadersBlockSchemaConfigurationExecuter extends AbstractCustomizableConfigurationBlockSchemaConfigurationExecuter implements PersistedQueryEndpointSchemaConfigurationExecuterServiceTagInterface, EndpointSchemaConfigurationExecuterServiceTagInterface
 {
     private ?SchemaConfigResponseHeadersBlock $schemaConfigCategoriesBlock = null;

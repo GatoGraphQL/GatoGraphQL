@@ -22,6 +22,8 @@ use PoP\LooseContracts\NameResolverInterface;
 use PoP\Root\App;
 use stdClass;
 
+use function in_array;
+
 abstract class AbstractCreateOrUpdateCustomPostMutationResolver extends AbstractMutationResolver implements CustomPostMutationResolverInterface
 {
     use CreateOrUpdateCustomPostMutationResolverTrait;

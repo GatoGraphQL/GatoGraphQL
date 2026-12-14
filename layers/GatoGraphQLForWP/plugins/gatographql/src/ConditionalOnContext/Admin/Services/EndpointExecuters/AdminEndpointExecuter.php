@@ -15,6 +15,8 @@ use GraphQLByPoP\GraphQLRequest\Execution\QueryRetrieverInterface;
 use PoP\EngineWP\HelperServices\TemplateHelpersInterface;
 use WP_Post;
 
+use function add_action;
+
 class AdminEndpointExecuter extends AbstractEndpointExecuter implements AdminEndpointExecuterServiceTagInterface, GraphQLEndpointExecuterInterface
 {
     private ?UserAuthorizationInterface $userAuthorization = null;
@@ -103,7 +105,7 @@ class AdminEndpointExecuter extends AbstractEndpointExecuter implements AdminEnd
 
     public function executeEndpoint(): void
     {
-        \add_action(
+        add_action(
             'admin_init',
             $this->includeJSONOutputTemplateAndExit(...)
         );

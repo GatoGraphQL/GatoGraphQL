@@ -16,6 +16,8 @@ use PoP\ComponentModel\TypeResolvers\ConcreteTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 
+use function array_merge;
+
 /**
  * Add connections to the QueryRoot and MutationRoot types,
  * so they can be accessed to generate the schema

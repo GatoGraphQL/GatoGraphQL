@@ -7,6 +7,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Endpoints;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Controllers\AbstractRESTController;
 
 use function add_action;
+use function class_exists;
 
 abstract class AbstractRESTAPIEndpointManager
 {

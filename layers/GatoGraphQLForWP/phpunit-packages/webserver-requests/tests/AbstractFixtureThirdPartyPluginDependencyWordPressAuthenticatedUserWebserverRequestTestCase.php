@@ -8,6 +8,14 @@ use GraphQLByPoP\GraphQLServer\Unit\FixtureTestCaseTrait;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Integration\FixtureWebserverRequestTestCaseTrait;
 
 use function file_get_contents;
+use function str_replace;
+use function substr;
+use function strlen;
+use function file_exists;
+use function strpos;
+use function is_numeric;
+
+use const DIRECTORY_SEPARATOR;
 
 /**
  * Test that enabling/disabling a required 3rd-party plugin works well.
@@ -59,28 +67,28 @@ abstract class AbstractFixtureThirdPartyPluginDependencyWordPressAuthenticatedUs
             $relativePath = substr($filePath, strlen(($responseFixtureFolder !== null ? $responseFixtureFolder : $fixtureFolder) . '/'));
             $fixtureName = $relativePath . '/' . $fileName;
 
-            $pluginEnabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':enabled.json';
-            if (!\file_exists($pluginEnabledGraphQLResponseFile)) {
+            $pluginEnabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':enabled.json';
+            if (!file_exists($pluginEnabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($pluginEnabledGraphQLResponseFile);
             }
-            $pluginDisabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':disabled.json';
-            if (!static::canSkipDisabledFixtureTest($fixtureName) && !\file_exists($pluginDisabledGraphQLResponseFile)) {
+            $pluginDisabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':disabled.json';
+            if (!static::canSkipDisabledFixtureTest($fixtureName) && !file_exists($pluginDisabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($pluginDisabledGraphQLResponseFile);
             }
-            $pluginOnlyOneEnabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':only-one-enabled.json';
-            $pluginGraphQLVariablesFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . '.var.json';
+            $pluginOnlyOneEnabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':only-one-enabled.json';
+            $pluginGraphQLVariablesFile = $filePath . DIRECTORY_SEPARATOR . $fileName . '.var.json';
 
             $pluginEntries[$fixtureName] = [
                 'query' => $query,
                 'response-enabled' => file_get_contents($pluginEnabledGraphQLResponseFile),
             ];
-            if (\file_exists($pluginDisabledGraphQLResponseFile)) {
+            if (file_exists($pluginDisabledGraphQLResponseFile)) {
                 $pluginEntries[$fixtureName]['response-disabled'] = file_get_contents($pluginDisabledGraphQLResponseFile);
             }
-            if (\file_exists($pluginOnlyOneEnabledGraphQLResponseFile)) {
+            if (file_exists($pluginOnlyOneEnabledGraphQLResponseFile)) {
                 $pluginEntries[$fixtureName]['response-only-one-enabled'] = file_get_contents($pluginOnlyOneEnabledGraphQLResponseFile);
             }
-            if (\file_exists($pluginGraphQLVariablesFile)) {
+            if (file_exists($pluginGraphQLVariablesFile)) {
                 $pluginEntries[$fixtureName]['variables'] = static::getGraphQLVariables($pluginGraphQLVariablesFile);
 
                 /**
@@ -110,16 +118,16 @@ abstract class AbstractFixtureThirdPartyPluginDependencyWordPressAuthenticatedUs
                         'variables' => static::getGraphQLVariables($additionalPluginGraphQLVariablesFile->getRealPath()),
                     ];
                     // For the variations, make the "enable" and "disable" responses optional
-                    $additionalPluginEnabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':' . $additionalFileNumber . ':enabled.json';
-                    if (\file_exists($additionalPluginEnabledGraphQLResponseFile)) {
+                    $additionalPluginEnabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':' . $additionalFileNumber . ':enabled.json';
+                    if (file_exists($additionalPluginEnabledGraphQLResponseFile)) {
                         $pluginEntries[$additionalFixtureName]['response-enabled'] = file_get_contents($additionalPluginEnabledGraphQLResponseFile);
                     }
-                    $additionalPluginDisabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':' . $additionalFileNumber . ':disabled.json';
-                    if (\file_exists($additionalPluginDisabledGraphQLResponseFile)) {
+                    $additionalPluginDisabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':' . $additionalFileNumber . ':disabled.json';
+                    if (file_exists($additionalPluginDisabledGraphQLResponseFile)) {
                         $pluginEntries[$additionalFixtureName]['response-disabled'] = file_get_contents($additionalPluginDisabledGraphQLResponseFile);
                     }
-                    $additionalPluginOnlyOneEnabledGraphQLResponseFile = $filePath . \DIRECTORY_SEPARATOR . $fileName . ':only-one-enabled.json';
-                    if (\file_exists($additionalPluginOnlyOneEnabledGraphQLResponseFile)) {
+                    $additionalPluginOnlyOneEnabledGraphQLResponseFile = $filePath . DIRECTORY_SEPARATOR . $fileName . ':only-one-enabled.json';
+                    if (file_exists($additionalPluginOnlyOneEnabledGraphQLResponseFile)) {
                         $pluginEntries[$additionalFixtureName]['response-only-one-enabled'] = file_get_contents($additionalPluginOnlyOneEnabledGraphQLResponseFile);
                     }
                 }

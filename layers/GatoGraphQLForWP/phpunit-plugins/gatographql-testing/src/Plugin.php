@@ -30,6 +30,25 @@ use function shortcode_atts;
 use function str_ends_with;
 use function wp_get_attachment_image_url;
 use function wp_kses_post;
+use function strtoupper;
+use function str_replace;
+use function array_map;
+use function add_filter;
+use function register_taxonomy;
+use function register_post_type;
+use function register_rest_field;
+use function get_user_meta;
+use function sprintf;
+use function __;
+use function register_block_type;
+use function strtolower;
+use function get_block_wrapper_attributes;
+use function get_users;
+use function array_values;
+use function get_user_by;
+use function get_avatar;
+use function trim;
+use function implode;
 
 class Plugin
 {
@@ -151,7 +170,7 @@ class Plugin
             )
         ];
         foreach ($hooks as $hook) {
-            \add_filter(
+            add_filter(
                 $hook,
                 $this->removeRESTAPIResponseLink(...),
                 PHP_INT_MAX
@@ -172,7 +191,7 @@ class Plugin
      */
     protected function registerTestingTaxonomies(): void
     {
-        \register_taxonomy(
+        register_taxonomy(
             'additional-post-tag',
             [
                 'post',
@@ -186,7 +205,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'additional-post-category',
             [
                 'post',
@@ -200,7 +219,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'dummy-tag',
             [],
             $this->getTaxonomyArgs(
@@ -212,7 +231,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'additional-dummy-tag',
             [],
             $this->getTaxonomyArgs(
@@ -224,7 +243,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'dummy-tag-two',
             [],
             $this->getTaxonomyArgs(
@@ -236,7 +255,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'bricks_post_tag',
             [],
             $this->getTaxonomyArgs(
@@ -248,7 +267,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'elementor_post_tag',
             [],
             $this->getTaxonomyArgs(
@@ -260,7 +279,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'dummy-category',
             [],
             $this->getTaxonomyArgs(
@@ -272,7 +291,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'additional-dummy-category',
             [],
             $this->getTaxonomyArgs(
@@ -284,7 +303,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'dummy-category-two',
             [],
             $this->getTaxonomyArgs(
@@ -296,7 +315,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'bricks_post_category',
             [],
             $this->getTaxonomyArgs(
@@ -308,7 +327,7 @@ class Plugin
             )
         );
 
-        \register_taxonomy(
+        register_taxonomy(
             'elementor_post_category',
             [],
             $this->getTaxonomyArgs(
@@ -320,7 +339,7 @@ class Plugin
             )
         );
 
-        \register_post_type(
+        register_post_type(
             'dummy-cpt',
             $this->getCustomPostTypeArgs(
                 [
@@ -336,7 +355,7 @@ class Plugin
             )
         );
 
-        \register_post_type(
+        register_post_type(
             'dummy-cpt-two',
             $this->getCustomPostTypeArgs(
                 [
@@ -350,7 +369,7 @@ class Plugin
             )
         );
 
-        \register_post_type(
+        register_post_type(
             'bricks_post',
             $this->getCustomPostTypeArgs(
                 [
@@ -363,7 +382,7 @@ class Plugin
             )
         );
 
-        \register_post_type(
+        register_post_type(
             'elementor_post',
             $this->getCustomPostTypeArgs(
                 [
@@ -391,7 +410,7 @@ class Plugin
             UserMetaKeys::APP_PASSWORD_SUBSCRIBER,
         ];
         foreach ($metaKeys as $metaKey) {
-            \register_rest_field(
+            register_rest_field(
                 'user',
                 $metaKey,
                 [
@@ -406,7 +425,7 @@ class Plugin
      */
     public function userMetaCallback(array $userData, string $field_name): mixed
     {
-        return \get_user_meta($userData['id'], $field_name, true);
+        return get_user_meta($userData['id'], $field_name, true);
     }
 
     /**
@@ -461,18 +480,18 @@ class Plugin
             'name'                           => $names_uc,
             'singular_name'                  => $name_uc,
             'menu_name'                      => $names_uc,
-            'search_items'                   => \sprintf(\__('Search %s', 'gatographql'), $names_uc),
+            'search_items'                   => sprintf(__('Search %s', 'gatographql'), $names_uc),
             'all_items'                      => $names_uc,//\sprintf(\__('All %s', 'gatographql'), $names_uc),
-            'edit_item'                      => \sprintf(\__('Edit %s', 'gatographql'), $name_uc),
-            'update_item'                    => \sprintf(\__('Update %s', 'gatographql'), $name_uc),
-            'add_new_item'                   => \sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'new_item_name'                  => \sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'view_item'                      => \sprintf(\__('View %s', 'gatographql'), $name_uc),
-            'popular_items'                  => \sprintf(\__('Popular %s', 'gatographql'), $names_lc),
-            'separate_items_with_commas'     => \sprintf(\__('Separate %s with commas', 'gatographql'), $names_lc),
-            'add_or_remove_items'            => \sprintf(\__('Add or remove %s', 'gatographql'), $name_lc),
-            'choose_from_most_used'          => \sprintf(\__('Choose from the most used %s', 'gatographql'), $names_lc),
-            'not_found'                      => \sprintf(\__('No %s found', 'gatographql'), $names_lc),
+            'edit_item'                      => sprintf(__('Edit %s', 'gatographql'), $name_uc),
+            'update_item'                    => sprintf(__('Update %s', 'gatographql'), $name_uc),
+            'add_new_item'                   => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'new_item_name'                  => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'view_item'                      => sprintf(__('View %s', 'gatographql'), $name_uc),
+            'popular_items'                  => sprintf(__('Popular %s', 'gatographql'), $names_lc),
+            'separate_items_with_commas'     => sprintf(__('Separate %s with commas', 'gatographql'), $names_lc),
+            'add_or_remove_items'            => sprintf(__('Add or remove %s', 'gatographql'), $name_lc),
+            'choose_from_most_used'          => sprintf(__('Choose from the most used %s', 'gatographql'), $names_lc),
+            'not_found'                      => sprintf(__('No %s found', 'gatographql'), $names_lc),
         );
     }
 
@@ -555,16 +574,16 @@ class Plugin
         return array(
             'name'               => $names_uc,
             'singular_name'      => $name_uc,
-            'add_new'            => sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'add_new_item'       => sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'edit_item'          => sprintf(\__('Edit %s', 'gatographql'), $name_uc),
-            'new_item'           => sprintf(\__('New %s', 'gatographql'), $name_uc),
+            'add_new'            => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'add_new_item'       => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'edit_item'          => sprintf(__('Edit %s', 'gatographql'), $name_uc),
+            'new_item'           => sprintf(__('New %s', 'gatographql'), $name_uc),
             'all_items'          => $names_uc,//sprintf(\__('All %s', 'gatographql'), $names_uc),
-            'view_item'          => sprintf(\__('View %s', 'gatographql'), $name_uc),
-            'search_items'       => sprintf(\__('Search %s', 'gatographql'), $names_uc),
-            'not_found'          => sprintf(\__('No %s found', 'gatographql'), $names_lc),
-            'not_found_in_trash' => sprintf(\__('No %s found in Trash', 'gatographql'), $names_lc),
-            'parent_item_colon'  => sprintf(\__('Parent %s:', 'gatographql'), $name_uc),
+            'view_item'          => sprintf(__('View %s', 'gatographql'), $name_uc),
+            'search_items'       => sprintf(__('Search %s', 'gatographql'), $names_uc),
+            'not_found'          => sprintf(__('No %s found', 'gatographql'), $names_lc),
+            'not_found_in_trash' => sprintf(__('No %s found in Trash', 'gatographql'), $names_lc),
+            'parent_item_colon'  => sprintf(__('Parent %s:', 'gatographql'), $name_uc),
         );
     }
 
@@ -605,7 +624,7 @@ class Plugin
      */
     protected function registerAlertBlock(string $blockName, string $title): void
     {
-        \register_block_type(
+        register_block_type(
             $blockName,
             [
                 'title' => $title,
@@ -662,7 +681,7 @@ class Plugin
     public function renderAlertBlock(array $attributes): string
     {
         $severity = strtolower((string) ($attributes['severity'] ?? 'info'));
-        $wrapper = \get_block_wrapper_attributes([
+        $wrapper = get_block_wrapper_attributes([
             'class' => 'gatographql-alert gatographql-alert--' . $severity,
             'role' => 'alert',
             'aria-label' => (string) ($attributes['severity'] ?? 'Info'),
@@ -674,11 +693,11 @@ class Plugin
 
         $header = (string) ($attributes['header'] ?? '');
         $headerHTML = $header !== ''
-            ? sprintf('<h4 class="gatographql-alert__header">%s</h4>', \esc_html($header))
+            ? sprintf('<h4 class="gatographql-alert__header">%s</h4>', esc_html($header))
             : '';
         $implications = (string) ($attributes['implications'] ?? '');
         $implicationsHTML = $implications !== ''
-            ? sprintf('<p class="gatographql-alert__implications">%s</p>', \esc_html($implications))
+            ? sprintf('<p class="gatographql-alert__implications">%s</p>', esc_html($implications))
             : '';
 
         return sprintf(
@@ -686,7 +705,7 @@ class Plugin
             $wrapper,
             $dismiss,
             $headerHTML,
-            \esc_html((string) ($attributes['message'] ?? '')),
+            esc_html((string) ($attributes['message'] ?? '')),
             $implicationsHTML
         );
     }
@@ -696,7 +715,7 @@ class Plugin
      */
     protected function registerMarqueeBlock(): void
     {
-        \register_block_type(
+        register_block_type(
             'gatographql-testing/marquee',
             [
                 'title' => 'Marquee',
@@ -747,14 +766,14 @@ class Plugin
         $step = $speedMap[$attributes['speed'] ?? 'Medium'] ?? 1.0;
         $direction = (($attributes['direction'] ?? 'Left') === 'Right') ? 'right' : 'left';
 
-        $wrapper = \get_block_wrapper_attributes(['class' => 'gatographql-marquee']);
+        $wrapper = get_block_wrapper_attributes(['class' => 'gatographql-marquee']);
 
         return sprintf(
             '<div %s><div class="gatographql-marquee__row" data-step="%s" data-repeat="16" data-direction="%s">%s</div></div>',
             $wrapper,
-            \esc_attr((string) $step),
-            \esc_attr($direction),
-            \esc_html((string) ($attributes['text'] ?? ''))
+            esc_attr((string) $step),
+            esc_attr($direction),
+            esc_html((string) ($attributes['text'] ?? ''))
         );
     }
 
@@ -766,7 +785,7 @@ class Plugin
      */
     protected function registerAuthorBoxBlock(): void
     {
-        $users = \get_users(['number' => -1, 'fields' => ['user_login']]);
+        $users = get_users(['number' => -1, 'fields' => ['user_login']]);
         $userEnum = array_values(array_map(
             static fn ($u): string => (string) $u->user_login,
             $users
@@ -777,7 +796,7 @@ class Plugin
             return;
         }
 
-        \register_block_type(
+        register_block_type(
             'gatographql-testing/author-box',
             [
                 'title' => 'Author Box',
@@ -824,28 +843,28 @@ class Plugin
      */
     public function renderAuthorBoxBlock(array $attributes): string
     {
-        $user = \get_user_by('login', (string) ($attributes['userLogin'] ?? ''));
+        $user = get_user_by('login', (string) ($attributes['userLogin'] ?? ''));
         if (!$user) {
             return '';
         }
 
-        $wrapper = \get_block_wrapper_attributes(['class' => 'gatographql-author-box']);
+        $wrapper = get_block_wrapper_attributes(['class' => 'gatographql-author-box']);
 
         $avatar = !empty($attributes['showAvatar'])
-            ? \get_avatar($user->ID, 80, '', '', ['class' => 'gatographql-author-box__avatar'])
+            ? get_avatar($user->ID, 80, '', '', ['class' => 'gatographql-author-box__avatar'])
             : '';
         $bio = !empty($attributes['showBio']) && $user->description !== ''
-            ? '<p class="gatographql-author-box__bio">' . \esc_html($user->description) . '</p>'
+            ? '<p class="gatographql-author-box__bio">' . esc_html($user->description) . '</p>'
             : '';
         $email = !empty($attributes['showEmail'])
-            ? '<a href="mailto:' . \esc_attr($user->user_email) . '">' . \esc_html($user->user_email) . '</a>'
+            ? '<a href="mailto:' . esc_attr($user->user_email) . '">' . esc_html($user->user_email) . '</a>'
             : '';
 
         return sprintf(
             '<div %s>%s<div class="gatographql-author-box__body"><h3 class="gatographql-author-box__name">%s</h3>%s<div class="gatographql-author-box__links">%s</div></div></div>',
             $wrapper,
             $avatar,
-            \esc_html($user->display_name),
+            esc_html($user->display_name),
             $bio,
             $email
         );

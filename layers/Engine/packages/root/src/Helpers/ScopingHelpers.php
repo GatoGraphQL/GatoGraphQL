@@ -6,6 +6,9 @@ namespace PoP\Root\Helpers;
 
 use PoP\Root\Constants\Scoping;
 
+use function str_replace;
+use function str_starts_with;
+
 /**
  * The difference between "External" and "Internal" prefix is:
  *

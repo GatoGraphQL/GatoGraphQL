@@ -9,6 +9,8 @@ use PoPAPI\API\Module;
 use PoPAPI\API\ModuleConfiguration;
 use PoPAPI\API\Schema\SchemaDefinition;
 
+use function array_merge;
+
 /**
  * The RootObject has the special role of also calculating the
  * global fields, connections and directives

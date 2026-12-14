@@ -10,6 +10,9 @@ use Symplify\ComposerJsonManipulator\ValueObject\ComposerJsonSection;
 use Symplify\MonorepoBuilder\FileSystem\ComposerJsonProvider;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function array_filter;
+use function usort;
+
 final class CustomPackageProvider
 {
     public function __construct(

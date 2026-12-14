@@ -7,6 +7,10 @@ namespace PoPCMSSchema\Menus\RelationalTypeDataLoaders\ObjectType;
 use PoP\ComponentModel\RelationalTypeDataLoaders\ObjectType\AbstractObjectTypeDataLoader;
 use PoPCMSSchema\Menus\TypeAPIs\MenuTypeAPIInterface;
 
+use function array_values;
+use function array_filter;
+use function array_map;
+
 class MenuObjectTypeDataLoader extends AbstractObjectTypeDataLoader
 {
     private ?MenuTypeAPIInterface $menuTypeAPI = null;

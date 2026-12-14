@@ -84,6 +84,15 @@ use PoP\Root\Module\ModuleInterface;
 use function get_post_types;
 use function get_taxonomies;
 use function home_url;
+use function array_keys;
+use function array_filter;
+use function array_merge;
+use function array_map;
+use function trim;
+use function get_option;
+use function is_multisite;
+use function is_subdomain_install;
+use function array_merge_recursive;
 
 /**
  * Sets the configuration in all the PoP components from the main plugin.
@@ -928,12 +937,12 @@ class PluginInitializationConfiguration extends AbstractMainPluginInitialization
             [
                 'class' => \PoPCMSSchema\CommentMutations\Module::class,
                 'envVariable' => \PoPCMSSchema\CommentMutations\Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT,
-                'callback' => fn () => \get_option('comment_registration') === '1',
+                'callback' => fn () => get_option('comment_registration') === '1',
             ],
             [
                 'class' => \PoPCMSSchema\CommentMutations\Module::class,
                 'envVariable' => \PoPCMSSchema\CommentMutations\Environment::REQUIRE_COMMENTER_NAME_AND_EMAIL,
-                'callback' => fn () => \get_option('require_name_email') === '1',
+                'callback' => fn () => get_option('require_name_email') === '1',
             ],
             /**
              * For a Multisite network based on subfolders,
@@ -942,7 +951,7 @@ class PluginInitializationConfiguration extends AbstractMainPluginInitialization
             [
                 'class' => \PoPCMSSchema\SchemaCommons\Module::class,
                 'envVariable' => \PoPCMSSchema\SchemaCommons\Environment::OVERRIDE_REQUEST_URI,
-                'callback' => fn () => \is_multisite() && !\is_subdomain_install(),
+                'callback' => fn () => is_multisite() && !is_subdomain_install(),
             ],
         ];
     }

@@ -12,6 +12,8 @@ use PoP\Root\StateManagers\HookManager;
 use PoP\Root\StateManagers\HookManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+use function get_called_class;
+
 abstract class AbstractTestCase extends TestCase
 {
     protected static ContainerInterface $container;
@@ -116,7 +118,7 @@ abstract class AbstractTestCase extends TestCase
      */
     protected static function getModuleClass(): string
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         /** @var class-string<ModuleInterface> */
         return $classNamespace . '\\Module';
     }

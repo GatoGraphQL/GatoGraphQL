@@ -22,6 +22,16 @@ use function get_post;
 use function rest_ensure_response;
 use function rest_url;
 use function serialize_blocks;
+use function sprintf;
+use function in_array;
+use function implode;
+use function array_values;
+use function array_filter;
+use function str_starts_with;
+use function array_map;
+use function parse_blocks;
+use function explode;
+use function json_decode;
 
 /**
  * Visualize and modify the attributes of a block inside a custom post, including:
@@ -261,7 +271,7 @@ class CPTBlockAttributesAdminRESTController extends AbstractAdminRESTController
         $customPostID = (int)$params[Params::CUSTOM_POST_ID];
         /** @var WP_Post */
         $customPost = $this->getCustomPost($customPostID);
-        $blocks = \parse_blocks($customPost->post_content);
+        $blocks = parse_blocks($customPost->post_content);
         return rest_ensure_response(
             $this->prepareItemsForResponse($customPostID, $blocks)
         );
@@ -325,7 +335,7 @@ class CPTBlockAttributesAdminRESTController extends AbstractAdminRESTController
         $blockID = $params[Params::BLOCK_ID];
         /** @var WP_Post */
         $customPost = $this->getCustomPost($customPostID);
-        $blocks = \parse_blocks($customPost->post_content);
+        $blocks = parse_blocks($customPost->post_content);
         $block = $this->getBlock($blockNamespace, $blockID, $blocks);
         if ($block === null) {
             return $this->getNonExistingBlockError(
@@ -483,7 +493,7 @@ class CPTBlockAttributesAdminRESTController extends AbstractAdminRESTController
             }
             /** @var WP_Post */
             $customPost = $this->getCustomPost($customPostID);
-            $blocks = \parse_blocks($customPost->post_content);
+            $blocks = parse_blocks($customPost->post_content);
 
             /**
              * Find the block and update the attributes

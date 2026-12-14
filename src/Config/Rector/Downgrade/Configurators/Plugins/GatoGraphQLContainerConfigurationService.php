@@ -6,6 +6,8 @@ namespace PoP\PoP\Config\Rector\Downgrade\Configurators\Plugins;
 
 use PoP\PoP\Config\Rector\Downgrade\Configurators\AbstractMainPluginDowngradeContainerConfigurationService;
 
+use function array_merge;
+
 class GatoGraphQLContainerConfigurationService extends AbstractMainPluginDowngradeContainerConfigurationService
 {
     use GatoGraphQLContainerConfigurationServiceTrait;

@@ -6,6 +6,8 @@ namespace PoPCMSSchema\Users\FilterInputs;
 
 use PoP\ComponentModel\FilterInputs\AbstractValueToQueryFilterInput;
 
+use function is_array;
+
 class EmailOrEmailsFilterInput extends AbstractValueToQueryFilterInput
 {
     protected function getQueryArgKey(): string

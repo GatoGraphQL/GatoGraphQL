@@ -19,6 +19,7 @@ use WP_Error;
 
 use function wp_insert_post;
 use function wp_insert_term;
+use function __;
 
 class PluginDataSetupService implements PluginDataSetupServiceInterface
 {
@@ -35,7 +36,7 @@ class PluginDataSetupService implements PluginDataSetupServiceInterface
         $nestedMutationsBlockDataItem = $this->getNestedMutationsBlockDataItem();
         return $this->createSchemaConfigurationID(
             $slug,
-            \__('Nested mutations', 'gatographql'),
+            __('Nested mutations', 'gatographql'),
             [
                 $nestedMutationsBlockDataItem,
             ]
@@ -93,7 +94,7 @@ class PluginDataSetupService implements PluginDataSetupServiceInterface
         $useAndQueryPayloadTypeForMutationsBlockDataItem = $this->getUseAndQueryPayloadTypeForMutationsBlockDataItem();
         return $this->createSchemaConfigurationID(
             $slug,
-            \__('Bulk mutations', 'gatographql'),
+            __('Bulk mutations', 'gatographql'),
             [
                 $nestedMutationsBlockDataItem,
                 $useAndQueryPayloadTypeForMutationsBlockDataItem,
@@ -128,8 +129,8 @@ class PluginDataSetupService implements PluginDataSetupServiceInterface
 
         return $this->createEndpointCategoryID(
             $slug,
-            \__('Admin', 'gatographql'),
-            \__('Internal admin tasks', 'gatographql'),
+            __('Admin', 'gatographql'),
+            __('Internal admin tasks', 'gatographql'),
         );
     }
 
@@ -163,8 +164,8 @@ class PluginDataSetupService implements PluginDataSetupServiceInterface
 
         return $this->createEndpointCategoryID(
             $slug,
-            \__('Webhook', 'gatographql'),
-            \__('Process data from external services', 'gatographql'),
+            __('Webhook', 'gatographql'),
+            __('Process data from external services', 'gatographql'),
         );
     }
 

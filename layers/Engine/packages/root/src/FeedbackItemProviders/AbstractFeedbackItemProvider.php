@@ -9,6 +9,10 @@ use PoP\Root\Exception\MisconfiguredServiceException;
 use PoP\Root\Helpers\ClassHelpers;
 use PoP\Root\Services\AbstractBasicService;
 
+use function str_replace;
+use function get_called_class;
+use function sprintf;
+
 abstract class AbstractFeedbackItemProvider extends AbstractBasicService implements FeedbackItemProviderInterface
 {
     final public function getNamespacedCode(string $code): string
@@ -21,7 +25,7 @@ abstract class AbstractFeedbackItemProvider extends AbstractBasicService impleme
         return str_replace(
             '\\',
             '/',
-            ClassHelpers::getClassPSR4Namespace(\get_called_class())
+            ClassHelpers::getClassPSR4Namespace(get_called_class())
         );
     }
 
@@ -39,7 +43,7 @@ abstract class AbstractFeedbackItemProvider extends AbstractBasicService impleme
          */
         $messagePlaceholder = $this->getMessagePlaceholder($code);
         try {
-            return \sprintf(
+            return sprintf(
                 $messagePlaceholder,
                 ...$args
             );
@@ -51,7 +55,7 @@ abstract class AbstractFeedbackItemProvider extends AbstractBasicService impleme
     public function getMessagePlaceholder(string $code): string
     {
         throw new MisconfiguredServiceException(
-            \sprintf(
+            sprintf(
                 $this->__('There is no message placeholder for code \'%s\'', 'gatographql'),
                 $code
             )
@@ -61,7 +65,7 @@ abstract class AbstractFeedbackItemProvider extends AbstractBasicService impleme
     public function getCategory(string $code): string
     {
         throw new MisconfiguredServiceException(
-            \sprintf(
+            sprintf(
                 $this->__('There is no category for code \'%s\'', 'gatographql'),
                 $code
             )

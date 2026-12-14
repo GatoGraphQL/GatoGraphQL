@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\CustomPostTypes;
 use GatoGraphQL\GatoGraphQL\Registries\BlockRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\EditorBlockInterface;
 
+use function uasort;
+
 trait WithBlockRegistryCustomPostTypeTrait
 {
     abstract protected function getBlockRegistry(): BlockRegistryInterface;

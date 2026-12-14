@@ -22,6 +22,8 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function array_merge;
+
 /**
  * ObjectTypeFieldResolver for the Custom Post Types from this plugin
  */

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\PoP\Config\Symplify\MonorepoBuilder\DataSources;
 
+use function array_map;
+use function array_keys;
+
 class PackageOrganizationDataSource
 {
     public function __construct(protected string $rootDir)

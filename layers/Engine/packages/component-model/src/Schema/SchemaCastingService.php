@@ -15,6 +15,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\WithArgumentsInterface;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_key_exists;
+
 class SchemaCastingService extends AbstractBasicService implements SchemaCastingServiceInterface
 {
     private ?DangerouslyNonSpecificScalarTypeScalarTypeResolver $dangerouslyNonSpecificScalarTypeScalarTypeResolver = null;

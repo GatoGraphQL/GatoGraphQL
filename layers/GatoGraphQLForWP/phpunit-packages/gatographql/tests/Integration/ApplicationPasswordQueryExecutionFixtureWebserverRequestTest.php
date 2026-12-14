@@ -6,6 +6,10 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
 use GuzzleHttp\RequestOptions;
 
+use function str_starts_with;
+use function sprintf;
+use function base64_encode;
+
 class ApplicationPasswordQueryExecutionFixtureWebserverRequestTest extends AbstractApplicationPasswordQueryExecutionFixtureWebserverRequestTestCase
 {
     protected static function getFixtureFolder(): string

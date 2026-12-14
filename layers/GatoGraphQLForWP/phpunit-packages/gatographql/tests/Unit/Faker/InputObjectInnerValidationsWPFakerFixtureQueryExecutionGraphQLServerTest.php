@@ -6,6 +6,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PHPUnitForGatoGraphQL\DummySchema\Module;
 
 /**
  * Test that calling method `validateInputFieldValue` on an inner
@@ -28,7 +29,7 @@ class InputObjectInnerValidationsWPFakerFixtureQueryExecutionGraphQLServerTest e
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PHPUnitForGatoGraphQL\DummySchema\Module::class,
+                Module::class,
                 \PHPUnitForGatoGraphQL\DummyWPSchema\Module::class,
                 \PHPUnitForGatoGraphQL\GatoGraphQL\Module::class,
             ]

@@ -11,6 +11,8 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Constants\Params;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Enums\ParamValues;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Constants\RESTAPIEndpoints;
 
+use function sprintf;
+
 trait EnableDisableModuleWebserverRequestTestTrait
 {
     use ExecuteRESTWebserverRequestTestCaseTrait;

@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace PoP\Root\Helpers;
 
+use function is_array;
+use function array_intersect;
+use function array_keys;
+use function is_null;
+use function array_key_exists;
+use function count;
+use function in_array;
+
 class Methods
 {
     /**

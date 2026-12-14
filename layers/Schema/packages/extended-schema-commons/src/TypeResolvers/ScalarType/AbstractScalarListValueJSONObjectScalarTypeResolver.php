@@ -9,6 +9,9 @@ use PoP\Engine\TypeResolvers\ScalarType\AbstractJSONObjectScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function is_array;
+use function is_object;
+
 abstract class AbstractScalarListValueJSONObjectScalarTypeResolver extends AbstractJSONObjectScalarTypeResolver
 {
     public function coerceValue(

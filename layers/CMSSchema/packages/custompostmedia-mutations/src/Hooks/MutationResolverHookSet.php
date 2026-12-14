@@ -19,6 +19,8 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use stdClass;
 
+use function property_exists;
+
 class MutationResolverHookSet extends AbstractHookSet
 {
     use MediaItemCRUDMutationResolverTrait;

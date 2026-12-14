@@ -19,6 +19,11 @@ use RuntimeException;
 use function deactivate_plugins;
 use function activate_plugins;
 use function __;
+use function add_action;
+use function in_array;
+use function sprintf;
+use function array_diff;
+use function implode;
 
 /**
  * When the corresponding params are passed in the URL,
@@ -35,7 +40,7 @@ class BulkPluginActivationDeactivationExecuter
 
     public function __construct()
     {
-        \add_action(
+        add_action(
             PluginAppHooks::INITIALIZE_APP,
             $this->addHooks(...),
             PluginLifecyclePriorities::INITIALIZE_APP

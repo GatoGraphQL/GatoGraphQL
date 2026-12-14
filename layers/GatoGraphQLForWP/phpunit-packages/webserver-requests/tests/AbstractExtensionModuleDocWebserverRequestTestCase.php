@@ -6,6 +6,9 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
 use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 
+use function sprintf;
+use function urlencode;
+
 abstract class AbstractExtensionModuleDocWebserverRequestTestCase extends AbstractModuleDocWebserverRequestTestCase
 {
     protected static function getModuleEndpoint(string $module): string

@@ -10,6 +10,10 @@ use GatoGraphQL\GatoGraphQL\Registries\CustomPostTypeRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\CustomPostTypeInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\GraphQLEndpointCustomPostTypeInterface;
 
+use function __;
+use function array_values;
+use function array_filter;
+
 class EndpointConfigurationFunctionalityModuleResolver extends AbstractFunctionalityModuleResolver
 {
     use ModuleResolverTrait;
@@ -55,7 +59,7 @@ class EndpointConfigurationFunctionalityModuleResolver extends AbstractFunctiona
     public function getName(string $module): string
     {
         return match ($module) {
-            self::API_HIERARCHY => \__('API Hierarchy', 'gatographql'),
+            self::API_HIERARCHY => __('API Hierarchy', 'gatographql'),
             default => $module,
         };
     }
@@ -63,7 +67,7 @@ class EndpointConfigurationFunctionalityModuleResolver extends AbstractFunctiona
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::API_HIERARCHY => \__('Create a hierarchy of API endpoints extending from other endpoints, and inheriting their properties', 'gatographql'),
+            self::API_HIERARCHY => __('Create a hierarchy of API endpoints extending from other endpoints, and inheriting their properties', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

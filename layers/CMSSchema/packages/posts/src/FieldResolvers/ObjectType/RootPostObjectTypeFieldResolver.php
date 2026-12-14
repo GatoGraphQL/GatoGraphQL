@@ -23,6 +23,8 @@ use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\App;
 
+use function array_merge;
+
 class RootPostObjectTypeFieldResolver extends AbstractPostObjectTypeFieldResolver
 {
     private ?PostByOneofInputObjectTypeResolver $postByOneofInputObjectTypeResolver = null;

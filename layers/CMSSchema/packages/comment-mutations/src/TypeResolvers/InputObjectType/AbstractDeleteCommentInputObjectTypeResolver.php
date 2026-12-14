@@ -11,6 +11,8 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ScalarType\BooleanScalarTypeResolver;
 use PoP\ComponentModel\TypeResolvers\ScalarType\IDScalarTypeResolver;
 
+use function array_merge;
+
 abstract class AbstractDeleteCommentInputObjectTypeResolver extends AbstractInputObjectTypeResolver implements DeleteCommentInputObjectTypeResolverInterface
 {
     private ?IDScalarTypeResolver $idScalarTypeResolver = null;

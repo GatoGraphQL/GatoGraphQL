@@ -19,6 +19,9 @@ use PoP\GraphQLParser\Spec\Parser\Ast\RelationalField;
 use PoP\Root\Exception\ShouldNotHappenException;
 use WeakMap;
 
+use function sprintf;
+use function get_class;
+
 class GraphQLQueryASTTransformationService extends QueryASTTransformationService implements GraphQLQueryASTTransformationServiceInterface
 {
     /**

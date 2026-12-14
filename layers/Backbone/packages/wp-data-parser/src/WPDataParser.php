@@ -7,6 +7,9 @@ namespace PoPBackbone\WPDataParser;
 use PoPBackbone\WPDataParser\Exception\ParserException;
 use PoPBackbone\WPDataParser\Parsers\WXR_Parser;
 
+use function file_exists;
+use function sprintf;
+
 /**
  * This is a fork of the WordPress Importer plugin, adapted for PoP
  *

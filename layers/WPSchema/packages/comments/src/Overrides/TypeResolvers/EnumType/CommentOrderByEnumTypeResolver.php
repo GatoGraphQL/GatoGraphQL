@@ -7,6 +7,8 @@ namespace PoPWPSchema\Comments\Overrides\TypeResolvers\EnumType;
 use PoPCMSSchema\Comments\TypeResolvers\EnumType\CommentOrderByEnumTypeResolver as UpstreamCommentOrderByEnumTypeResolver;
 use PoPWPSchema\Comments\Constants\CommentOrderBy;
 
+use function array_merge;
+
 class CommentOrderByEnumTypeResolver extends UpstreamCommentOrderByEnumTypeResolver
 {
     public function getTypeName(): string

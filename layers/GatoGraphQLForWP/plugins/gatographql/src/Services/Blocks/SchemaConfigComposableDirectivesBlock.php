@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 
+use function __;
+
 class SchemaConfigComposableDirectivesBlock extends AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -28,12 +30,12 @@ class SchemaConfigComposableDirectivesBlock extends AbstractDefaultEnableDisable
 
     protected function getBlockLabel(): string
     {
-        return \__('Enable composable directives?', 'gatographql');
+        return __('Enable composable directives?', 'gatographql');
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Composable Directives', 'gatographql');
+        return __('Composable Directives', 'gatographql');
     }
 
     /**

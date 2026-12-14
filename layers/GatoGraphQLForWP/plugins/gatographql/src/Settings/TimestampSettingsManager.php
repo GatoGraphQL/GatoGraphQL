@@ -9,6 +9,9 @@ use GatoGraphQL\GatoGraphQL\Facades\Settings\OptionNamespacerFacade;
 use function delete_option;
 use function get_option;
 use function update_option;
+use function array_key_exists;
+use function time;
+use function array_merge;
 
 class TimestampSettingsManager implements TimestampSettingsManagerInterface
 {

@@ -22,6 +22,9 @@ use function wp_insert_user;
 use function wp_send_new_user_notifications;
 use function wp_slash;
 use function wp_update_user;
+use function array_key_exists;
+use function sprintf;
+use function array_slice;
 
 class UserTypeMutationAPI extends AbstractBasicService implements UserTypeMutationAPIInterface
 {

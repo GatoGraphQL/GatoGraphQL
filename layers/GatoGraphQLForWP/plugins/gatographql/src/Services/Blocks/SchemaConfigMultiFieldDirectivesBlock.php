@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 
+use function __;
+
 class SchemaConfigMultiFieldDirectivesBlock extends AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -28,12 +30,12 @@ class SchemaConfigMultiFieldDirectivesBlock extends AbstractDefaultEnableDisable
 
     protected function getBlockLabel(): string
     {
-        return \__('Enable multi-field directives?', 'gatographql');
+        return __('Enable multi-field directives?', 'gatographql');
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Multi-Field Directives', 'gatographql');
+        return __('Multi-Field Directives', 'gatographql');
     }
 
     /**

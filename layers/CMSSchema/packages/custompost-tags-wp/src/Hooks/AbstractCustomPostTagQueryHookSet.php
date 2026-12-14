@@ -9,6 +9,7 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\CustomPostsWP\TypeAPIs\AbstractCustomPostTypeAPI;
 
 use function get_tags;
+use function explode;
 
 abstract class AbstractCustomPostTagQueryHookSet extends AbstractHookSet
 {

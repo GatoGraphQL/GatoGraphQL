@@ -7,6 +7,10 @@ namespace GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers;
 use PoP\Root\Exception\ImpossibleToHappenException;
 use PoP\Root\Services\AbstractBasicService;
 
+use function strtolower;
+use function str_replace;
+use function sprintf;
+
 abstract class AbstractSettingsCategoryResolver extends AbstractBasicService implements SettingsCategoryResolverInterface
 {
     final public function getID(string $settingsCategory): string

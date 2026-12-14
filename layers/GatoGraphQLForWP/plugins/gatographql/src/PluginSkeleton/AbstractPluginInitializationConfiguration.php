@@ -20,6 +20,10 @@ use PoP\Root\Module\ModuleConfigurationHelpers;
 use PoP\Root\Module\ModuleInterface;
 
 use function apply_filters;
+use function getenv;
+use function array_merge_recursive;
+use function array_filter;
+use function array_values;
 
 /**
  * Base class to set the configuration for all the PoP components,

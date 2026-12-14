@@ -11,6 +11,8 @@ use PoP\Root\Container\ContainerCacheConfiguration;
 use PoP\Root\Helpers\AppThreadHelpers;
 use PoP\Root\Helpers\ClassHelpers;
 
+use function get_class;
+
 /**
  * Base class to set the configuration for all the PoP components in the main plugin.
  */

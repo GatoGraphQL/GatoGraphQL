@@ -6,6 +6,8 @@ namespace GatoGraphQLStandalone\GatoGraphQL;
 
 use GatoGraphQL\GatoGraphQL\PluginStaticHelpers;
 
+use function str_replace;
+
 class StandalonePluginStaticHelpers
 {
     public static function getGitHubRepoDocsRootPathURL(): string

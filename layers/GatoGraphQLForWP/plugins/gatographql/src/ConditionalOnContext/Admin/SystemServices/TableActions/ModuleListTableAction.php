@@ -8,6 +8,21 @@ use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
 use PoP\Root\App;
 
+use function add_action;
+use function count;
+use function __;
+use function in_array;
+use function esc_html;
+use function esc_sql;
+use function esc_attr;
+use function wp_verify_nonce;
+use function admin_url;
+use function sprintf;
+use function sanitize_key;
+use function wp_die;
+use function esc_url;
+use function flush_rewrite_rules;
+
 /**
  * Module List Table Action
  */
@@ -44,7 +59,7 @@ class ModuleListTableAction extends AbstractListTableAction
             return;
         }
 
-        \add_action('admin_notices', $this->maybeAddAdminNotice(...));
+        add_action('admin_notices', $this->maybeAddAdminNotice(...));
     }
 
     /**
@@ -64,13 +79,13 @@ class ModuleListTableAction extends AbstractListTableAction
              */
             if (!empty($this->mutatedModuleIDs)) {
                 if (count($this->mutatedModuleIDs) === 1 && $this->mutatedEnabled) {
-                    $message = \__('Module enabled successfully', 'gatographql');
+                    $message = __('Module enabled successfully', 'gatographql');
                 } elseif (count($this->mutatedModuleIDs) > 1 && $this->mutatedEnabled) {
-                    $message = \__('Modules enabled successfully', 'gatographql');
+                    $message = __('Modules enabled successfully', 'gatographql');
                 } elseif (count($this->mutatedModuleIDs) === 1 && !$this->mutatedEnabled) {
-                    $message = \__('Module disabled successfully', 'gatographql');
+                    $message = __('Module disabled successfully', 'gatographql');
                 } elseif (count($this->mutatedModuleIDs) > 1 && !$this->mutatedEnabled) {
-                    $message = \__('Modules disabled successfully', 'gatographql');
+                    $message = __('Modules disabled successfully', 'gatographql');
                 }
             }
         } else {
@@ -82,13 +97,13 @@ class ModuleListTableAction extends AbstractListTableAction
             $isBulkAction = in_array(App::request('action'), $actions) || in_array(App::request('action2'), $actions);
             $isSingleAction = in_array($this->currentAction(), $actions);
             if ($isBulkAction || $isSingleAction) {
-                $message = \__('Operation successful', 'gatographql');
+                $message = __('Operation successful', 'gatographql');
             }
         }
         if ($message !== null) {
             ?>
                 <div class="notice notice-success is-dismissible">
-                    <p><?php echo \esc_html($message) ?></p>
+                    <p><?php echo esc_html($message) ?></p>
                 </div>
             <?php
         }
@@ -114,7 +129,7 @@ class ModuleListTableAction extends AbstractListTableAction
          * and we don't want to execute it again
          */
         if ($isBulkAction) {
-            $moduleIDs = (array) \esc_sql(App::getRequest()->request->all()[self::INPUT_BULK_ACTION_IDS] ?? []);
+            $moduleIDs = (array) esc_sql(App::getRequest()->request->all()[self::INPUT_BULK_ACTION_IDS] ?? []);
             if ($moduleIDs !== []) {
                 // Enable or disable
                 if (App::request('action') === self::ACTION_ENABLE || App::request('action2') === self::ACTION_ENABLE) {
@@ -128,15 +143,15 @@ class ModuleListTableAction extends AbstractListTableAction
         $isSingleAction = in_array($this->currentAction(), $actions);
         if ($isSingleAction) {
             // Verify the nonce
-            $nonce = \esc_attr(App::request('_wpnonce') ?? App::query('_wpnonce', ''));
-            if (!\wp_verify_nonce($nonce, 'gatographql_enable_or_disable_module')) {
-                $noParamsCurrentURL = \admin_url(sprintf(
+            $nonce = esc_attr(App::request('_wpnonce') ?? App::query('_wpnonce', ''));
+            if (!wp_verify_nonce($nonce, 'gatographql_enable_or_disable_module')) {
+                $noParamsCurrentURL = admin_url(sprintf(
                     'admin.php?page=%s',
-                    \sanitize_key(App::query('page', ''))
+                    sanitize_key(App::query('page', ''))
                 ));
-                \wp_die(sprintf(
+                wp_die(sprintf(
                     __('This URL is either stale or not valid. Please <a href="%s">click here to reload the page</a>, and try again', 'gatographql'),
-                    \esc_url($noParamsCurrentURL)
+                    esc_url($noParamsCurrentURL)
                 ));
             }
             if ($moduleID = App::query('item')) {
@@ -169,10 +184,10 @@ class ModuleListTableAction extends AbstractListTableAction
 
         // If modifying a CPT, must flush the rewrite rules
         // But do it at the end! Once the new configuration has been applied
-        \add_action(
+        add_action(
             'init',
             function (): void {
-                \flush_rewrite_rules();
+                flush_rewrite_rules();
 
                 // Update the timestamp
                 $this->getUserSettingsManager()->storeContainerTimestamp();

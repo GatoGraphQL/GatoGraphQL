@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 use GatoGraphQL\GatoGraphQL\Constants\ModuleSettingOptions;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function sprintf;
+
 /**
  * Test that an invalid value for an option that modifies
  * permalinks (such as the path of the single endpoint)

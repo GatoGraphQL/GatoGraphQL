@@ -22,6 +22,11 @@ use function is_wp_error;
 use function set_transient;
 use function wp_remote_retrieve_body;
 use function wp_remote_retrieve_response_code;
+use function json_decode;
+use function is_object;
+use function is_numeric;
+use function time;
+use function version_compare;
 
 /**
  * Copied code from `Make-Lemonade/lemonsqueezy-wp-updater-example`

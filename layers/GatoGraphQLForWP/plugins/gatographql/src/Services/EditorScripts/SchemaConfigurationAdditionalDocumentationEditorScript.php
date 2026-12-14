@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\UserInterfaceFunctionalityModuleReso
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\GraphQLSchemaConfigurationCustomPostType;
 use GatoGraphQL\GatoGraphQL\Services\Scripts\MainPluginScriptTrait;
 
+use function array_merge;
+
 class SchemaConfigurationAdditionalDocumentationEditorScript extends AbstractEditorScript
 {
     use MainPluginScriptTrait;

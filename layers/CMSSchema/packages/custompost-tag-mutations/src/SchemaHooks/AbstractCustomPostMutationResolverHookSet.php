@@ -13,6 +13,8 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function sprintf;
+
 abstract class AbstractCustomPostMutationResolverHookSet extends AbstractHookSet
 {
     private ?TagsByOneofInputObjectTypeResolver $tagsByOneofInputObjectTypeResolver = null;

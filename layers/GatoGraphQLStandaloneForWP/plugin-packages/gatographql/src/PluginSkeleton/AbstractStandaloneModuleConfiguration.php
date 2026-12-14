@@ -9,6 +9,8 @@ use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use PoP\Root\Helpers\ClassHelpers;
 use PoP\Root\Module\ModuleInterface;
 
+use function get_called_class;
+
 abstract class AbstractStandaloneModuleConfiguration extends ModuleConfiguration
 {
     /**
@@ -19,7 +21,7 @@ abstract class AbstractStandaloneModuleConfiguration extends ModuleConfiguration
      */
     protected function getModuleClasses(): array
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         /** @var array<class-string<ModuleInterface>> */
         return [
             Module::class,

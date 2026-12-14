@@ -30,6 +30,10 @@ use GatoGraphQL\GatoGraphQL\Settings\LogEntryCounterSettingsManagerInterface;
 use PoP\Root\App;
 
 use function add_submenu_page;
+use function sprintf;
+use function implode;
+use function array_map;
+use function add_filter;
 
 class BottomMenuPageAttacher extends AbstractPluginMenuPageAttacher
 {
@@ -249,7 +253,7 @@ class BottomMenuPageAttacher extends AbstractPluginMenuPageAttacher
              *
              * @see https://stackoverflow.com/a/66094349
              */
-            \add_filter(
+            add_filter(
                 'parent_file',
                 function (string $parent_file) use ($graphQLEndpointCategoriesRelativePath, $graphQLEndpointCategoryTaxonomy) {
                     global $pagenow, $plugin_page, $submenu_file, $taxonomy;

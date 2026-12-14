@@ -9,6 +9,22 @@ use PoPWPSchema\SchemaCommons\Enums\WordPressAIConnectorProvider;
 use function is_multisite;
 use function get_option;
 use function wp_get_theme;
+use function str_ends_with;
+use function in_array;
+use function is_array;
+use function array_keys;
+use function array_values;
+use function array_unique;
+use function array_merge;
+use function array_map;
+use function strpos;
+use function substr;
+use function strtoupper;
+use function getenv;
+use function defined;
+use function constant;
+use function is_string;
+use function function_exists;
 
 class WordPressStaticHelpers
 {

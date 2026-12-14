@@ -10,6 +10,17 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\ModuleResolverInterface;
 use GatoGraphQL\GatoGraphQL\PluginStaticHelpers;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
 
+use function uasort;
+use function array_keys;
+use function array_filter;
+use function array_values;
+use function sprintf;
+use function __;
+use function array_map;
+use function substr;
+use function strlen;
+use function in_array;
+
 class ModuleRegistry implements ModuleRegistryInterface
 {
     private ?UserSettingsManagerInterface $userSettingsManager = null;
@@ -136,7 +147,7 @@ class ModuleRegistry implements ModuleRegistryInterface
     {
         if (!isset($this->moduleResolversByModule[$module])) {
             throw new ModuleNotExistsException(sprintf(
-                \__('Module \'%s\' does not exist', 'gatographql'),
+                __('Module \'%s\' does not exist', 'gatographql'),
                 $module
             ));
         }

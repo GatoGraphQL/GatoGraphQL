@@ -8,6 +8,8 @@ use PoP\Root\Module\AbstractModuleConfiguration;
 use PoP\Root\Module\EnvironmentValueHelpers;
 use PoPCMSSchema\Users\Module as UsersModule;
 
+use function class_exists;
+
 class ModuleConfiguration extends AbstractModuleConfiguration
 {
     public function mustUserBeLoggedInToAddComment(): bool

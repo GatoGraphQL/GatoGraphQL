@@ -23,6 +23,10 @@ use function array_map;
 use function in_array;
 use function is_int;
 use function is_string;
+use function array_filter;
+use function implode;
+use function sprintf;
+use function array_key_exists;
 
 abstract class AbstractEnumTypeResolver extends AbstractTypeResolver implements EnumTypeResolverInterface, OutputValueCoercingLeafTypeResolverInterface
 {

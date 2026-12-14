@@ -7,6 +7,8 @@ namespace GatoGraphQL\TestingSchema;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PluginVersionHelpers;
 
+use function sprintf;
+
 class ExtensionStaticHelpers
 {
     private static function getGitHubRepoDocsRootURL(): string

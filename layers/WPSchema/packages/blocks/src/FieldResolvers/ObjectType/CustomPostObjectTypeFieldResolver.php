@@ -30,6 +30,13 @@ use PoPWPSchema\Blocks\TypeResolvers\InputObjectType\IncludeBlockPropertiesInput
 use stdClass;
 use WP_Post;
 
+use function array_merge;
+use function in_array;
+use function array_map;
+use function array_shift;
+use function array_values;
+use function array_filter;
+
 class CustomPostObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?BlockContentParserInterface $blockContentParser = null;

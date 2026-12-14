@@ -15,6 +15,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPWPSchema\CustomPosts\FilterInputs\HasPasswordFilterInput;
 use PoPWPSchema\CustomPosts\FilterInputs\PasswordFilterInput;
 
+use function array_merge;
+
 abstract class AbstractAddCustomPostPasswordInputFieldsInputObjectTypeHookSet extends AbstractHookSet
 {
     private ?BooleanScalarTypeResolver $booleanScalarTypeResolver = null;

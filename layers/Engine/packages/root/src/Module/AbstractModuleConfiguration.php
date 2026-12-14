@@ -8,6 +8,10 @@ use PoP\Root\App;
 use PoP\Root\Helpers\ClassHelpers;
 use PoP\Root\Module\ModuleInterface;
 
+use function array_key_exists;
+use function getenv;
+use function get_called_class;
+
 abstract class AbstractModuleConfiguration implements ModuleConfigurationInterface
 {
     /**
@@ -53,7 +57,7 @@ abstract class AbstractModuleConfiguration implements ModuleConfigurationInterfa
          * Get the value from the environment, converting it
          * to the appropriate type via a callback function.
          */
-        $envValue = \getenv($envVariable);
+        $envValue = getenv($envVariable);
         if ($envValue !== false) {
             // Modify the type of the variable, from string to bool/int/array
             $this->configuration[$envVariable] = $callback !== null ? $callback($envValue) : $envValue;
@@ -97,7 +101,7 @@ abstract class AbstractModuleConfiguration implements ModuleConfigurationInterfa
      */
     protected function getModuleClasses(): array
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         /** @var array<class-string<ModuleInterface>> */
         return [
             $classNamespace . '\\' . $this->getModuleClassname(),

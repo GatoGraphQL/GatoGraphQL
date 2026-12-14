@@ -36,6 +36,8 @@ use SplObjectStorage;
 use stdClass;
 
 use function sprintf;
+use function html_entity_decode;
+use function array_map;
 
 class ParserTest extends AbstractTestCase
 {

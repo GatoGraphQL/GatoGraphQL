@@ -12,6 +12,8 @@ use PoPCMSSchema\SchemaCommons\Constants\MutationInputProperties as SchemaCommon
 use PoPCMSSchema\Users\TypeAPIs\UserTypeAPIInterface;
 use stdClass;
 
+use function property_exists;
+
 trait AddCommentToCustomPostObjectTypeFieldResolverTrait
 {
     abstract protected function getUserTypeAPI(): UserTypeAPIInterface;

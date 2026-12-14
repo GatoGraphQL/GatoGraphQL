@@ -8,6 +8,7 @@ use PoPSchema\Logger\Enums\LoggerSeverity;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 
 use function error_log;
+use function sprintf;
 
 class SystemLogger implements SystemLoggerInterface
 {

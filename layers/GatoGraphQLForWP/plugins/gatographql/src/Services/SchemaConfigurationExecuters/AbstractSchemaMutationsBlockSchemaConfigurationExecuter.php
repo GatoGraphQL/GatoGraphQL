@@ -11,6 +11,8 @@ use GraphQLByPoP\GraphQLServer\Configuration\MutationPayloadTypeOptions;
 use PoP\ComponentModel\App;
 use PoP\Root\Module\ModuleConfigurationHelpers;
 
+use function in_array;
+
 abstract class AbstractSchemaMutationsBlockSchemaConfigurationExecuter extends AbstractBlockSchemaConfigurationExecuter implements PersistedQueryEndpointSchemaConfigurationExecuterServiceTagInterface, EndpointSchemaConfigurationExecuterServiceTagInterface
 {
     private ?SchemaConfigPayloadTypesForMutationsBlock $schemaConfigPayloadTypesForMutationsBlock = null;

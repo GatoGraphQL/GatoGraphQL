@@ -6,6 +6,9 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\Constants\BlockAttributeNames;
 
+use function sprintf;
+use function __;
+
 /**
  * Endpoint (custom endpoint and persisted query) Options block
  */
@@ -30,7 +33,7 @@ abstract class AbstractEndpointOptionsBlock extends AbstractBlock
             $blockContentPlaceholder,
             $className . ' ' . $this->getAlignClassName(),
             $className . '__title',
-            \__('Options', 'gatographql'),
+            __('Options', 'gatographql'),
             $this->getBlockContent($attributes, $content)
         );
     }
@@ -43,7 +46,7 @@ abstract class AbstractEndpointOptionsBlock extends AbstractBlock
         $blockContentPlaceholder = '<p><strong>%s</strong> %s</p>';
         return sprintf(
             $blockContentPlaceholder,
-            \__('Enabled:', 'gatographql'),
+            __('Enabled:', 'gatographql'),
             $this->getBooleanLabel($attributes[BlockAttributeNames::IS_ENABLED] ?? true)
         );
     }

@@ -12,6 +12,18 @@ use PoP\Root\Facades\SystemCompilerPassRegistryFacade;
 use PoP\Root\Module\ModuleInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 
+use function array_merge;
+use function array_diff;
+use function in_array;
+use function array_filter;
+use function array_map;
+use function array_values;
+use function array_unique;
+use function array_reverse;
+use function array_merge_recursive;
+use function get_class;
+use function sprintf;
+
 /**
  * Application Loader
  */
@@ -540,7 +552,7 @@ class AppLoader implements AppLoaderInterface
 
     public function skipSchemaForModule(ModuleInterface $module): bool
     {
-        $moduleClass = \get_class($module);
+        $moduleClass = get_class($module);
         if (!isset($this->skipSchemaForModuleCache[$moduleClass])) {
             $this->skipSchemaForModuleCache[$moduleClass] = in_array($moduleClass, $this->skipSchemaModuleClasses) || $module->skipSchema();
         }

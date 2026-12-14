@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\StaticHelpers;
 
 use function wp_roles;
+use function function_exists;
+use function is_array;
+use function array_keys;
+use function is_string;
+use function sort;
 
 class CapabilityHelpers
 {

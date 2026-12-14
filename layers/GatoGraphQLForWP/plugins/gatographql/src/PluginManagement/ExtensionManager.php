@@ -26,6 +26,16 @@ use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
 use function plugin_basename;
+use function sprintf;
+use function __;
+use function get_class;
+use function array_merge;
+use function dirname;
+use function in_array;
+use function add_action;
+use function printf;
+use function array_map;
+use function ksort;
 
 class ExtensionManager extends AbstractPluginManager
 {
@@ -79,7 +89,7 @@ class ExtensionManager extends AbstractPluginManager
         if (!isset($this->extensionClassInstances[$extensionClass])) {
             throw new ExtensionNotRegisteredException(
                 sprintf(
-                    \__('The extension with class \'%s\' has not been registered yet', 'gatographql'),
+                    __('The extension with class \'%s\' has not been registered yet', 'gatographql'),
                     $extensionClass
                 )
             );
@@ -459,7 +469,7 @@ class ExtensionManager extends AbstractPluginManager
         string $extensionName,
         ?string $messagePlaceholderCode = null,
     ): void {
-        \add_action('admin_notices', function () use ($extensionName, $messagePlaceholderCode) {
+        add_action('admin_notices', function () use ($extensionName, $messagePlaceholderCode) {
             /**
              * If "admin_notices" is invoked before the plugin is initialized
              * (eg: when activating WooCommerce for first time, so it goes to

@@ -10,6 +10,12 @@ use PoPWPSchema\SchemaCommons\StaticHelpers\WordPressStaticHelpers;
 
 use function get_file_data;
 use function wp_get_theme;
+use function sprintf;
+use function dirname;
+use function trim;
+use function strpos;
+use function substr;
+use function strlen;
 
 class PluginStaticHelpers
 {

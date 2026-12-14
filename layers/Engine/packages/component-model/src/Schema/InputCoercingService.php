@@ -19,6 +19,14 @@ use PoP\Root\App;
 use PoP\Root\Services\AbstractBasicService;
 use stdClass;
 
+use function is_array;
+use function json_encode;
+use function array_filter;
+use function array_map;
+use function is_object;
+use function array_merge;
+use function array_unique;
+
 class InputCoercingService extends AbstractBasicService implements InputCoercingServiceInterface
 {
     private ?OutputServiceInterface $outputService = null;

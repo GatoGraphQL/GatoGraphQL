@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoPAPI\API\PersistedQueries;
 
+use function preg_replace;
+use function trim;
+
 class PersistedQueryUtils
 {
     /**

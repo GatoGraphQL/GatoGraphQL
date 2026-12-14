@@ -23,6 +23,9 @@ use PoPWPSchema\SchemaCommons\Constants\Relation;
 use PoPWPSchema\SchemaCommons\TypeResolvers\EnumType\RelationEnumTypeResolver;
 use stdClass;
 
+use function property_exists;
+use function sprintf;
+
 abstract class AbstractMetaQueryInputObjectTypeResolver extends AbstractQueryableInputObjectTypeResolver
 {
     private ?MetaQueryValueTypeEnumTypeResolver $metaQueryValueTypesEnumTypeResolver = null;

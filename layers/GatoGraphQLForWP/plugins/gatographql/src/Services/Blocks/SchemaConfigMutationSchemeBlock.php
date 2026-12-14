@@ -10,6 +10,9 @@ use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 use GraphQLByPoP\GraphQLServer\Configuration\MutationSchemes;
 
+use function __;
+use function sprintf;
+
 class SchemaConfigMutationSchemeBlock extends AbstractSchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -43,15 +46,15 @@ class SchemaConfigMutationSchemeBlock extends AbstractSchemaConfigBlock
         $blockContentPlaceholder = '<p><strong>%s</strong></p><p>%s</p>';
 
         $mutationSchemeLabels = [
-            MutationSchemes::STANDARD => \__('❌ Do not enable nested mutations', 'gatographql'),
-            MutationSchemes::NESTED_WITH_REDUNDANT_ROOT_FIELDS => \__('✅ Nested mutations enabled, keeping all mutation fields in the Root type', 'gatographql'),
-            MutationSchemes::NESTED_WITHOUT_REDUNDANT_ROOT_FIELDS => \__('✳️ Nested mutations enabled, removing the redundant mutation fields from the Root type', 'gatographql'),
+            MutationSchemes::STANDARD => __('❌ Do not enable nested mutations', 'gatographql'),
+            MutationSchemes::NESTED_WITH_REDUNDANT_ROOT_FIELDS => __('✅ Nested mutations enabled, keeping all mutation fields in the Root type', 'gatographql'),
+            MutationSchemes::NESTED_WITHOUT_REDUNDANT_ROOT_FIELDS => __('✳️ Nested mutations enabled, removing the redundant mutation fields from the Root type', 'gatographql'),
         ];
         /** @var ModuleConfiguration */
         $moduleConfiguration = App::getModule(Module::class)->getConfiguration();
         $blockContent = sprintf(
             $blockContentPlaceholder,
-            \__('Mutation Scheme', 'gatographql'),
+            __('Mutation Scheme', 'gatographql'),
             $mutationSchemeLabels[$attributes[self::ATTRIBUTE_NAME_MUTATION_SCHEME] ?? ''] ?? $moduleConfiguration->getSettingsValueLabel()
         );
 
@@ -60,7 +63,7 @@ class SchemaConfigMutationSchemeBlock extends AbstractSchemaConfigBlock
             $blockContentPlaceholder,
             $className . ' ' . $this->getAlignClassName(),
             $className . '__title',
-            \__('Mutation Scheme', 'gatographql'),
+            __('Mutation Scheme', 'gatographql'),
             $blockContent
         );
     }

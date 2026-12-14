@@ -6,6 +6,10 @@ namespace PHPUnitForGatoGraphQL\WPFakerSchema\Seed;
 
 use Brain\Faker\Providers;
 
+use function array_slice;
+use function array_filter;
+use function array_unique;
+
 class FakerWordPressDataSeeder
 {
     /**

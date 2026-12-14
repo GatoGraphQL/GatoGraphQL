@@ -19,6 +19,8 @@ use PoP\Root\Exception\AbstractException;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoPCMSSchema\UserStateMutations\Constants\HookNames;
 
+use function str_contains;
+
 class LoginUserByCredentialsMutationResolver extends AbstractMutationResolver
 {
     private ?UserTypeAPIInterface $userTypeAPI = null;

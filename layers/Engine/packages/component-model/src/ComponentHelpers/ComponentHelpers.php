@@ -9,6 +9,13 @@ use PoP\Definitions\DefinitionManagerInterface;
 use PoP\Root\Services\AbstractBasicService;
 use WeakMap;
 
+use function serialize;
+use function explode;
+use function count;
+use function unserialize;
+use function substr;
+use function strlen;
+
 class ComponentHelpers extends AbstractBasicService implements ComponentHelpersInterface
 {
     public final const SEPARATOR_PROCESSORCOMPONENTFULLNAME = "::";

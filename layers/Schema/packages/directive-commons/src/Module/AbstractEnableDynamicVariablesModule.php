@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PoPSchema\DirectiveCommons\Module;
 
 use PoP\Root\Module\AbstractModule;
+use PoP\GraphQLParser\Module;
+use PoP\GraphQLParser\Environment;
 
 abstract class AbstractEnableDynamicVariablesModule extends AbstractModule
 {
@@ -17,6 +19,6 @@ abstract class AbstractEnableDynamicVariablesModule extends AbstractModule
         array &$moduleClassConfiguration
     ): void {
         parent::customizeModuleClassConfiguration($moduleClassConfiguration);
-        $moduleClassConfiguration[\PoP\GraphQLParser\Module::class][\PoP\GraphQLParser\Environment::ENABLE_DYNAMIC_VARIABLES] = true;
+        $moduleClassConfiguration[Module::class][Environment::ENABLE_DYNAMIC_VARIABLES] = true;
     }
 }

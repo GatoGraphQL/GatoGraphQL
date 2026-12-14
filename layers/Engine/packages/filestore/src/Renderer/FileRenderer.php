@@ -8,6 +8,12 @@ use PoP\FileStore\File\AbstractAccessibleRenderableFile;
 use PoP\FileStore\File\AbstractRenderableFileFragment;
 use PoP\FileStore\Store\FileStoreInterface;
 
+use function array_map;
+use function implode;
+use function file_get_contents;
+use function json_encode;
+use function str_replace;
+
 class FileRenderer implements FileRendererInterface
 {
     public function __construct(

@@ -14,6 +14,8 @@ use PoPAPI\GraphQLAPI\DataStructureFormatters\GraphQLDataStructureFormatter;
 use PoP\ComponentModel\Module as ComponentModelModule;
 use PoP\ComponentModel\ModuleConfiguration as ComponentModelModuleConfiguration;
 
+use function in_array;
+
 /**
  * If the single endpoint is disabled, or if pointing to a different URL
  * than the single endpoint (eg: /posts/) and the datastructure param

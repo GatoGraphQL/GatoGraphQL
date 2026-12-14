@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Services\Helpers;
 
+use function __;
+use function sprintf;
+
 class RenderingHelpers
 {
     /**
@@ -11,7 +14,7 @@ class RenderingHelpers
      */
     public function getUnauthorizedAccessMessage(): string
     {
-        return \__('You are not authorized to see this content', 'gatographql');
+        return __('You are not authorized to see this content', 'gatographql');
     }
 
     /**

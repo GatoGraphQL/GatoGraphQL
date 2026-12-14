@@ -8,6 +8,9 @@ use PoP\Root\App;
 use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\GraphQLEndpointCustomPostTypeInterface;
 
+use function is_singular;
+use function post_password_required;
+
 abstract class AbstractCPTEndpointExecuter extends AbstractEndpointExecuter
 {
     /**
@@ -21,7 +24,7 @@ abstract class AbstractCPTEndpointExecuter extends AbstractEndpointExecuter
 
         // Check we're loading the corresponding CPT
         $customPostType = $this->getCustomPostType();
-        if (!\is_singular($customPostType->getCustomPostType())) {
+        if (!is_singular($customPostType->getCustomPostType())) {
             return false;
         }
 
@@ -32,7 +35,7 @@ abstract class AbstractCPTEndpointExecuter extends AbstractEndpointExecuter
         }
 
         // Check it is not password protected
-        if (\post_password_required($post)) {
+        if (post_password_required($post)) {
             return false;
         }
 

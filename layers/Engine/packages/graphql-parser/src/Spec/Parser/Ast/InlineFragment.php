@@ -6,6 +6,9 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function sprintf;
+use function implode;
+
 class InlineFragment extends AbstractAst implements FragmentBondInterface, WithDirectivesInterface, WithFieldsOrFragmentBondsInterface
 {
     use WithDirectivesTrait;

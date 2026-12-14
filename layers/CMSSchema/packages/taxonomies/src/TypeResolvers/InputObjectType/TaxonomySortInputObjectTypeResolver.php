@@ -9,6 +9,8 @@ use PoPCMSSchema\Taxonomies\Constants\TaxonomyOrderBy;
 use PoPCMSSchema\Taxonomies\TypeResolvers\EnumType\TaxonomyOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class TaxonomySortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?TaxonomyOrderByEnumTypeResolver $taxonomySortByEnumTypeResolver = null;

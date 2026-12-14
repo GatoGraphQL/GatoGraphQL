@@ -19,6 +19,10 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\GraphQLParser\Spec\Parser\RuntimeLocation;
 use SplObjectStorage;
 
+use function array_key_first;
+use function count;
+use function spl_object_id;
+
 final class ResolveValueAndMergeFieldDirectiveResolver extends AbstractGlobalFieldDirectiveResolver
 {
     private ?TypeSerializationServiceInterface $typeSerializationService = null;

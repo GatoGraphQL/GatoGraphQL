@@ -14,6 +14,9 @@ use PoP\GraphQLParser\Spec\Parser\Ast\LeafField;
 use PoP\GraphQLParser\Spec\Parser\Ast\RelationalField;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_merge;
+use function get_class;
+
 class ASTHelperService extends AbstractBasicService implements ASTHelperServiceInterface
 {
     private ?ASTNodeDuplicatorServiceInterface $astNodeDuplicatorService = null;

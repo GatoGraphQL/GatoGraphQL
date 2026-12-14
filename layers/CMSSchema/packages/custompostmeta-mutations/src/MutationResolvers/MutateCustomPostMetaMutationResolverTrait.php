@@ -8,6 +8,8 @@ use PoPCMSSchema\MetaMutations\MutationResolvers\MutateEntityMetaMutationResolve
 use PoPCMSSchema\Meta\TypeAPIs\MetaTypeAPIInterface;
 use PoPCMSSchema\CustomPostMeta\TypeAPIs\CustomPostMetaTypeAPIInterface;
 
+use function in_array;
+
 trait MutateCustomPostMetaMutationResolverTrait
 {
     use MutateEntityMetaMutationResolverTrait;

@@ -7,6 +7,10 @@ namespace PoP\ComponentModel\Response;
 use PoP\Root\Services\AbstractBasicService;
 use stdClass;
 
+use function mb_strimwidth;
+use function str_replace;
+use function json_encode;
+
 class OutputService extends AbstractBasicService implements OutputServiceInterface
 {
     /**

@@ -11,6 +11,8 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\Utils\VersionUtils;
 use Symplify\MonorepoBuilder\Release\Contract\ReleaseWorker\ReleaseWorkerInterface;
 use Symplify\MonorepoBuilder\Utils\VersionUtils as UpstreamVersionUtils;
 
+use function dirname;
+
 abstract class AbstractConvertStableTagVersionInPluginReadmeFileReleaseWorker implements ReleaseWorkerInterface
 {
     /** @var string[]|null */

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoPSchema\ExtendedSchemaCommons\TypeResolvers\ScalarType;
 
+use function is_string;
+use function is_int;
+
 class IDValueJSONObjectScalarTypeResolver extends AbstractScalarValueJSONObjectScalarTypeResolver
 {
     public function getTypeName(): string

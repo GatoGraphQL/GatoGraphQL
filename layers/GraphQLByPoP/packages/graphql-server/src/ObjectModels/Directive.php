@@ -6,6 +6,8 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoP\ComponentModel\Schema\SchemaDefinition;
 
+use function array_merge;
+
 class Directive extends AbstractSchemaDefinitionReferenceObject
 {
     use HasArgsSchemaDefinitionReferenceTrait;

@@ -7,6 +7,9 @@ namespace PoPCMSSchema\SchemaCommons\Overrides\TypeResolvers;
 use PoP\ComponentModel\RelationalTypeDataLoaders\RelationalTypeDataLoaderInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 
+use function array_filter;
+use function array_diff;
+
 trait SingleCallUnionTypeResolverTrait
 {
     /**

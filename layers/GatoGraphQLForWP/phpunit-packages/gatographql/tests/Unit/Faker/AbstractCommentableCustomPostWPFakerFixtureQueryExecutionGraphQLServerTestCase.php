@@ -7,6 +7,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 use GraphQLByPoP\GraphQLServer\Unit\EnabledDisabledFixtureQueryExecutionGraphQLServerTestCaseTrait;
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Pages\Module;
 
 abstract class AbstractCommentableCustomPostWPFakerFixtureQueryExecutionGraphQLServerTestCase extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +26,7 @@ abstract class AbstractCommentableCustomPostWPFakerFixtureQueryExecutionGraphQLS
         $graphQLServerModuleClasses =  [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Pages\Module::class,
+                Module::class,
                 \PoPWPSchema\Posts\Module::class,
             ],
         ];

@@ -34,6 +34,16 @@ use PoPAPI\API\ObjectModels\SchemaDefinition\UnionTypeSchemaDefinitionProvider;
 use PoPAPI\API\PersistedQueries\PersistedFragmentManagerInterface;
 use PoPAPI\API\PersistedQueries\PersistedQueryManagerInterface;
 
+use function hash;
+use function json_encode;
+use function array_pop;
+use function array_keys;
+use function ksort;
+use function in_array;
+use function array_merge;
+use function sprintf;
+use function get_class;
+
 class SchemaDefinitionService extends UpstreamSchemaDefinitionService implements SchemaDefinitionServiceInterface
 {
     /**

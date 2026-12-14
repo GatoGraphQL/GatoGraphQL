@@ -7,6 +7,8 @@ namespace PoP\ComponentModel\RelationalTypeDataLoaders\UnionType;
 use PoP\ComponentModel\RelationalTypeDataLoaders\AbstractRelationalTypeDataLoader;
 use PoP\ComponentModel\TypeResolvers\UnionType\UnionTypeResolverInterface;
 
+use function array_merge;
+
 abstract class AbstractUnionTypeDataLoader extends AbstractRelationalTypeDataLoader
 {
     abstract protected function getUnionTypeResolver(): UnionTypeResolverInterface;

@@ -16,6 +16,17 @@ use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use WP_CLI;
 
 use function __;
+use function explode;
+use function trim;
+use function in_array;
+use function strtolower;
+use function json_decode;
+use function json_last_error;
+use function sprintf;
+use function call_user_func;
+use function array_filter;
+use function array_map;
+use function array_keys;
 
 abstract class AbstractWPCLICommand
 {

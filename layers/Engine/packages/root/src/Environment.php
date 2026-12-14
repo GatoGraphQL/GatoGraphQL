@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace PoP\Root;
 
+use function getenv;
+use function strtolower;
+use function in_array;
+
 class Environment
 {
     public final const CACHE_CONTAINER_CONFIGURATION = 'CACHE_CONTAINER_CONFIGURATION';

@@ -13,6 +13,11 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoPSchema\SchemaCommons\FeedbackItemProviders\InputValueCoercionErrorFeedbackItemProvider;
 use stdClass;
 
+use function in_array;
+use function implode;
+use function sort;
+use function sprintf;
+
 /**
  * This type is similar to Enum in that only values from a fixed-set
  * can be provided, but it is validated as a String.

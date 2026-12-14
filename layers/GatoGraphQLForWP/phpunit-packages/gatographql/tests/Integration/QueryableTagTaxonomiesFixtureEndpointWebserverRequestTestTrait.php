@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
+use function str_ends_with;
+use function sort;
+
 trait QueryableTagTaxonomiesFixtureEndpointWebserverRequestTestTrait
 {
     protected static function getFixtureFolder(): string

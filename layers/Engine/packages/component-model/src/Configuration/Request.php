@@ -7,6 +7,8 @@ namespace PoP\ComponentModel\Configuration;
 use PoP\ComponentModel\Constants\Params;
 use PoP\Root\App;
 
+use function is_array;
+
 class Request
 {
     /**

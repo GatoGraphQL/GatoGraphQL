@@ -11,6 +11,12 @@ use function get_user_by;
 use function wp_roles;
 use function get_role;
 use function user_can;
+use function array_keys;
+use function array_merge;
+use function array_values;
+use function array_unique;
+use function sort;
+use function is_object;
 
 class UserRoleTypeAPI extends AbstractUserRoleTypeAPI
 {

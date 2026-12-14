@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\Constants\BlockAttributeValues;
 
+use function __;
+
 /**
  * Query Execution (endpoint and persisted query) Options block
  */
@@ -17,9 +19,9 @@ trait OptionsBlockTrait
     protected function getBooleanLabel(bool $value): string
     {
         if ($value) {
-            return \__('✅ Yes', 'gatographql');
+            return __('✅ Yes', 'gatographql');
         }
-        return \__('❌ No', 'gatographql');
+        return __('❌ No', 'gatographql');
     }
 
     /**
@@ -28,8 +30,8 @@ trait OptionsBlockTrait
     protected function getEnabledDisabledLabels(): array
     {
         return [
-            BlockAttributeValues::ENABLED => \__('✅ Yes', 'gatographql'),
-            BlockAttributeValues::DISABLED => \__('❌ No', 'gatographql'),
+            BlockAttributeValues::ENABLED => __('✅ Yes', 'gatographql'),
+            BlockAttributeValues::DISABLED => __('❌ No', 'gatographql'),
         ];
     }
 }

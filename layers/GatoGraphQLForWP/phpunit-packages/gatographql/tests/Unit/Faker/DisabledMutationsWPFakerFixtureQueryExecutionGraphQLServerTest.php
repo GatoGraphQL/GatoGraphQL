@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Posts\Module;
+use PoP\ComponentModel\Environment;
 
 class DisabledMutationsWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +27,7 @@ class DisabledMutationsWPFakerFixtureQueryExecutionGraphQLServerTest extends Abs
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Posts\Module::class,
+                Module::class,
                 \PoPCMSSchema\PostMutations\Module::class,
             ]
         ];
@@ -40,7 +42,7 @@ class DisabledMutationsWPFakerFixtureQueryExecutionGraphQLServerTest extends Abs
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
                 \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::ENABLE_MUTATIONS => false,
+                    Environment::ENABLE_MUTATIONS => false,
                 ],
             ]
         ];

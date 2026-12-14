@@ -10,6 +10,8 @@ use PoP\Root\App;
 use PoPAPI\APIClients\ClientTrait;
 use PoPAPI\APIEndpointsForWP\EndpointHandlers\AbstractEndpointHandler;
 
+use function add_action;
+
 abstract class AbstractClient extends AbstractEndpointHandler
 {
     use ClientTrait, WPClientTrait {
@@ -56,7 +58,7 @@ abstract class AbstractClient extends AbstractEndpointHandler
          *
          * @see https://github.com/GatoGraphQL/GatoGraphQL/issues/710
          */
-        \add_action(
+        add_action(
             'init',
             function (): void {
                 if ($this->isClientDisabled()) {

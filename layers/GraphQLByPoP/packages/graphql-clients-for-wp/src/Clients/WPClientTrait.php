@@ -11,6 +11,7 @@ use GraphQLByPoP\GraphQLEndpointForWP\ModuleConfiguration as GraphQLEndpointForW
 use PoP\Root\App;
 
 use function get_site_url;
+use function dirname;
 
 trait WPClientTrait
 {

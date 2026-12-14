@@ -8,6 +8,9 @@ use PoP\ComponentModel\Engine\EngineIterationFieldSet;
 use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\Directive;
 
+use function array_merge;
+use function count;
+
 class ObjectResolutionFeedbackStore
 {
     /** @var ObjectResolutionFeedbackInterface[] */

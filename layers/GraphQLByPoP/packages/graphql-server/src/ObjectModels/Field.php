@@ -6,6 +6,8 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoPAPI\API\Schema\SchemaDefinition;
 
+use function array_merge;
+
 class Field extends AbstractSchemaDefinitionReferenceObject
 {
     use HasTypeSchemaDefinitionReferenceTrait;

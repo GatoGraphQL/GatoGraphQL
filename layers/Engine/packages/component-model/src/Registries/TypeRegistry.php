@@ -12,6 +12,9 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\ScalarTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\TypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\UnionType\UnionTypeResolverInterface;
 
+use function array_values;
+use function array_filter;
+
 class TypeRegistry implements TypeRegistryInterface
 {
     /**

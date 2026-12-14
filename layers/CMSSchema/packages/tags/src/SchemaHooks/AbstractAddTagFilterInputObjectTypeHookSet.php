@@ -11,6 +11,9 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function is_a;
+use function array_merge;
+
 abstract class AbstractAddTagFilterInputObjectTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

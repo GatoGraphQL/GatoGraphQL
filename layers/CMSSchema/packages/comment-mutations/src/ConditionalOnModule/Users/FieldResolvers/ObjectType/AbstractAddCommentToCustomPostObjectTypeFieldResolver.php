@@ -10,6 +10,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoPCMSSchema\CommentMutations\FieldResolvers\ObjectType\AbstractAddCommentToCustomPostObjectTypeFieldResolver as UpstreamAbstractAddCommentToCustomPostObjectTypeFieldResolver;
 use PoPCMSSchema\Users\TypeAPIs\UserTypeAPIInterface;
 
+use function in_array;
+
 /**
  * This class is placed under ConditionalOnModule/Users/ but there's
  * no need really, as Users will already exist for Mutations packages.

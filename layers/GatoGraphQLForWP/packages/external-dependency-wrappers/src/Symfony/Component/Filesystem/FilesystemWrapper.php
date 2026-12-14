@@ -9,6 +9,10 @@ use GatoGraphQL\ExternalDependencyWrappers\Symfony\Component\Exception\IOExcepti
 use PoP\ComponentModel\Misc\GeneralUtils;
 use Symfony\Component\Filesystem\Filesystem;
 
+use function is_string;
+use function implode;
+use function sprintf;
+
 /**
  * Wrapper for Symfony\Component\Filesystem\Filesystem
  */
@@ -40,7 +44,7 @@ class FilesystemWrapper
             }
             // Throw own exception
             throw new IOException(
-                \sprintf(
+                sprintf(
                     'Could not remove file(s) or folder(s): %s',
                     $fileItems
                 ),

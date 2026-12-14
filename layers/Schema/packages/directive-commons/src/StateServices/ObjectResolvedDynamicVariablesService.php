@@ -23,6 +23,9 @@ use PoP\Root\Services\AbstractBasicService;
 use PoPSchema\DirectiveCommons\FeedbackItemProviders\FeedbackItemProvider;
 use SplObjectStorage;
 
+use function count;
+use function array_key_exists;
+
 class ObjectResolvedDynamicVariablesService extends AbstractBasicService implements ObjectResolvedDynamicVariablesServiceInterface
 {
     private ?TypeSerializationServiceInterface $typeSerializationService = null;

@@ -8,6 +8,10 @@ use PoPCMSSchema\Media\TypeResolvers\EnumType\MediaItemOrderByEnumTypeResolver a
 use PoPWPSchema\CustomPosts\Constants\CustomPostOrderBy;
 use PoPWPSchema\CustomPosts\Overrides\TypeResolvers\EnumType\CustomPostOrderByEnumTypeResolverTrait;
 
+use function array_search;
+use function array_splice;
+use function array_merge;
+
 /**
  * Use the additional elements added to CustomPost to also add to the MediaItem,
  * since, in WordPress, a media item is a custom post

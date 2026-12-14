@@ -6,6 +6,7 @@ namespace GatoGraphQLStandalone\GatoGraphQL\PluginSkeleton;
 
 use GatoGraphQL\GatoGraphQL\Module;
 use PoP\Root\Module\ModuleInterface;
+use PoPCMSSchema\CustomPosts\Environment;
 
 /**
  * This class is not used by Gato GraphQL.
@@ -47,7 +48,7 @@ abstract class AbstractStandalonePluginModule extends Module
         parent::customizeModuleClassConfiguration($moduleClassConfiguration);
 
         if ($this->allowQueryingPrivateCPTs()) {
-            $moduleClassConfiguration[\PoPCMSSchema\CustomPosts\Module::class][\PoPCMSSchema\CustomPosts\Environment::ALLOW_QUERYING_PRIVATE_CPTS] = true;
+            $moduleClassConfiguration[\PoPCMSSchema\CustomPosts\Module::class][Environment::ALLOW_QUERYING_PRIVATE_CPTS] = true;
         }
     }
 

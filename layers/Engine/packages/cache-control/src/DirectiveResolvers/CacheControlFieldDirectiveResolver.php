@@ -18,6 +18,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\App;
 use SplObjectStorage;
 
+use function array_filter;
+
 final class CacheControlFieldDirectiveResolver extends AbstractCacheControlFieldDirectiveResolver implements MandatoryFieldDirectiveServiceTagInterface
 {
     /**

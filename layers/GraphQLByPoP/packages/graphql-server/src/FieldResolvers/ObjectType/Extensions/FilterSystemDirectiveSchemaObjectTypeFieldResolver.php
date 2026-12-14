@@ -19,6 +19,12 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function array_filter;
+use function in_array;
+use function array_map;
+use function array_values;
+use function array_intersect;
+
 class FilterSystemDirectiveSchemaObjectTypeFieldResolver extends SchemaObjectTypeFieldResolver
 {
     private ?DirectiveKindEnumTypeResolver $directiveKindEnumTypeResolver = null;

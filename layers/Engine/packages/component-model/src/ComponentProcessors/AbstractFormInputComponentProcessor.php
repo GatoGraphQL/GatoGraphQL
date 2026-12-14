@@ -8,6 +8,8 @@ use PoP\ComponentModel\Component\Component;
 use PoP\ComponentModel\FormInputs\FormInput;
 use PoP\ComponentModel\FormInputs\FormMultipleInput;
 
+use function is_null;
+
 abstract class AbstractFormInputComponentProcessor extends AbstractQueryDataComponentProcessor implements FormInputComponentProcessorInterface
 {
     /**

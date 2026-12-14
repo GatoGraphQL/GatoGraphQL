@@ -6,6 +6,10 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoPAPI\API\Schema\SchemaDefinition;
 
+use function array_keys;
+use function array_merge;
+use function array_map;
+
 trait HasArgsSchemaDefinitionReferenceTrait
 {
     /**

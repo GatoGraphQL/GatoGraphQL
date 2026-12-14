@@ -4,6 +4,22 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\Misc;
 
+use function rand;
+use function strlen;
+use function time;
+use function is_array;
+use function array_reduce;
+use function array_merge;
+use function parse_url;
+use function parse_str;
+use function http_build_query;
+use function array_filter;
+use function in_array;
+use function rtrim;
+use function substr;
+use function array_push;
+use function strpos;
+
 class GeneralUtils
 {
     /**

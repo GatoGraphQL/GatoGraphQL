@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 
+use function is_array;
+use function array_merge;
+
 /**
  * Execute the operations with a user other than the "admin",
  * while the set-up and tear-down are still done by the "admin"

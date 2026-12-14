@@ -33,6 +33,10 @@ use function strlen;
 use function substr;
 use function trim;
 use function wp_strip_all_tags;
+use function __;
+use function implode;
+use function array_values;
+use function array_unique;
 
 class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityModuleResolver
 {
@@ -128,9 +132,9 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
     public function getName(string $module): string
     {
         return match ($module) {
-            self::ACTIVATE_EXTENSIONS => \__('Activate Plugins and Extensions', 'gatographql'),
-            self::RESET_SETTINGS => \__('Reset Settings', 'gatographql'),
-            self::UNINSTALL => \__('Uninstall', 'gatographql'),
+            self::ACTIVATE_EXTENSIONS => __('Activate Plugins and Extensions', 'gatographql'),
+            self::RESET_SETTINGS => __('Reset Settings', 'gatographql'),
+            self::UNINSTALL => __('Uninstall', 'gatographql'),
             default => $module,
         };
     }
@@ -139,11 +143,11 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
     {
         return match ($module) {
             self::ACTIVATE_EXTENSIONS => sprintf(
-                \__('Activate Plugins and Extensions from the %s', 'gatographql'),
+                __('Activate Plugins and Extensions from the %s', 'gatographql'),
                 $this->getGatoGraphQLShopName()
             ),
-            self::RESET_SETTINGS => \__('Restore the Gato GraphQL Settings to default values', 'gatographql'),
-            self::UNINSTALL => \__('Choose what happens to the data stored by the plugin when the plugin is deleted', 'gatographql'),
+            self::RESET_SETTINGS => __('Restore the Gato GraphQL Settings to default values', 'gatographql'),
+            self::UNINSTALL => __('Choose what happens to the data stored by the plugin when the plugin is deleted', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -197,15 +201,15 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                     ),
                     Properties::TITLE => $activateExtensionLicensesTitle,
                     Properties::DESCRIPTION => sprintf(
-                        \__('Enter each license key from the %s, then activate it.', 'gatographql'),
+                        __('Enter each license key from the %s, then activate it.', 'gatographql'),
                         $this->getGatoGraphQLShopName()
                     ),
                     Properties::HELP => sprintf(
                         '<p>%s</p><ul><li>%s</li><li>%s</li></ul><p>%s</p>',
-                        \__('The button beside each license acts on that license only:', 'gatographql'),
-                        \__('<strong>Activate</strong> activates the key you entered, or the new key that replaces the previous one.', 'gatographql'),
-                        \__('<strong>Validate</strong> checks the status of an active license, and <strong>Deactivate</strong> frees its site and removes its key (also when you clear the key).', 'gatographql'),
-                        \__('The button below the licenses does all of it at once: it activates every key you entered, and deactivates every license whose key you cleared.', 'gatographql'),
+                        __('The button beside each license acts on that license only:', 'gatographql'),
+                        __('<strong>Activate</strong> activates the key you entered, or the new key that replaces the previous one.', 'gatographql'),
+                        __('<strong>Validate</strong> checks the status of an active license, and <strong>Deactivate</strong> frees its site and removes its key (also when you clear the key).', 'gatographql'),
+                        __('The button below the licenses does all of it at once: it activates every key you entered, and deactivates every license whose key you cleared.', 'gatographql'),
                     ),
                     Properties::TYPE => Properties::TYPE_PROPERTY_ARRAY,
                     Properties::KEY_LABELS => $commercialExtensionSlugProductNames,
@@ -231,21 +235,21 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                 $activateExtensionsButtonsHTML = '';
                 if (function_exists('get_submit_button')) {
                     $activateExtensionsButtonsHTML = get_submit_button(
-                        \__('Apply license changes', 'gatographql'),
+                        __('Apply license changes', 'gatographql'),
                         'secondary',
                         $activateButtonName,
                         false,
                         [
                             'data-entry-batch' => '',
-                            'data-label-none' => \__('Activate licenses', 'gatographql'),
-                            'data-label-changed-one' => \__('Activate 1 license', 'gatographql'),
+                            'data-label-none' => __('Activate licenses', 'gatographql'),
+                            'data-label-changed-one' => __('Activate 1 license', 'gatographql'),
                             /* translators: %s: number of licenses */
-                            'data-label-changed-many' => \__('Activate %s licenses', 'gatographql'),
-                            'data-label-cleared-one' => \__('Deactivate 1 license', 'gatographql'),
+                            'data-label-changed-many' => __('Activate %s licenses', 'gatographql'),
+                            'data-label-cleared-one' => __('Deactivate 1 license', 'gatographql'),
                             /* translators: %s: number of licenses */
-                            'data-label-cleared-many' => \__('Deactivate %s licenses', 'gatographql'),
+                            'data-label-cleared-many' => __('Deactivate %s licenses', 'gatographql'),
                             /* translators: %s: number of licenses */
-                            'data-label-mixed' => \__('Apply %s license changes', 'gatographql'),
+                            'data-label-mixed' => __('Apply %s license changes', 'gatographql'),
                         ]
                     );
                 }
@@ -265,7 +269,7 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                     ),
                     Properties::TITLE => $activateExtensionLicensesTitle,
                     Properties::DESCRIPTION => sprintf(
-                        \__('<em>There are no Bundles or Extensions from the %s installed</em>', 'gatographql'),
+                        __('<em>There are no Bundles or Extensions from the %s installed</em>', 'gatographql'),
                         $this->getGatoGraphQLShopName()
                     ),
                     Properties::TYPE => Properties::TYPE_NULL,
@@ -279,18 +283,18 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                         %1$s
                     </a>
                 ',
-                \__('Show options to reset the Settings', 'gatographql')
+                __('Show options to reset the Settings', 'gatographql')
             );
             $moduleSettings[] = [
                 Properties::NAME => $this->getSettingOptionName(
                     $module,
                     'reset-settings-button'
                 ),
-                Properties::TITLE => \__('Reset the settings', 'gatographql'),
+                Properties::TITLE => __('Reset the settings', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
                     '<p>%s</p><p>%s</p>',
                     sprintf(
-                        \__('Restore every setting under tabs <code>%s</code>, <code>%s</code>, <code>%s</code>, <code>%s</code> and <code>%s</code> to its default value.', 'gatographql'),
+                        __('Restore every setting under tabs <code>%s</code>, <code>%s</code>, <code>%s</code>, <code>%s</code> and <code>%s</code> to its default value.', 'gatographql'),
                         $settingsCategoryRegistry->getSettingsCategoryResolver(SettingsCategoryResolver::ENDPOINT_CONFIGURATION)->getName(SettingsCategoryResolver::ENDPOINT_CONFIGURATION),
                         $settingsCategoryRegistry->getSettingsCategoryResolver(SettingsCategoryResolver::SCHEMA_CONFIGURATION)->getName(SettingsCategoryResolver::SCHEMA_CONFIGURATION),
                         $settingsCategoryRegistry->getSettingsCategoryResolver(SettingsCategoryResolver::SCHEMA_TYPE_CONFIGURATION)->getName(SettingsCategoryResolver::SCHEMA_TYPE_CONFIGURATION),
@@ -309,10 +313,10 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                 ),
                 Properties::DESCRIPTION => sprintf(
                     '<p>%s</p><br/><table class="wp-list-table widefat striped"><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody><tr>%s</tr></tbody></table>',
-                    \__('You can reset to restrictive or non-restrictive defaults:', 'gatographql'),
-                    \__('Feature', 'gatographql'),
-                    \__('Non-restrictive', 'gatographql'),
-                    \__('Restrictive', 'gatographql'),
+                    __('You can reset to restrictive or non-restrictive defaults:', 'gatographql'),
+                    __('Feature', 'gatographql'),
+                    __('Non-restrictive', 'gatographql'),
+                    __('Restrictive', 'gatographql'),
                     implode(
                         '</tr><tr>',
                         [
@@ -327,49 +331,49 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('“Sensitive” data fields', 'gatographql'),
-                                    \__('In the schema', 'gatographql'),
-                                    \__('Not in the schema', 'gatographql'),
+                                    __('“Sensitive” data fields', 'gatographql'),
+                                    __('In the schema', 'gatographql'),
+                                    __('Not in the schema', 'gatographql'),
                                 ]
                             ) . '</td>',
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('Settings from <code>wp_options</code>', 'gatographql'),
-                                    \__('Non-admins can query no options', 'gatographql'),
-                                    \__('Non-admins can query a few predefined options', 'gatographql'),
+                                    __('Settings from <code>wp_options</code>', 'gatographql'),
+                                    __('Non-admins can query no options', 'gatographql'),
+                                    __('Non-admins can query a few predefined options', 'gatographql'),
                                 ]
                             ) . '</td>',
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('Meta (posts, users, comments, taxonomies)', 'gatographql'),
-                                    \__('Queries can read every key', 'gatographql'),
-                                    \__('Queries can read no keys', 'gatographql'),
+                                    __('Meta (posts, users, comments, taxonomies)', 'gatographql'),
+                                    __('Queries can read every key', 'gatographql'),
+                                    __('Queries can read no keys', 'gatographql'),
                                 ]
                             ) . '</td>',
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('Max limit to query entities (posts, users, etc)', 'gatographql'),
-                                    \__('Unlimited', 'gatographql'),
-                                    \__('Limited', 'gatographql'),
+                                    __('Max limit to query entities (posts, users, etc)', 'gatographql'),
+                                    __('Unlimited', 'gatographql'),
+                                    __('Limited', 'gatographql'),
                                 ]
                             ) . '</td>',
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('Environment variables (extension)', 'gatographql'),
-                                    \__('Queries can read every environment variable and PHP constant', 'gatographql'),
-                                    \__('Queries can read no environment variables or PHP constants', 'gatographql'),
+                                    __('Environment variables (extension)', 'gatographql'),
+                                    __('Queries can read every environment variable and PHP constant', 'gatographql'),
+                                    __('Queries can read no environment variables or PHP constants', 'gatographql'),
                                 ]
                             ) . '</td>',
                             '<td>' . implode(
                                 '</td><td>',
                                 [
-                                    \__('HTTP Client requests (extension)', 'gatographql'),
-                                    \__('Queries can request any URL', 'gatographql'),
-                                    \__('Queries can request no URL', 'gatographql'),
+                                    __('HTTP Client requests (extension)', 'gatographql'),
+                                    __('Queries can request any URL', 'gatographql'),
+                                    __('Queries can request no URL', 'gatographql'),
                                 ]
                             ) . '</td>',
                         ]
@@ -388,12 +392,12 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                 ),
                 Properties::DESCRIPTION => sprintf(
                     '<p>%s</p>',
-                    \__('The defaults to reset to.', 'gatographql'),
+                    __('The defaults to reset to.', 'gatographql'),
                 ),
                 Properties::TYPE => Properties::TYPE_STRING,
                 Properties::POSSIBLE_VALUES => [
-                    ResetSettingsOptions::RESTRICTIVE => \__('Restrictive defaults', 'gatographql'),
-                    ResetSettingsOptions::NON_RESTRICTIVE => \__('Non-restrictive defaults', 'gatographql'),
+                    ResetSettingsOptions::RESTRICTIVE => __('Restrictive defaults', 'gatographql'),
+                    ResetSettingsOptions::NON_RESTRICTIVE => __('Non-restrictive defaults', 'gatographql'),
                 ],
                 Properties::CSS_STYLE => 'display: none;',
             ];
@@ -413,7 +417,7 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
             $confirmResetSettingsButtonsHTML = '';
             if (function_exists('get_submit_button')) {
                 $confirmResetSettingsButtonsHTML = get_submit_button(
-                    \__('Confirm: Reset Settings', 'gatographql'),
+                    __('Confirm: Reset Settings', 'gatographql'),
                     'primary',
                     $resetButtonName,
                     false
@@ -436,22 +440,22 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Delete all plugin data', 'gatographql'),
-                Properties::DESCRIPTION => \__('Deleting the plugin also removes everything it stored on this site.', 'gatographql'),
+                Properties::TITLE => __('Delete all plugin data', 'gatographql'),
+                Properties::DESCRIPTION => __('Deleting the plugin also removes everything it stored on this site.', 'gatographql'),
                 Properties::HELP => sprintf(
                     '%s<ul><li>%s</li></ul>%s',
-                    \__('It removes:', 'gatographql'),
+                    __('It removes:', 'gatographql'),
                     implode(
                         '</li><li>',
                         [
-                            \__('Its settings', 'gatographql'),
-                            \__('The license records of its extensions', 'gatographql'),
-                            \__('The metadata it added to your content and users', 'gatographql'),
-                            \__('Its database tables, and its cache and log files', 'gatographql'),
+                            __('Its settings', 'gatographql'),
+                            __('The license records of its extensions', 'gatographql'),
+                            __('The metadata it added to your content and users', 'gatographql'),
+                            __('Its database tables, and its cache and log files', 'gatographql'),
                         ]
                     ),
                     sprintf(
-                        \__('Removing a license record does not release the license on the marketplace. To use it on another site, first click <strong>Deactivate</strong> beside it under <strong>%s</strong>.', 'gatographql'),
+                        __('Removing a license record does not release the license on the marketplace. To use it on another site, first click <strong>Deactivate</strong> beside it under <strong>%s</strong>.', 'gatographql'),
                         $this->getActivateExtensionLicensesTitle()
                     ),
                 ),
@@ -465,7 +469,7 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Also delete the plugin\'s entries', 'gatographql'),
+                Properties::TITLE => __('Also delete the plugin\'s entries', 'gatographql'),
                 Properties::DESCRIPTION => $this->getDeleteContentOnUninstallDescription(),
                 Properties::TYPE => Properties::TYPE_BOOL,
                 Properties::DEPENDS_ON => [
@@ -491,7 +495,7 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
             $saveUninstallSettingsButtonHTML = '';
             if (function_exists('get_submit_button')) {
                 $saveUninstallSettingsButtonHTML = get_submit_button(
-                    \__('Save Uninstall Settings', 'gatographql'),
+                    __('Save Uninstall Settings', 'gatographql'),
                     'primary',
                     $saveUninstallSettingsButtonName,
                     false
@@ -529,16 +533,16 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
         $customPostTypeNames = array_values(array_unique($customPostTypeNames));
 
         if ($customPostTypeNames === []) {
-            return \__('Also remove the entries you created and edited through the plugin.', 'gatographql');
+            return __('Also remove the entries you created and edited through the plugin.', 'gatographql');
         }
 
         return sprintf(
             '%s%s',
-            \__('Also remove the entries you created and edited through the plugin.', 'gatographql'),
+            __('Also remove the entries you created and edited through the plugin.', 'gatographql'),
             $this->getCollapsible(
                 sprintf(
-                    \__('These entries: %s.', 'gatographql'),
-                    implode(\__(', ', 'gatographql'), $customPostTypeNames)
+                    __('These entries: %s.', 'gatographql'),
+                    implode(__(', ', 'gatographql'), $customPostTypeNames)
                 )
             )
         );
@@ -561,14 +565,14 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
             $activatedLicense = $activatedLicenses[$extensionSlug] ?? null;
             $status = $activatedLicense === null
                 ? [
-                    'label' => \__('Not activated', 'gatographql'),
+                    'label' => __('Not activated', 'gatographql'),
                     'tone' => Properties::KEY_STATUS_TONE_NEUTRAL,
                 ]
                 : $this->getCommercialExtensionLicenseStatus($activatedLicense);
             $operationNotice = $operationNotices[$extensionSlug] ?? null;
             if ($operationNotice !== null && $operationNotice['type'] === 'error') {
                 $status = [
-                    'label' => \__('Error', 'gatographql'),
+                    'label' => __('Error', 'gatographql'),
                     'tone' => Properties::KEY_STATUS_TONE_DANGER,
                 ];
             }
@@ -599,13 +603,13 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
         foreach ($extensionSlugs as $extensionSlug) {
             if (!isset($activatedLicenses[$extensionSlug])) {
                 $actions[$extensionSlug] = [
-                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_ACTIVATE, $extensionSlug) => \__('Activate', 'gatographql'),
+                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_ACTIVATE, $extensionSlug) => __('Activate', 'gatographql'),
                 ];
                 continue;
             }
             $actions[$extensionSlug] = [
-                LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_VALIDATE, $extensionSlug) => \__('Validate', 'gatographql'),
-                LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_DEACTIVATE, $extensionSlug) => \__('Deactivate', 'gatographql'),
+                LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_VALIDATE, $extensionSlug) => __('Validate', 'gatographql'),
+                LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_DEACTIVATE, $extensionSlug) => __('Deactivate', 'gatographql'),
             ];
         }
         return $actions;
@@ -625,10 +629,10 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
         foreach ($extensionSlugs as $extensionSlug) {
             $editActions[$extensionSlug] = [
                 Properties::KEY_EDIT_CHANGED => [
-                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_ACTIVATE, $extensionSlug) => \__('Activate', 'gatographql'),
+                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_ACTIVATE, $extensionSlug) => __('Activate', 'gatographql'),
                 ],
                 Properties::KEY_EDIT_CLEARED => [
-                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_DEACTIVATE, $extensionSlug) => \__('Deactivate', 'gatographql'),
+                    LicenseActionHelpers::getActionValue(LicenseActionHelpers::ACTION_DEACTIVATE, $extensionSlug) => __('Deactivate', 'gatographql'),
                 ],
             ];
         }
@@ -642,24 +646,24 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
     {
         return match ($activatedLicense->status) {
             LicenseStatus::ACTIVE => [
-                'label' => \__('Active', 'gatographql'),
+                'label' => __('Active', 'gatographql'),
                 'tone' => Properties::KEY_STATUS_TONE_SUCCESS,
             ],
             LicenseStatus::EXPIRED => [
-                'label' => \__('Expired', 'gatographql'),
+                'label' => __('Expired', 'gatographql'),
                 'tone' => Properties::KEY_STATUS_TONE_WARNING,
             ],
             LicenseStatus::DISABLED => [
-                'label' => \__('Disabled', 'gatographql'),
+                'label' => __('Disabled', 'gatographql'),
                 'tone' => Properties::KEY_STATUS_TONE_DANGER,
             ],
             LicenseStatus::UNREGISTERED => [
-                'label' => \__('Not activated', 'gatographql'),
+                'label' => __('Not activated', 'gatographql'),
                 'tone' => Properties::KEY_STATUS_TONE_NEUTRAL,
             ],
             LicenseStatus::INACTIVE,
             LicenseStatus::OTHER => [
-                'label' => \__('Inactive', 'gatographql'),
+                'label' => __('Inactive', 'gatographql'),
                 'tone' => Properties::KEY_STATUS_TONE_WARNING,
             ],
         };
@@ -700,11 +704,11 @@ class PluginManagementFunctionalityModuleResolver extends AbstractFunctionalityM
 
     protected function getGatoGraphQLShopName(): string
     {
-        return \__('Gato Plugins Store', 'gatographql');
+        return __('Gato Plugins Store', 'gatographql');
     }
 
     protected function getActivateExtensionLicensesTitle(): string
     {
-        return \__('Activate Licenses', 'gatographql');
+        return __('Activate Licenses', 'gatographql');
     }
 }

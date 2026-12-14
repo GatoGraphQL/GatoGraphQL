@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 
+use function __;
+
 class SchemaConfigExposeSensitiveDataBlock extends AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -27,12 +29,12 @@ class SchemaConfigExposeSensitiveDataBlock extends AbstractDefaultEnableDisableF
 
     protected function getBlockLabel(): string
     {
-        return \__('Add “sensitive” fields to the schema?', 'gatographql');
+        return __('Add “sensitive” fields to the schema?', 'gatographql');
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Expose Sensitive Data in the Schema', 'gatographql');
+        return __('Expose Sensitive Data in the Schema', 'gatographql');
     }
 
     /**

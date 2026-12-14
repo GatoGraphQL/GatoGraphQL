@@ -9,6 +9,8 @@ use PoPCMSSchema\Comments\Constants\CommentOrderBy;
 use PoPCMSSchema\Comments\TypeResolvers\EnumType\CommentOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class CommentSortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?CommentOrderByEnumTypeResolver $customPostSortByEnumTypeResolver = null;

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use PoP\ComponentModel\Module;
+use PoP\ComponentModel\Environment;
 
 abstract class AbstractPropagateNullToNearestNullableParentFixtureQueryExecutionGraphQLServerTestCase extends AbstractEnabledDisabledFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -21,8 +23,8 @@ abstract class AbstractPropagateNullToNearestNullableParentFixtureQueryExecution
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::PROPAGATE_NULL_TO_NEAREST_NULLABLE_PARENT => static::isEnabled(),
+                Module::class => [
+                    Environment::PROPAGATE_NULL_TO_NEAREST_NULLABLE_PARENT => static::isEnabled(),
                 ],
             ]
         ];

@@ -10,6 +10,9 @@ use PoP\Root\Exception\ComponentNotExistsException;
 use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ModuleInterface;
 
+use function dirname;
+use function class_exists;
+
 class Module extends AbstractModule
 {
     protected function requiresSatisfyingModule(): bool

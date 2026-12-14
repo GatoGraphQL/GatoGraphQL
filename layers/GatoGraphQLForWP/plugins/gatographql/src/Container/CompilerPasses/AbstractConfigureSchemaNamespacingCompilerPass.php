@@ -10,6 +10,10 @@ use PoP\Root\Container\ContainerBuilderWrapperInterface;
 use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Module\ModuleInterface;
 
+use function strrpos;
+use function sprintf;
+use function substr;
+
 abstract class AbstractConfigureSchemaNamespacingCompilerPass extends AbstractCompilerPass
 {
     protected function doProcess(ContainerBuilderWrapperInterface $containerBuilderWrapper): void

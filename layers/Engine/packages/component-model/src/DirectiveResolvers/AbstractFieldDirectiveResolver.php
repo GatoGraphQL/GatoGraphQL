@@ -60,6 +60,15 @@ use PoP\Root\FeedbackItemProviders\GenericFeedbackItemProvider;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_values;
+use function array_filter;
+use function array_key_exists;
+use function in_array;
+use function array_diff;
+use function array_keys;
+use function array_map;
+use function array_shift;
+
 /**
  * The GraphQL server resolves only FieldDirectiveResolvers
  * via the directive pipeline.

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\ObjectModels;
 
+use function sprintf;
+
 abstract class AbstractDependedOnWordPressTheme
 {
     public readonly string $url;

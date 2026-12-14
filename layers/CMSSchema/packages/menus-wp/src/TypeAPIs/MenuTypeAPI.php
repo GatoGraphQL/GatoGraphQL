@@ -14,6 +14,12 @@ use WP_Term;
 
 use function esc_sql;
 use function wp_get_nav_menus;
+use function array_map;
+use function apply_filters;
+use function array_filter;
+use function get_nav_menu_locations;
+use function is_array;
+use function implode;
 
 class MenuTypeAPI extends AbstractBasicService implements MenuTypeAPIInterface
 {
@@ -49,7 +55,7 @@ class MenuTypeAPI extends AbstractBasicService implements MenuTypeAPIInterface
                     $menuItem->object ?? '',
                     (int) $menuItem->object_id,
                     $menuItem->menu_item_parent === "0" ? null : (int) $menuItem->menu_item_parent,
-                    \apply_filters('the_title', $menuItem->title, $menuItem->object_id),
+                    apply_filters('the_title', $menuItem->title, $menuItem->object_id),
                     $menuItem->title,
                     $menuItem->attr_title,
                     $menuItem->url,
@@ -79,7 +85,7 @@ class MenuTypeAPI extends AbstractBasicService implements MenuTypeAPIInterface
 
     protected function getMenuObject(string $menuName): ?WP_Term
     {
-        $locations = \get_nav_menu_locations();
+        $locations = get_nav_menu_locations();
         $menuID = $locations[$menuName] ?? null;
         if ($menuID === null) {
             return null;

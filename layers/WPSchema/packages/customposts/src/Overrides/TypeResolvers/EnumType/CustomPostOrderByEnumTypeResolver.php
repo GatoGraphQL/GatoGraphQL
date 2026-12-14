@@ -6,6 +6,8 @@ namespace PoPWPSchema\CustomPosts\Overrides\TypeResolvers\EnumType;
 
 use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\CustomPostOrderByEnumTypeResolver as UpstreamCustomPostOrderByEnumTypeResolver;
 
+use function array_merge;
+
 /**
  * The "order by" parameters are defined here:
  *

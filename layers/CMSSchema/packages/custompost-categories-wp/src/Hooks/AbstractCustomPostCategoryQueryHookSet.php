@@ -8,6 +8,8 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\CustomPostsWP\TypeAPIs\AbstractCustomPostTypeAPI;
 
+use function implode;
+
 abstract class AbstractCustomPostCategoryQueryHookSet extends AbstractHookSet
 {
     protected function init(): void

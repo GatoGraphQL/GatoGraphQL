@@ -19,6 +19,9 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\Engine\TypeResolvers\ScalarType\JSONObjectScalarTypeResolver;
 use WP_Post;
 
+use function date;
+use function strtotime;
+
 class PostObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?DateTimeScalarTypeResolver $dateTimeScalarTypeResolver = null;

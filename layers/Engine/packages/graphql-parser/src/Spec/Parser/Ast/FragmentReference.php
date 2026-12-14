@@ -6,6 +6,10 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function implode;
+use function array_map;
+use function sprintf;
+
 class FragmentReference extends AbstractAst implements FragmentBondInterface, WithDirectivesInterface
 {
     use WithDirectivesTrait;

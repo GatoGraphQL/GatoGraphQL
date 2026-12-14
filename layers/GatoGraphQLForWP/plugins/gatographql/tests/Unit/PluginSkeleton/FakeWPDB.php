@@ -4,6 +4,17 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Unit\PluginSkeleton;
 
+use function addcslashes;
+use function str_replace;
+use function vsprintf;
+use function array_map;
+use function is_string;
+use function addslashes;
+use function str_starts_with;
+use function strlen;
+use function krsort;
+use function reset;
+
 /**
  * The slice of `wpdb` the uninstaller touches. `prepare()` substitutes the
  * placeholders the way `wpdb` does for the values used here, so that the

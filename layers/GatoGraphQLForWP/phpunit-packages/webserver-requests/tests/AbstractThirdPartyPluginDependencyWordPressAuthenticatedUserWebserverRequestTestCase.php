@@ -11,6 +11,11 @@ use PHPUnitForGatoGraphQL\GatoGraphQL\Integration\AbstractApplicationPasswordQue
 use PoP\ComponentModel\Misc\GeneralUtils;
 use RuntimeException;
 
+use function str_ends_with;
+use function explode;
+use function count;
+use function sprintf;
+
 /**
  * Test that enabling/disabling a required 3rd-party plugin works well.
  *

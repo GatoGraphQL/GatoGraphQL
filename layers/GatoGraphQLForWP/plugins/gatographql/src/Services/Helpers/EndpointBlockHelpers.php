@@ -14,6 +14,8 @@ use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
 use PoP\Root\Services\AbstractBasicService;
 use WP_Post;
 
+use function get_post;
+
 class EndpointBlockHelpers extends AbstractBasicService
 {
     private ?UserSettingsManagerInterface $userSettingsManager = null;
@@ -99,7 +101,7 @@ class EndpointBlockHelpers extends AbstractBasicService
              *
              * @var WP_Post|null
              */
-            $customPost = \get_post($customPostID);
+            $customPost = get_post($customPostID);
             if ($customPost !== null && $customPost->post_parent) {
                 return $this->getSchemaConfigurationID($module, $customPost->post_parent);
             }

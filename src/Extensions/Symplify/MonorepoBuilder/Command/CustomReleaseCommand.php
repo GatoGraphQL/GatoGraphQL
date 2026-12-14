@@ -21,6 +21,10 @@ use Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 
+use function sprintf;
+use function implode;
+use function count;
+
 /**
  * Same as Symplify's "release" command, adding option
  * "--next-version-major" to open the next "major" version

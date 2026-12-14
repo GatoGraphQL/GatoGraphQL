@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoPSchema\ExtendedSchemaCommons\TypeResolvers\ScalarType;
 
+use function is_numeric;
+
 class IntValueJSONObjectScalarTypeResolver extends AbstractScalarValueJSONObjectScalarTypeResolver
 {
     public function getTypeName(): string

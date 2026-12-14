@@ -10,6 +10,10 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\Services\AbstractBasicService;
 use SplObjectStorage;
 
+use function iterator_to_array;
+use function array_filter;
+use function in_array;
+
 class DatabaseEntryManager extends AbstractBasicService implements DatabaseEntryManagerInterface
 {
     public final const PRIMARY_DBNAME = 'primary';

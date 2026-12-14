@@ -9,6 +9,19 @@ use LibXMLError;
 use PoPBackbone\WPDataParser\Exception\ParserException;
 use SimpleXMLElement;
 
+use function libxml_use_internal_errors;
+use function function_exists;
+use function libxml_disable_entity_loader;
+use function file_get_contents;
+use function is_null;
+use function sprintf;
+use function implode;
+use function array_map;
+use function libxml_get_errors;
+use function simplexml_import_dom;
+use function trim;
+use function preg_match;
+
 /**
  * WXR Parser that makes use of the SimpleXML PHP extension.
  *

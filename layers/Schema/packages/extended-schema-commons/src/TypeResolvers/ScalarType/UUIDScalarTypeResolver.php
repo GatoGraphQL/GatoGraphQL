@@ -12,6 +12,8 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoPSchema\ExtendedSchemaCommons\FeedbackItemProviders\InputValueCoercionErrorFeedbackItemProvider;
 use stdClass;
 
+use function preg_match;
+
 /**
  * GraphQL Custom Scalar
  *
@@ -46,7 +48,7 @@ class UUIDScalarTypeResolver extends AbstractScalarTypeResolver
         }
         /** @var string $inputValue */
 
-        if (\preg_match('/^{?[A-Z0-9]{8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{12}}?$/', $inputValue) !== 1) {
+        if (preg_match('/^{?[A-Z0-9]{8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{12}}?$/', $inputValue) !== 1) {
             $objectTypeFieldResolutionFeedbackStore->addError(
                 new ObjectTypeFieldResolutionFeedback(
                     new FeedbackItemResolution(

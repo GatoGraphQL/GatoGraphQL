@@ -13,6 +13,7 @@ use WP_Term;
 use function get_term;
 use function get_object_taxonomies;
 use function get_taxonomy;
+use function is_array;
 
 class TaxonomyTermTypeAPI extends AbstractBasicService implements TaxonomyTermTypeAPIInterface
 {

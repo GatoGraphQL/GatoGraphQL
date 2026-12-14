@@ -7,6 +7,11 @@ namespace PHPUnitForGatoGraphQL\WPFakerSchema\DataParsing;
 use PHPUnitForGatoGraphQL\WPFakerSchema\Exception\DatasetFileException;
 use PoPBackbone\WPDataParser\WPDataParser;
 
+use function str_ends_with;
+use function sprintf;
+use function is_array;
+use function array_merge;
+
 class WordPressDataParser
 {
     /**

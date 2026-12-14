@@ -11,6 +11,8 @@ use PoP\ComponentModel\Registries\FieldDirectiveResolverRegistryInterface;
 use PoP\ComponentModel\Registries\TypeRegistryInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function explode;
+
 /**
  * Base class for configuring the persisted GraphQL query before its execution
  */

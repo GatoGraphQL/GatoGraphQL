@@ -6,6 +6,8 @@ namespace PoP\Engine\FormInputs;
 
 use PoP\Engine\Constants\FormInputConstants;
 
+use function is_array;
+
 trait BooleanFormInputTrait
 {
     /**

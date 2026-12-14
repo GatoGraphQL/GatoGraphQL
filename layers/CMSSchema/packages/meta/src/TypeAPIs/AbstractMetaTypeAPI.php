@@ -9,6 +9,11 @@ use PoPCMSSchema\Meta\Exception\MetaKeyNotAllowedException;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 use PoPSchema\SchemaCommons\Services\AllowOrDenySettingsServiceInterface;
 
+use function trim;
+use function str_starts_with;
+use function str_ends_with;
+use function sprintf;
+
 abstract class AbstractMetaTypeAPI extends AbstractBasicService implements MetaTypeAPIInterface
 {
     private ?AllowOrDenySettingsServiceInterface $allowOrDenySettingsService = null;

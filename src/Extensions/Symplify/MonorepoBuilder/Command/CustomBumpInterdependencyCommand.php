@@ -14,6 +14,9 @@ use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function array_keys;
+use function sprintf;
+
 final class CustomBumpInterdependencyCommand extends AbstractSymplifyCommand
 {
     /**

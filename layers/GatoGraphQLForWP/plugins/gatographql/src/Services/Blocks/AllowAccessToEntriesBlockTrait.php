@@ -8,6 +8,10 @@ use GatoGraphQL\GatoGraphQL\Constants\BlockAttributeNames;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\BehaviorHelpers;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
+use function sprintf;
+use function implode;
+use function __;
+
 trait AllowAccessToEntriesBlockTrait
 {
     /**
@@ -46,7 +50,7 @@ trait AllowAccessToEntriesBlockTrait
                 ) :
                 sprintf(
                     '<p><em>%s</em></p>',
-                    \__('(not set)', 'gatographql')
+                    __('(not set)', 'gatographql')
                 )
         ) . sprintf(
             $placeholder,

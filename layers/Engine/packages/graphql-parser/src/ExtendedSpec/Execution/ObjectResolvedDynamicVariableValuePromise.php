@@ -14,6 +14,8 @@ use PoP\Root\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\StandaloneServiceTrait;
 use SplObjectStorage;
 
+use function array_key_exists;
+
 class ObjectResolvedDynamicVariableValuePromise implements ValueResolutionPromiseInterface
 {
     use StandaloneServiceTrait;

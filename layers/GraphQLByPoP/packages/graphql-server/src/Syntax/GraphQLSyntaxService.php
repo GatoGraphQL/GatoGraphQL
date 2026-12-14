@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace GraphQLByPoP\GraphQLServer\Syntax;
 
+use function substr;
+use function strlen;
+
 class GraphQLSyntaxService implements GraphQLSyntaxServiceInterface
 {
     /**

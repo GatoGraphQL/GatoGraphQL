@@ -8,6 +8,10 @@ use PoP\ComponentModel\Facades\Variables\VariableManagerFacade;
 use PoP\Root\App;
 use stdClass;
 
+use function file_get_contents;
+use function json_decode;
+use function is_array;
+
 class GraphQLQueryPayloadRetriever
 {
     /**

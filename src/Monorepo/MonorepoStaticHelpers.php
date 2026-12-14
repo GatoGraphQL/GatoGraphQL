@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\PoP\Monorepo;
 
+use function sprintf;
+
 class MonorepoStaticHelpers
 {
     public static function getGitHubRepoDocsRootURL(): string

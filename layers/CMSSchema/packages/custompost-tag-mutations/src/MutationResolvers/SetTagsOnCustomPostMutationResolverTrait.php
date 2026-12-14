@@ -19,6 +19,8 @@ use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedbackStore;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use stdClass;
 
+use function implode;
+
 trait SetTagsOnCustomPostMutationResolverTrait
 {
     use SetTaxonomyTermsOnCustomPostMutationResolverTrait;

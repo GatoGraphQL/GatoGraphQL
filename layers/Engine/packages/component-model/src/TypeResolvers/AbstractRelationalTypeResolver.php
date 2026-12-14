@@ -30,6 +30,27 @@ use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function is_null;
+use function is_array;
+use function array_map;
+use function array_merge;
+use function count;
+use function in_array;
+use function array_filter;
+use function get_class;
+use function array_keys;
+use function array_diff;
+use function array_merge_recursive;
+use function spl_object_id;
+use function array_values;
+use function array_reverse;
+use function array_multisort;
+use function get_parent_class;
+use function iterator_to_array;
+use function array_intersect;
+use function implode;
+use function array_key_exists;
+
 abstract class AbstractRelationalTypeResolver extends AbstractTypeResolver implements RelationalTypeResolverInterface, ASTNodeCachingTypeResolverInterface
 {
     use ExcludeFieldNamesFromSchemaTypeResolverTrait;

@@ -6,6 +6,9 @@ namespace GatoGraphQL\TestingSchema\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\Services\Blocks\AbstractBlock;
 
+use function sprintf;
+use function __;
+
 abstract class AbstractServerSideRegisteredOrNotSchemaTestingBlock extends AbstractBlock
 {
     use ExtensionBlockTrait;
@@ -26,8 +29,8 @@ abstract class AbstractServerSideRegisteredOrNotSchemaTestingBlock extends Abstr
         $blockContentPlaceholder = '<p><strong>%s</strong></p><p>%s</p>';
         $blockContent = sprintf(
             $blockContentPlaceholder,
-            \__('This is a block for testing the schema', 'gatographql'),
-            \__('In particular, to test field <code>CustomPost.blocks</code>, to see that blocks not registered on the server-side display a warning when parsed.', 'gatographql'),
+            __('This is a block for testing the schema', 'gatographql'),
+            __('In particular, to test field <code>CustomPost.blocks</code>, to see that blocks not registered on the server-side display a warning when parsed.', 'gatographql'),
         );
 
         $blockContentPlaceholder = '<div class="%s"><h3 class="%s">%s</h3>%s</div>';
@@ -35,7 +38,7 @@ abstract class AbstractServerSideRegisteredOrNotSchemaTestingBlock extends Abstr
             $blockContentPlaceholder,
             $className . ' ' . $this->getAlignClassName(),
             $className . '__title',
-            \__('Gato GraphQL: Block for testing the schema', 'gatographql'),
+            __('Gato GraphQL: Block for testing the schema', 'gatographql'),
             $blockContent
         );
     }

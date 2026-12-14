@@ -14,6 +14,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use PoP\Root\FeedbackItemProviders\GenericFeedbackItemProvider;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 
+use function sprintf;
+
 class FourthLayerInputObjectTypeResolver extends AbstractInputObjectTypeResolver
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;

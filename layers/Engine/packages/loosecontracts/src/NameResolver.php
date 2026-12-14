@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\LooseContracts;
 
+use function array_merge;
+
 class NameResolver extends AbstractNameResolver
 {
     /**

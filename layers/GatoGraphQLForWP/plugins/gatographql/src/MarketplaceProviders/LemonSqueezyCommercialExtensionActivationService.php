@@ -11,6 +11,11 @@ use GatoGraphQL\GatoGraphQL\Marketplace\ObjectModels\CommercialExtensionActivate
 use GatoGraphQL\GatoGraphQL\ObjectModels\ActiveLicenseCommercialExtensionData;
 use PoP\ComponentModel\Misc\GeneralUtils;
 
+use function sprintf;
+use function explode;
+use function rawurlencode;
+use function is_string;
+
 class LemonSqueezyCommercialExtensionActivationService extends AbstractMarketplaceProviderCommercialExtensionActivationService
 {
     use LemonSqueezyMarketplaceProviderServiceTrait;

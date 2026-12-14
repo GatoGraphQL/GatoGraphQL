@@ -34,6 +34,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\WithValueInterface;
 use PoP\Root\Feedback\FeedbackItemResolution;
 use stdClass;
 
+use function property_exists;
+
 class Parser extends Tokenizer implements ParserInterface
 {
     /** @var OperationInterface[] */

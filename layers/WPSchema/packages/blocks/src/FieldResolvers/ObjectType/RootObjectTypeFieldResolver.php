@@ -21,6 +21,9 @@ use PoPWPSchema\Blocks\TypeAPIs\BlockTypeTypeAPIInterface;
 use PoPWPSchema\Blocks\TypeResolvers\InputObjectType\RootBlockTypesFilterInputObjectTypeResolver;
 use PoPWPSchema\Blocks\TypeResolvers\ObjectType\BlockTypeObjectTypeResolver;
 
+use function array_merge;
+use function array_map;
+
 class RootObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?BlockTypeObjectTypeResolver $blockTypeObjectTypeResolver = null;

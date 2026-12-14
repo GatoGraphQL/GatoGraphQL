@@ -11,6 +11,8 @@ use PoPCMSSchema\UserRoles\Constants\ModelInstanceComponentTypes;
 use PoPCMSSchema\UserRoles\TypeAPIs\UserRoleTypeAPIInterface;
 use PoPCMSSchema\Users\Routing\RequestNature;
 
+use function in_array;
+
 class VarsHookSet extends AbstractHookSet
 {
     private ?UserRoleTypeAPIInterface $userRoleTypeAPI = null;

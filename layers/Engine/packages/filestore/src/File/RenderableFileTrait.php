@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\FileStore\File;
 
+use function is_null;
+
 trait RenderableFileTrait
 {
     /**

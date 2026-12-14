@@ -6,6 +6,9 @@ namespace GatoGraphQLStandalone\GatoGraphQL\PluginSkeleton;
 
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\AbstractBundleExtensionModule;
 use PoP\Root\Module\ModuleInterface;
+use GatoGraphQLStandalone\GatoGraphQL\Module;
+
+use function array_merge;
 
 abstract class AbstractStandaloneBundleExtensionModule extends AbstractBundleExtensionModule
 {
@@ -17,7 +20,7 @@ abstract class AbstractStandaloneBundleExtensionModule extends AbstractBundleExt
         return array_merge(
             parent::getDependedModuleClasses(),
             [
-                \GatoGraphQLStandalone\GatoGraphQL\Module::class,
+                Module::class,
             ]
         );
     }

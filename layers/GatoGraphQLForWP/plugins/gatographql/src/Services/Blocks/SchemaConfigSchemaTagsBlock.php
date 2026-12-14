@@ -8,6 +8,11 @@ use GatoGraphQL\GatoGraphQL\Constants\ConfigurationDefaultValues;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaTypeModuleResolver;
 use GatoGraphQL\GatoGraphQL\WPDataModel\WPDataModelProviderInterface;
 
+use function array_merge;
+use function sprintf;
+use function implode;
+use function __;
+
 class SchemaConfigSchemaTagsBlock extends AbstractSchemaConfigCustomizableConfigurationBlock
 {
     use MainPluginBlockTrait;
@@ -74,14 +79,14 @@ class SchemaConfigSchemaTagsBlock extends AbstractSchemaConfigCustomizableConfig
                 ) :
                 sprintf(
                     '<p><em>%s</em></p>',
-                    \__('(not set)', 'gatographql')
+                    __('(not set)', 'gatographql')
                 )
         );
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Tags', 'gatographql');
+        return __('Tags', 'gatographql');
     }
 
     /**

@@ -9,6 +9,8 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\AbstractScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use const FILTER_VALIDATE_IP;
+
 /**
  * GraphQL Custom Scalar
  *
@@ -43,7 +45,7 @@ class IPv6ScalarTypeResolver extends AbstractScalarTypeResolver
         }
         /** @var string $inputValue */
 
-        $this->validateFilterVar($inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, \FILTER_VALIDATE_IP, FILTER_FLAG_IPV6);
+        $this->validateFilterVar($inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6);
         if ($objectTypeFieldResolutionFeedbackStore->getErrorCount() > $errorCount) {
             return null;
         }

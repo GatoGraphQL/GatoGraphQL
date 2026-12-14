@@ -52,6 +52,22 @@ use stdClass;
 
 use function array_filter;
 use function str_contains;
+use function array_merge_recursive;
+use function is_array;
+use function is_object;
+use function get_class;
+use function array_values;
+use function array_unique;
+use function array_merge;
+use function array_diff;
+use function array_keys;
+use function get_parent_class;
+use function in_array;
+use function array_udiff;
+use function array_key_exists;
+use function spl_object_id;
+use function array_reverse;
+use function usort;
 
 abstract class AbstractObjectTypeResolver extends AbstractRelationalTypeResolver implements ObjectTypeResolverInterface
 {

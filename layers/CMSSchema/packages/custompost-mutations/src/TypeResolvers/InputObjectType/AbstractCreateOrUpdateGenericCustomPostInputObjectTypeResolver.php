@@ -9,6 +9,8 @@ use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\CustomPostEnumStringScalarTy
 use PoP\ComponentModel\Schema\SchemaTypeModifiers;
 use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 
+use function array_merge;
+
 abstract class AbstractCreateOrUpdateGenericCustomPostInputObjectTypeResolver extends AbstractCreateOrUpdateCustomPostInputObjectTypeResolver implements UpdateGenericCustomPostInputObjectTypeResolverInterface, CreateGenericCustomPostInputObjectTypeResolverInterface
 {
     private ?CustomPostEnumStringScalarTypeResolver $customPostEnumStringScalarTypeResolver = null;

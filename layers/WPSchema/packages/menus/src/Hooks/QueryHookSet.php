@@ -8,6 +8,11 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\MenusWP\TypeAPIs\MenuTypeAPI;
 
+use function get_nav_menu_locations;
+use function array_intersect;
+use function explode;
+use function implode;
+
 class QueryHookSet extends AbstractHookSet
 {
     protected function init(): void
@@ -30,7 +35,7 @@ class QueryHookSet extends AbstractHookSet
         if (isset($query['locations'])) {
             if ($query['locations'] !== []) {
                 // Include all menu IDs using the given locations
-                $locationMenuIDs = \get_nav_menu_locations();
+                $locationMenuIDs = get_nav_menu_locations();
                 $menuIDs = [];
                 foreach ($query['locations'] as $location) {
                     $menuID = $locationMenuIDs[$location] ?? null;

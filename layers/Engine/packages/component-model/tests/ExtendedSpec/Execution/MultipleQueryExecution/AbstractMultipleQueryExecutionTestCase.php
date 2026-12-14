@@ -21,6 +21,8 @@ use PoP\GraphQLParser\Spec\Parser\ParserInterface;
 use PoP\ComponentModel\AbstractTestCase;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Module\ModuleInterface;
+use PoP\GraphQLParser\Module;
+use PoP\GraphQLParser\Environment;
 
 abstract class AbstractMultipleQueryExecutionTestCase extends AbstractTestCase
 {
@@ -32,7 +34,7 @@ abstract class AbstractMultipleQueryExecutionTestCase extends AbstractTestCase
     protected static function getModuleClassConfiguration(): array
     {
         $moduleClassConfiguration = parent::getModuleClassConfiguration();
-        $moduleClassConfiguration[\PoP\GraphQLParser\Module::class][\PoP\GraphQLParser\Environment::ENABLE_MULTIPLE_QUERY_EXECUTION] = static::enabled();
+        $moduleClassConfiguration[Module::class][Environment::ENABLE_MULTIPLE_QUERY_EXECUTION] = static::enabled();
         return $moduleClassConfiguration;
     }
 

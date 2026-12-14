@@ -21,6 +21,10 @@ use PoP\GraphQLParser\ModuleConfiguration as GraphQLParserModuleConfiguration;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function array_diff;
+use function array_keys;
+use function array_merge;
+
 class IncludeFieldDirectiveResolver extends AbstractGlobalFieldDirectiveResolver
 {
     use FilterIDsSatisfyingConditionFieldDirectiveResolverTrait;

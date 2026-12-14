@@ -9,6 +9,8 @@ use GraphQLByPoP\GraphQLServer\Constants\Params;
 use GraphQLByPoP\GraphQLServer\Environment;
 use PoP\Root\Module\EnvironmentValueHelpers;
 
+use function in_array;
+
 class Request
 {
     public static function getMutationScheme(): ?string

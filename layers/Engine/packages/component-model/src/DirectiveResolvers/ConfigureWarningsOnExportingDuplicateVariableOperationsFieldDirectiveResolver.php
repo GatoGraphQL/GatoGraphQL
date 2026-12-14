@@ -22,6 +22,8 @@ use PoP\GraphQLParser\ModuleConfiguration as GraphQLParserModuleConfiguration;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function array_merge;
+
 /**
  * @configureWarningsOnExportingDuplicateVariable directive,
  * to either enable or disable showing warnings when exporting

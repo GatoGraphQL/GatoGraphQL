@@ -10,6 +10,13 @@ use PoP\Root\Services\AbstractBasicService;
 use PoPSchema\ExtendedSchemaCommons\Constants\OperationSymbols;
 use stdClass;
 
+use function is_integer;
+use function is_array;
+use function array_key_exists;
+use function property_exists;
+use function explode;
+use function sprintf;
+
 class ArrayOrJSONObjectTraversionHelperService extends AbstractBasicService implements ArrayOrJSONObjectTraversionHelperServiceInterface
 {
     private ?OutputServiceInterface $outputService = null;

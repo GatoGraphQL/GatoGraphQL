@@ -7,6 +7,9 @@ namespace GatoGraphQL\GatoGraphQL\Admin\Tables;
 use GatoGraphQL\GatoGraphQL\Assets\EnqueuePluginAssetsTrait;
 use WP_List_Table;
 
+use function add_action;
+use function array_merge;
+
 /**
  * Module Table
  */
@@ -34,11 +37,11 @@ abstract class AbstractItemListTable extends WP_List_Table implements ItemListTa
             'ajax' => false,
         ]);
 
-        \add_action(
+        add_action(
             'admin_enqueue_scripts',
             $this->enqueueAssets(...)
         );
-        \add_action(
+        add_action(
             'admin_head',
             $this->printStyles(...)
         );

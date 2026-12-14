@@ -20,6 +20,11 @@ use PoP\Root\App;
 use PoPAPI\APIMirrorQuery\State\PreviouslyResolvedFieldsForObjectsStore;
 use SplObjectStorage;
 
+use function array_merge;
+use function is_array;
+use function count;
+use function in_array;
+
 class MirrorQueryDataStructureFormatter extends AbstractJSONDataStructureFormatter
 {
     private ?ASTHelperServiceInterface $astHelperService = null;

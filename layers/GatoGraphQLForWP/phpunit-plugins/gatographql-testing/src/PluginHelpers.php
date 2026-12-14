@@ -6,6 +6,12 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting;
 
 use PoP\Root\Environment as RootEnvironment;
 
+use function array_merge;
+use function in_array;
+use function array_reverse;
+use function explode;
+use function count;
+
 class PluginHelpers
 {
     public static function enablePlugin(): bool

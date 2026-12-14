@@ -19,6 +19,10 @@ use PoP\Root\Services\AbstractBasicService;
 use SplObjectStorage;
 use stdClass;
 
+use function is_array;
+use function array_values;
+use function array_map;
+
 class TypeSerializationService extends AbstractBasicService implements TypeSerializationServiceInterface
 {
     private ?DangerouslyNonSpecificScalarTypeScalarTypeResolver $dangerouslyNonSpecificScalarTypeScalarTypeResolver = null;

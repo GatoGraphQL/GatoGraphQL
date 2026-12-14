@@ -21,6 +21,14 @@ use function get_term_by;
 use function get_term_link;
 use function get_terms;
 use function wp_get_post_terms;
+use function is_object;
+use function count;
+use function is_array;
+use function implode;
+use function array_key_exists;
+use function is_numeric;
+use function get_term_parents_list;
+use function trim;
 
 abstract class AbstractTaxonomyTypeAPI extends AbstractBasicService implements TaxonomyTypeAPIInterface
 {
@@ -418,7 +426,7 @@ abstract class AbstractTaxonomyTypeAPI extends AbstractBasicService implements T
         string $taxonomy,
     ): ?string {
         $taxonomyTermID = is_object($taxonomyTermObjectOrID) ? $this->getTaxonomyTermID($taxonomyTermObjectOrID) : $taxonomyTermObjectOrID;
-        $taxonomyTermParentsSlugPath = \get_term_parents_list(
+        $taxonomyTermParentsSlugPath = get_term_parents_list(
             (int)$taxonomyTermID,
             $taxonomy,
             [

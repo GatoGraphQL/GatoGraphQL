@@ -10,6 +10,8 @@ use GatoGraphQL\GatoGraphQL\PluginApp;
 
 use function home_url;
 use function wp_parse_url;
+use function str_starts_with;
+use function sprintf;
 
 trait FluentCartMarketplaceProviderServiceTrait
 {

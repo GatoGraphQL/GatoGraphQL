@@ -9,6 +9,8 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\AbstractScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use const FILTER_VALIDATE_URL;
+
 /**
  * GraphQL Custom Scalar
  *
@@ -43,7 +45,7 @@ class URLAbsolutePathScalarTypeResolver extends AbstractScalarTypeResolver
         }
         /** @var string $inputValue */
 
-        $this->validateFilterVar('http://www.example.com' . $inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, \FILTER_VALIDATE_URL);
+        $this->validateFilterVar('http://www.example.com' . $inputValue, $astNode, $objectTypeFieldResolutionFeedbackStore, FILTER_VALIDATE_URL);
         if ($objectTypeFieldResolutionFeedbackStore->getErrors() !== []) {
             return null;
         }

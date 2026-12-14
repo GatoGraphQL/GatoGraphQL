@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver;
 
+use function __;
+
 class SchemaConfigNamespacingBlock extends AbstractDefaultEnableDisableFunctionalitySchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -27,12 +29,12 @@ class SchemaConfigNamespacingBlock extends AbstractDefaultEnableDisableFunctiona
 
     protected function getBlockLabel(): string
     {
-        return \__('Use namespacing?', 'gatographql');
+        return __('Use namespacing?', 'gatographql');
     }
 
     protected function getBlockTitle(): string
     {
-        return \__('Namespacing', 'gatographql');
+        return __('Namespacing', 'gatographql');
     }
 
     /**

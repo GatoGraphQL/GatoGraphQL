@@ -16,6 +16,8 @@ use PoPCMSSchema\SchemaCommons\FeedbackItemProviders\FeedbackItemProvider;
 use PoPCMSSchema\SchemaCommons\FilterInputs\LimitFilterInput;
 use PoPCMSSchema\SchemaCommons\FilterInputs\OffsetFilterInput;
 
+use function sprintf;
+
 class PaginationInputObjectTypeResolver extends AbstractQueryableInputObjectTypeResolver
 {
     private ?IntScalarTypeResolver $intScalarTypeResolver = null;

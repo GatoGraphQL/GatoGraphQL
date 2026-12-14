@@ -6,6 +6,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PHPUnitForGatoGraphQL\DummySchema\Module;
 
 /**
  * Test that "global mutations" appear under MutationRoot and not under QueryRoot,
@@ -26,7 +27,7 @@ class GlobalFieldsAndMutationsWPFakerFixtureQueryExecutionGraphQLServerTest exte
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PHPUnitForGatoGraphQL\DummySchema\Module::class,
+                Module::class,
                 \PHPUnitForGatoGraphQL\DummyWPSchema\Module::class,
                 \PHPUnitForGatoGraphQL\GatoGraphQL\Module::class,
             ]

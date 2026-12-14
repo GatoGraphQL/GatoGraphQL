@@ -23,6 +23,17 @@ use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 use Symfony\Component\HttpFoundation\InputBag;
 
+use function str_starts_with;
+use function in_array;
+use function strtoupper;
+use function parse_str;
+use function array_merge;
+use function is_array;
+use function is_string;
+use function str_ends_with;
+use function substr;
+use function stripslashes;
+
 /**
  * Single class hosting all the top-level instances
  * to run the application. Only a single AppThread
@@ -179,7 +190,7 @@ class AppThread implements AppThreadInterface
 
         if (
             str_starts_with($request->headers->get('CONTENT_TYPE', '') ?? '', 'application/x-www-form-urlencoded')
-            && \in_array(strtoupper($request->server->get('REQUEST_METHOD', 'GET')), ['PUT', 'DELETE', 'PATCH'])
+            && in_array(strtoupper($request->server->get('REQUEST_METHOD', 'GET')), ['PUT', 'DELETE', 'PATCH'])
         ) {
             parse_str($request->getContent(), $data);
             $request->request = new InputBag($data);

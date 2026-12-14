@@ -14,6 +14,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function array_map;
+
 class BlockObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?BlockInterfaceTypeFieldResolver $blockInterfaceTypeFieldResolver = null;

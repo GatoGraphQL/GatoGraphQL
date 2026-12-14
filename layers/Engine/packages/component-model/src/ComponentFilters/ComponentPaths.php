@@ -8,6 +8,11 @@ use PoP\ComponentModel\Component\Component;
 use PoP\ComponentModel\ComponentPath\ComponentPathHelpersInterface;
 use PoP\ComponentModel\ComponentPath\ComponentPathManagerInterface;
 
+use function count;
+use function in_array;
+use function array_shift;
+use function json_encode;
+
 class ComponentPaths extends AbstractComponentFilter
 {
     private ?ComponentPathHelpersInterface $componentPathHelpers = null;

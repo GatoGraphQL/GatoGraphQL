@@ -6,6 +6,9 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function sprintf;
+use function implode;
+
 abstract class AbstractOperation extends AbstractAst implements OperationInterface
 {
     use WithDirectivesTrait;

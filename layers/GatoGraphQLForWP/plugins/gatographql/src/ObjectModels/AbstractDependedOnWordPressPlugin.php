@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\ObjectModels;
 
+use function strpos;
+use function substr;
+use function sprintf;
+
 abstract class AbstractDependedOnWordPressPlugin
 {
     public readonly string $slug;

@@ -7,6 +7,12 @@ namespace PoP\GraphQLParser\Query;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function is_array;
+use function sprintf;
+use function implode;
+use function is_bool;
+use function is_string;
+
 class GraphQLQueryStringFormatter implements GraphQLQueryStringFormatterInterface
 {
     /**

@@ -26,6 +26,8 @@ use PoP\Engine\TypeResolvers\ObjectType\RootObjectTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\Root\App;
 
+use function array_merge;
+
 /**
  * Add the Custom Post fields to the Root
  */

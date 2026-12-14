@@ -4,20 +4,23 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Services\SchemaConfigurationExecuters;
 
+use PoPCMSSchema\TagMutations\Module;
+use PoPCMSSchema\TagMutations\Environment;
+
 class SchemaTagMutationsBlockSchemaConfigurationExecuter extends AbstractSchemaMutationsBlockSchemaConfigurationExecuter
 {
     public function getHookModuleClass(): string
     {
-        return \PoPCMSSchema\TagMutations\Module::class;
+        return Module::class;
     }
 
     public function getHookUsePayloadableEnvironmentClass(): string
     {
-        return \PoPCMSSchema\TagMutations\Environment::USE_PAYLOADABLE_TAG_MUTATIONS;
+        return Environment::USE_PAYLOADABLE_TAG_MUTATIONS;
     }
 
     public function getHookAddFieldsToQueryPayloadableEnvironmentClass(): string
     {
-        return \PoPCMSSchema\TagMutations\Environment::ADD_FIELDS_TO_QUERY_PAYLOADABLE_TAG_MUTATIONS;
+        return Environment::ADD_FIELDS_TO_QUERY_PAYLOADABLE_TAG_MUTATIONS;
     }
 }

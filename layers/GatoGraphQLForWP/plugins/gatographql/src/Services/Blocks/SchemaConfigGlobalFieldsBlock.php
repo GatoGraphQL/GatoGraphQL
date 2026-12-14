@@ -12,6 +12,9 @@ use GatoGraphQL\GatoGraphQL\Services\Blocks\AbstractSchemaConfigBlock;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\OptionsBlockTrait;
 use PoP\Root\App;
 
+use function __;
+use function sprintf;
+
 class SchemaConfigGlobalFieldsBlock extends AbstractSchemaConfigBlock
 {
     use MainPluginBlockTrait;
@@ -45,15 +48,15 @@ class SchemaConfigGlobalFieldsBlock extends AbstractSchemaConfigBlock
         $blockContentPlaceholder = '<p><strong>%s</strong></p><p>%s</p>';
 
         $schemaExposureLabels = [
-            GlobalFieldsSchemaExposure::DO_NOT_EXPOSE => \__('⚫️ Do not expose', 'gatographql'),
-            GlobalFieldsSchemaExposure::EXPOSE_IN_ROOT_TYPE_ONLY => \__('🔵 Expose under the Root type only', 'gatographql'),
-            GlobalFieldsSchemaExposure::EXPOSE_IN_ALL_TYPES => \__('⚪️ Expose under all types', 'gatographql'),
+            GlobalFieldsSchemaExposure::DO_NOT_EXPOSE => __('⚫️ Do not expose', 'gatographql'),
+            GlobalFieldsSchemaExposure::EXPOSE_IN_ROOT_TYPE_ONLY => __('🔵 Expose under the Root type only', 'gatographql'),
+            GlobalFieldsSchemaExposure::EXPOSE_IN_ALL_TYPES => __('⚪️ Expose under all types', 'gatographql'),
         ];
         /** @var ModuleConfiguration */
         $moduleConfiguration = App::getModule(Module::class)->getConfiguration();
         $blockContent = sprintf(
             $blockContentPlaceholder,
-            \__('Schema exposure:', 'gatographql'),
+            __('Schema exposure:', 'gatographql'),
             $schemaExposureLabels[$attributes[self::ATTRIBUTE_NAME_SCHEMA_EXPOSURE] ?? ''] ?? $moduleConfiguration->getSettingsValueLabel()
         );
 
@@ -62,7 +65,7 @@ class SchemaConfigGlobalFieldsBlock extends AbstractSchemaConfigBlock
             $blockContentPlaceholder,
             $className . ' ' . $this->getAlignClassName(),
             $className . '__title',
-            \__('Global Fields', 'gatographql'),
+            __('Global Fields', 'gatographql'),
             $blockContent
         );
     }

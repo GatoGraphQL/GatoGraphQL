@@ -12,6 +12,10 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Translation\TranslationAPIInterface;
 use stdClass;
 
+use function count;
+use function implode;
+use function array_keys;
+
 trait OneofInputObjectTypeResolverTrait
 {
     abstract protected function getTranslationAPI(): TranslationAPIInterface;

@@ -11,6 +11,15 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use ReflectionClass;
 use ReflectionProperty;
 
+use function array_map;
+use function trim;
+use function substr;
+use function explode;
+use function count;
+use function str_replace;
+use function implode;
+use function array_diff;
+
 abstract class AbstractReflectionPropertyObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     /**

@@ -10,6 +10,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 use stdClass;
 
+use function json_encode;
+
 abstract class AbstractJSONDataStructureFormatter extends AbstractDataStructureFormatter
 {
     public function getContentType(): string

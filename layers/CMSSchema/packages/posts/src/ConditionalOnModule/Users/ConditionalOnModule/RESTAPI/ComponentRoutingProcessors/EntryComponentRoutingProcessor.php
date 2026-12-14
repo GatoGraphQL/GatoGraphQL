@@ -14,6 +14,8 @@ use PoPCMSSchema\Users\Routing\RequestNature;
 use PoP\ComponentModel\Component\Component;
 use PoP\Root\App;
 
+use function str_replace;
+
 class EntryComponentRoutingProcessor extends AbstractCustomPostRESTEntryComponentRoutingProcessor
 {
     /**

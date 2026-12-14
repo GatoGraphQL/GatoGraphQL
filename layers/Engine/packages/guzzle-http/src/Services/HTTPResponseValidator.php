@@ -9,6 +9,13 @@ use PoP\GuzzleHTTP\UpstreamWrappers\Http\Message\ResponseInterface;
 use PoP\Root\Services\AbstractBasicService;
 use stdClass;
 
+use function sprintf;
+use function substr;
+use function strlen;
+use function str_contains;
+use function json_decode;
+use function is_array;
+
 class HTTPResponseValidator extends AbstractBasicService implements HTTPResponseValidatorInterface
 {
     /**

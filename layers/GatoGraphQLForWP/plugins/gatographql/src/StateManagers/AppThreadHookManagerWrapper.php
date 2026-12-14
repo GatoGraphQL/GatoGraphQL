@@ -8,6 +8,9 @@ use GatoGraphQL\GatoGraphQL\App;
 use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\StateManagers\HookManagerInterface;
 
+use function __;
+use function sprintf;
+
 /**
  * Wrap the HookManager to add the current AppThread hash
  * as part of every hook name.
@@ -42,7 +45,7 @@ class AppThreadHookManagerWrapper implements HookManagerInterface
     ) {
         if (App::getAppThread()->getName() === null) {
             throw new ShouldNotHappenException(
-                \__('AppThread has no name', 'gatographql')
+                __('AppThread has no name', 'gatographql')
             );
         }
         $this->appThreadUniqueID = App::getAppThread()->getUniqueID();

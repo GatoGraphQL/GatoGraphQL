@@ -9,6 +9,8 @@ use PoP\ComponentRouting\AbstractEntryComponentRoutingProcessor;
 use PoPAPI\RESTAPI\DataStructureFormatters\RESTDataStructureFormatter;
 use PoPAPI\RESTAPI\Helpers\HookHelpers;
 
+use function get_called_class;
+
 abstract class AbstractRESTEntryComponentRoutingProcessor extends AbstractEntryComponentRoutingProcessor
 {
     protected ?string $restEndpointGraphQLQuery = null;

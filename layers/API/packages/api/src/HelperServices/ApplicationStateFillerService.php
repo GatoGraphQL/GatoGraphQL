@@ -16,6 +16,8 @@ use PoP\GraphQLParser\Exception\Parser\AbstractASTNodeParserException;
 use PoP\GraphQLParser\Exception\Parser\AbstractParserException;
 use PoP\Root\Services\AbstractBasicService;
 
+use function is_string;
+
 class ApplicationStateFillerService extends AbstractBasicService implements ApplicationStateFillerServiceInterface
 {
     private ?GraphQLParserHelperServiceInterface $graphQLParserHelperService = null;

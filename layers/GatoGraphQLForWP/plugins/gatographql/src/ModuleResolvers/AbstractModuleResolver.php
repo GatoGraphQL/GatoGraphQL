@@ -12,6 +12,12 @@ use GatoGraphQL\GatoGraphQL\ObjectModels\DependedOnActiveWordPressTheme;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function strtolower;
+use function str_replace;
+use function strrpos;
+use function substr;
+use function strlen;
+
 abstract class AbstractModuleResolver extends AbstractBasicService implements ModuleResolverInterface
 {
     private ?ModuleRegistryInterface $moduleRegistry = null;

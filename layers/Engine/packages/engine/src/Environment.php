@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\Engine;
 
+use function getenv;
+use function strtolower;
+
 class Environment
 {
     public final const DISABLE_REDUNDANT_ROOT_TYPE_MUTATION_FIELDS = 'DISABLE_REDUNDANT_ROOT_TYPE_MUTATION_FIELDS';

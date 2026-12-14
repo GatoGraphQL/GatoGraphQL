@@ -22,6 +22,8 @@ use PoP\GraphQLParser\Spec\Parser\Ast\RelationalField;
 use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\ComponentModel\AbstractTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoP\GraphQLParser\Module;
+use PoP\GraphQLParser\Environment;
 
 /**
  * When ENABLE_RESOLVED_FIELD_VARIABLE_REFERENCES is enabled:
@@ -49,7 +51,7 @@ abstract class AbstractObjectResolvedFieldValueReferencesTestCase extends Abstra
     protected static function getModuleClassConfiguration(): array
     {
         $moduleClassConfiguration = parent::getModuleClassConfiguration();
-        $moduleClassConfiguration[\PoP\GraphQLParser\Module::class][\PoP\GraphQLParser\Environment::ENABLE_RESOLVED_FIELD_VARIABLE_REFERENCES] = static::enabled();
+        $moduleClassConfiguration[Module::class][Environment::ENABLE_RESOLVED_FIELD_VARIABLE_REFERENCES] = static::enabled();
         return $moduleClassConfiguration;
     }
 

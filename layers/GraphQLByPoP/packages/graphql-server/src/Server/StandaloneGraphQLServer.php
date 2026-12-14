@@ -18,6 +18,8 @@ use PoP\Root\StateManagers\HookManager;
 use PoP\Root\StateManagers\HookManagerInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 
+use function array_merge;
+
 /**
  * This class must be used when there is no underlying
  * PoP architecture that renders the response, hence the

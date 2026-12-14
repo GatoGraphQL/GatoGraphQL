@@ -15,6 +15,13 @@ use function wp_enqueue_style;
 use function wp_localize_script;
 use function wp_set_script_translations;
 use function add_action;
+use function file_exists;
+use function sprintf;
+use function __;
+use function wp_register_script;
+use function array_merge;
+use function wp_enqueue_script;
+use function filemtime;
 
 /**
  * Base class for a Gutenberg script.
@@ -193,7 +200,7 @@ abstract class AbstractScript extends AbstractAutomaticallyInstantiatedService
         if (!file_exists($script_asset_path)) {
             throw new Error(
                 sprintf(
-                    \__('You need to run `npm start` or `npm run build` for the "%s" script first.', 'gatographql'),
+                    __('You need to run `npm start` or `npm run build` for the "%s" script first.', 'gatographql'),
                     $scriptName
                 )
             );
@@ -204,7 +211,7 @@ abstract class AbstractScript extends AbstractAutomaticallyInstantiatedService
         // Load the block scripts and styles
         $index_js     = 'build/index.js';
         $script_asset = require($script_asset_path);
-        \wp_register_script(
+        wp_register_script(
             $scriptName,
             $url . $index_js,
             array_merge(
@@ -219,7 +226,7 @@ abstract class AbstractScript extends AbstractAutomaticallyInstantiatedService
             'gatographql',
             $this->getPluginDir() . '/languages'
         );
-        \wp_enqueue_script($scriptName);
+        wp_enqueue_script($scriptName);
 
         /**
          * Register CSS file

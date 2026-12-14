@@ -8,6 +8,9 @@ use Nette\Utils\Strings;
 use Symplify\SmartFileSystem\SmartFileInfo;
 use Symplify\SmartFileSystem\SmartFileSystem;
 
+use function str_replace;
+use function array_map;
+
 final class FileContentReplacerSystem
 {
     public function __construct(

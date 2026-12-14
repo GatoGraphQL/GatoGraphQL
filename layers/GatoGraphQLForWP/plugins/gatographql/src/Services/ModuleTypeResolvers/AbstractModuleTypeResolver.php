@@ -6,6 +6,10 @@ namespace GatoGraphQL\GatoGraphQL\Services\ModuleTypeResolvers;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function strrpos;
+use function substr;
+use function strlen;
+
 abstract class AbstractModuleTypeResolver extends AbstractBasicService implements ModuleTypeResolverInterface
 {
     /**

@@ -8,6 +8,9 @@ use PoP\ComponentModel\Engine\Engine as UpstreamEngine;
 use PoP\Engine\Exception\ContractNotSatisfiedException;
 use PoP\LooseContracts\LooseContractManagerInterface;
 
+use function sprintf;
+use function implode;
+
 class Engine extends UpstreamEngine
 {
     private ?LooseContractManagerInterface $looseContractManager = null;

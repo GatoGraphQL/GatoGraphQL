@@ -7,6 +7,8 @@ namespace PoP\RootWP\Exception;
 use stdClass;
 use WP_Error;
 
+use function is_array;
+
 trait WPErrorDataProcessorTrait
 {
     protected function getWPErrorData(WP_Error $wpError): ?stdClass

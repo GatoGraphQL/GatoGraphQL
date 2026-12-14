@@ -10,6 +10,8 @@ use PoPCMSSchema\CustomPosts\ModuleConfiguration as CustomPostsModuleConfigurati
 use PoP\ComponentModel\App;
 use PoP\ComponentModel\FilterInputs\AbstractValueToQueryFilterInput;
 
+use function array_intersect;
+
 class UnionCustomPostTypesFilterInput extends AbstractValueToQueryFilterInput
 {
     protected function getQueryArgKey(): string

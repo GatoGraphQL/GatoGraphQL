@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 use GuzzleHttp\RequestOptions;
 use PHPUnitForGatoGraphQL\GatoGraphQL\Integration\ApplicationPasswordUsersInterface;
 
+use function sprintf;
+
 trait RequestPluginRESTAPIWebserverRequestTestTrait
 {
     use RequestRESTAPIWebserverRequestTestTrait;

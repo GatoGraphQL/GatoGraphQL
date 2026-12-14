@@ -9,6 +9,10 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use stdClass;
 
+use function array_values;
+use function array_intersect;
+use function array_diff;
+
 trait EntityObjectTypeFieldResolverTrait
 {
     /**

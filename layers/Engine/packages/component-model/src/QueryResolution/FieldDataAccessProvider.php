@@ -10,6 +10,10 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Services\StandaloneServiceTrait;
 use SplObjectStorage;
 
+use function iterator_to_array;
+use function count;
+use function sprintf;
+
 /**
  * Class to retrieve the values contained in Field Arguments.
  *
@@ -85,7 +89,7 @@ class FieldDataAccessProvider implements FieldDataAccessProviderInterface
          * (only the UnionTypeResolver will add data for more than one ObjectTypeResolver)
          */
         if ($objectTypeResolver === null) {
-            $objectTypeResolvers = \iterator_to_array($objectTypeResolverObjectFieldData);
+            $objectTypeResolvers = iterator_to_array($objectTypeResolverObjectFieldData);
             $objectTypeResolverCount = count($objectTypeResolvers);
             if ($objectTypeResolverCount > 1) {
                 throw new ShouldNotHappenException(

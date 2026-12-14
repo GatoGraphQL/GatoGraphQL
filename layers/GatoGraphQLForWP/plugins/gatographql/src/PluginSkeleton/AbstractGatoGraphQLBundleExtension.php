@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\PluginSkeleton;
 
+use function array_map;
+
 abstract class AbstractGatoGraphQLBundleExtension extends AbstractBundleExtension
 {
     use GatoGraphQLExtensionTrait;

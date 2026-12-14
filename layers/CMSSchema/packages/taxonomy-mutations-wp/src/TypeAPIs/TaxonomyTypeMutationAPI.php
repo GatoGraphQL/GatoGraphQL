@@ -14,6 +14,7 @@ use WP_Error;
 use function wp_delete_term;
 use function wp_insert_term;
 use function wp_update_term;
+use function array_key_exists;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

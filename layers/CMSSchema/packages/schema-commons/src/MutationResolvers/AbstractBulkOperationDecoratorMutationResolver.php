@@ -15,6 +15,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\ComponentModel\QueryResolution\InputObjectListItemSubpropertyFieldDataAccessor;
 use PoP\Root\Exception\AbstractException;
 
+use function is_integer;
+
 abstract class AbstractBulkOperationDecoratorMutationResolver extends AbstractMutationResolver
 {
     private ?ObjectDictionaryInterface $objectDictionary = null;

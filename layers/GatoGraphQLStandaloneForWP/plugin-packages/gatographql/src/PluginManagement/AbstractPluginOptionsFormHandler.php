@@ -11,6 +11,10 @@ use GatoGraphQL\GatoGraphQL\PluginManagement\PluginOptionsFormHandler as Upstrea
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use PoP\ComponentModel\App;
 
+use function in_array;
+use function array_values;
+use function array_filter;
+
 abstract class AbstractPluginOptionsFormHandler extends UpstreamPluginOptionsFormHandler
 {
     /**

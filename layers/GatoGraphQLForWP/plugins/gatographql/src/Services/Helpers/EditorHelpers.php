@@ -6,6 +6,12 @@ namespace GatoGraphQL\GatoGraphQL\Services\Helpers;
 
 use WP_Post;
 
+use function is_admin;
+use function in_array;
+use function post_type_exists;
+use function is_null;
+use function get_post;
+
 class EditorHelpers
 {
     /**
@@ -22,7 +28,7 @@ class EditorHelpers
         // since $typenow has not been initialized yet
         // Hence, recreate the logic to get post type from URL if we are on post-new.php, or
         // from edited post in post.php
-        if (!\is_admin()) {
+        if (!is_admin()) {
             return null;
         }
         global $pagenow;
@@ -31,7 +37,7 @@ class EditorHelpers
         }
         $typenow = null;
         if ('post-new.php' === $pagenow) {
-            if (isset($_REQUEST['post_type']) && \post_type_exists(sanitize_text_field($_REQUEST['post_type']))) {
+            if (isset($_REQUEST['post_type']) && post_type_exists(sanitize_text_field($_REQUEST['post_type']))) {
                 $typenow = sanitize_text_field($_REQUEST['post_type']);
             };
         } elseif ('post.php' === $pagenow) {
@@ -44,7 +50,7 @@ class EditorHelpers
                 $post_id = (int) $_POST['post_ID'];
             }
             if (!is_null($post_id)) {
-                $post = \get_post($post_id);
+                $post = get_post($post_id);
                 if (!is_null($post)) {
                     $typenow = $post->post_type;
                 }
@@ -62,7 +68,7 @@ class EditorHelpers
      */
     public function getEditingPostID(): ?int
     {
-        if (!\is_admin()) {
+        if (!is_admin()) {
             return null;
         }
         /** @global string */

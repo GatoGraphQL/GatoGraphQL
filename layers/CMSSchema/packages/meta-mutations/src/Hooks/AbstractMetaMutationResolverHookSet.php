@@ -16,6 +16,8 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use stdClass;
 
+use function array_keys;
+
 abstract class AbstractMetaMutationResolverHookSet extends AbstractHookSet
 {
     use MutateEntityMetaMutationResolverTrait;

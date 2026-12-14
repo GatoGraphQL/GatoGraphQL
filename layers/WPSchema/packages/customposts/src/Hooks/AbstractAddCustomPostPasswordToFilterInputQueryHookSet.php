@@ -7,6 +7,8 @@ namespace PoPWPSchema\CustomPosts\Hooks;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function array_key_exists;
+
 abstract class AbstractAddCustomPostPasswordToFilterInputQueryHookSet extends AbstractHookSet
 {
     protected function init(): void

@@ -6,6 +6,10 @@ namespace PoP\FileStore\Store;
 
 use PoP\FileStore\File\AbstractFile;
 
+use function json_encode;
+use function is_null;
+use function json_decode;
+
 class JSONFileStore extends FileStore
 {
     public function save(AbstractFile $file, mixed $contents): void

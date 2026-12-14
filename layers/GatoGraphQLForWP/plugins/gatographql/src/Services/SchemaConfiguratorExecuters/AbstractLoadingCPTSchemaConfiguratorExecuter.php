@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\AppHelpers;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\EndpointBlockHelpers;
 use PoP\Root\App;
 
+use function is_singular;
+
 abstract class AbstractLoadingCPTSchemaConfiguratorExecuter extends AbstractSchemaConfiguratorExecuter
 {
     private ?EndpointBlockHelpers $endpointBlockHelpers = null;
@@ -35,7 +37,7 @@ abstract class AbstractLoadingCPTSchemaConfiguratorExecuter extends AbstractSche
 
     protected function isSchemaConfiguratorActive(): bool
     {
-        if (!\is_singular($this->getCustomPostType())) {
+        if (!is_singular($this->getCustomPostType())) {
             return false;
         }
         $customPostID = App::getState(['routing', 'queried-object-id']);

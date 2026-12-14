@@ -8,6 +8,10 @@ use GatoGraphQL\GatoGraphQL\Registries\CustomPostTypeRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\CustomPostTypeInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\GraphQLEndpointCustomPostTypeInterface;
 
+use function array_map;
+use function array_values;
+use function array_filter;
+
 /**
  * It comprises the endpoint and the persisted query CPTs
  */

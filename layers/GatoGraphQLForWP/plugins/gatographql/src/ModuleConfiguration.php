@@ -8,6 +8,11 @@ use PoPSchema\Logger\Enums\LoggerSeverity;
 use PoP\Root\Module\AbstractModuleConfiguration;
 use PoP\Root\Module\EnvironmentValueHelpers;
 
+use function __;
+use function array_values;
+use function array_filter;
+use function array_map;
+
 class ModuleConfiguration extends AbstractModuleConfiguration
 {
     /**
@@ -32,7 +37,7 @@ class ModuleConfiguration extends AbstractModuleConfiguration
     public function getNoItemsSelectedLabel(): string
     {
         $envVariable = Environment::NO_ITEMS_SELECTED_LABEL;
-        $defaultValue = \__('(none selected)', 'gatographql');
+        $defaultValue = __('(none selected)', 'gatographql');
 
         return $this->retrieveConfigurationValueOrUseDefault(
             $envVariable,
@@ -46,7 +51,7 @@ class ModuleConfiguration extends AbstractModuleConfiguration
     public function getSettingsValueLabel(): string
     {
         $envVariable = Environment::SETTINGS_VALUE_LABEL;
-        $defaultValue = \__('🟡 Default', 'gatographql');
+        $defaultValue = __('🟡 Default', 'gatographql');
 
         return $this->retrieveConfigurationValueOrUseDefault(
             $envVariable,

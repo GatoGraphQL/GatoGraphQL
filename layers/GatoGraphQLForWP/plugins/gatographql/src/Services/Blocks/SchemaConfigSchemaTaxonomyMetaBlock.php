@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\MetaSchemaTypeModuleResolver;
 
+use function __;
+
 class SchemaConfigSchemaTaxonomyMetaBlock extends AbstractSchemaConfigSchemaMetaBlock
 {
     use MainPluginBlockTrait;
@@ -28,7 +30,7 @@ class SchemaConfigSchemaTaxonomyMetaBlock extends AbstractSchemaConfigSchemaMeta
 
     protected function getBlockTitle(): string
     {
-        return \__('Taxonomy Meta', 'gatographql');
+        return __('Taxonomy Meta', 'gatographql');
     }
 
     /**

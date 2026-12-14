@@ -9,6 +9,9 @@ use GatoGraphQL\GatoGraphQL\Services\Taxonomies\GraphQLEndpointCategoryTaxonomy;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use WP_Term;
 
+use function get_term_by;
+use function get_posts;
+
 class PluginSetupDataHelpers
 {
     public static function getEndpointCategoryID(string $slug): ?int
@@ -18,7 +21,7 @@ class PluginSetupDataHelpers
         $graphQLEndpointCategoryTaxonomy = $instanceManager->getInstance(GraphQLEndpointCategoryTaxonomy::class);
 
         /** @var WP_Term|false */
-        $endpointCategoryTerm = \get_term_by('slug', $slug, $graphQLEndpointCategoryTaxonomy->getTaxonomy());
+        $endpointCategoryTerm = get_term_by('slug', $slug, $graphQLEndpointCategoryTaxonomy->getTaxonomy());
         if ($endpointCategoryTerm instanceof WP_Term) {
             return $endpointCategoryTerm->term_id;
         }
@@ -38,7 +41,7 @@ class PluginSetupDataHelpers
         $graphQLSchemaConfigurationCustomPostType = $instanceManager->getInstance(GraphQLSchemaConfigurationCustomPostType::class);
 
         /** @var array<string|int> */
-        $schemaConfigurations = \get_posts([
+        $schemaConfigurations = get_posts([
             'name' => $slug,
             'post_type' => $graphQLSchemaConfigurationCustomPostType->getCustomPostType(),
             'post_status' => $status,

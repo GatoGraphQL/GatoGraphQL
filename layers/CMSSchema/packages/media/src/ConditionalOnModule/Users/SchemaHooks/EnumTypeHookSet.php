@@ -11,6 +11,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Media\ConditionalOnModule\Users\Constants\MediaItemOrderBy;
 use PoPCMSSchema\Media\TypeResolvers\EnumType\MediaItemOrderByEnumTypeResolver;
 
+use function array_merge;
+
 class EnumTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

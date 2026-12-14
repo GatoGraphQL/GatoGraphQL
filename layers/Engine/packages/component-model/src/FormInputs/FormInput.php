@@ -6,6 +6,10 @@ namespace PoP\ComponentModel\FormInputs;
 
 use PoP\Root\App;
 
+use function is_array;
+use function array_filter;
+use function array_key_exists;
+
 class FormInput
 {
     public readonly string $name;

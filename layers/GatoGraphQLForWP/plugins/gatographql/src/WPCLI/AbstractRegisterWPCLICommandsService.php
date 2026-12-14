@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\StaticHelpers\WPCLIHelpers;
 use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 use WP_CLI;
 
+use function call_user_func;
+
 abstract class AbstractRegisterWPCLICommandsService extends AbstractAutomaticallyInstantiatedService
 {
     public function initialize(): void

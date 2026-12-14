@@ -10,6 +10,12 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\EndpointHelpers;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\MenuPageHelper;
 use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 
+use function add_action;
+use function get_current_screen;
+use function substr;
+use function strlen;
+use function sprintf;
+
 abstract class AbstractMenuPage extends AbstractAutomaticallyInstantiatedService implements MenuPageInterface
 {
     use EnqueuePluginAssetsTrait;
@@ -61,7 +67,7 @@ abstract class AbstractMenuPage extends AbstractAutomaticallyInstantiatedService
      */
     public function initialize(): void
     {
-        \add_action(
+        add_action(
             'admin_enqueue_scripts',
             $this->maybeEnqueueAssets(...)
         );
@@ -86,7 +92,7 @@ abstract class AbstractMenuPage extends AbstractAutomaticallyInstantiatedService
     protected function isCurrentScreen(): bool
     {
         // Check we are on the specific screen
-        $currentScreen = \get_current_screen();
+        $currentScreen = get_current_screen();
         if ($currentScreen === null) {
             return false;
         }

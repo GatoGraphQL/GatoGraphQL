@@ -20,6 +20,7 @@ use function wp_insert_post;
 use function wp_slash;
 use function wp_trash_post;
 use function wp_update_post;
+use function sprintf;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

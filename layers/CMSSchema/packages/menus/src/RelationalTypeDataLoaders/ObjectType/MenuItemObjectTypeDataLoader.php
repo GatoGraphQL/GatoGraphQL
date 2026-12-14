@@ -7,6 +7,8 @@ namespace PoPCMSSchema\Menus\RelationalTypeDataLoaders\ObjectType;
 use PoP\ComponentModel\RelationalTypeDataLoaders\ObjectType\AbstractObjectTypeDataLoader;
 use PoPCMSSchema\Menus\RuntimeRegistries\MenuItemRuntimeRegistryInterface;
 
+use function array_map;
+
 class MenuItemObjectTypeDataLoader extends AbstractObjectTypeDataLoader
 {
     private ?MenuItemRuntimeRegistryInterface $menuItemRuntimeRegistry = null;

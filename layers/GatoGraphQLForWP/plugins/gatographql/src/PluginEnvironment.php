@@ -6,6 +6,13 @@ namespace GatoGraphQL\GatoGraphQL;
 
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PluginEnvironmentHelpers;
 
+use function getenv;
+use function strtolower;
+use function rtrim;
+use function constant;
+
+use const DIRECTORY_SEPARATOR;
+
 class PluginEnvironment
 {
     public final const DISABLE_CONTAINER_CACHING = 'DISABLE_CONTAINER_CACHING';
@@ -46,7 +53,7 @@ class PluginEnvironment
         }
 
         $dirName = $mainPlugin->getPluginWPContentFolderName();
-        return $baseCacheDir . \DIRECTORY_SEPARATOR . $dirName;
+        return $baseCacheDir . DIRECTORY_SEPARATOR . $dirName;
     }
 
     /**
@@ -61,7 +68,7 @@ class PluginEnvironment
      */
     public static function getCacheDir(): string
     {
-        return static::getGatoGraphQLDynamicFileStorageDir() . \DIRECTORY_SEPARATOR . 'cache';
+        return static::getGatoGraphQLDynamicFileStorageDir() . DIRECTORY_SEPARATOR . 'cache';
 
         // This is under wp-content/plugins/gatographql/cache
         // return dirname(__FILE__, 2) . \DIRECTORY_SEPARATOR . 'cache';
@@ -72,6 +79,6 @@ class PluginEnvironment
      */
     public static function getLogsDir(): string
     {
-        return static::getGatoGraphQLDynamicFileStorageDir() . \DIRECTORY_SEPARATOR . 'logs';
+        return static::getGatoGraphQLDynamicFileStorageDir() . DIRECTORY_SEPARATOR . 'logs';
     }
 }

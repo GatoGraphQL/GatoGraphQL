@@ -7,6 +7,8 @@ namespace PoPWPSchema\PageBuilder\TypeResolvers\EnumType;
 use PoPWPSchema\PageBuilder\Services\PageBuilderServiceInterface;
 use PoPSchema\SchemaCommons\TypeResolvers\ScalarType\AbstractEnumStringScalarTypeResolver;
 
+use function array_keys;
+
 class PageBuilderProvidersEnumStringTypeResolver extends AbstractEnumStringScalarTypeResolver
 {
     private ?PageBuilderServiceInterface $pageBuilderService = null;

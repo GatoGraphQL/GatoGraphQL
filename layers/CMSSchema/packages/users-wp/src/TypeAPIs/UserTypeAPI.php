@@ -19,6 +19,18 @@ use function get_users;
 use function esc_sql;
 use function get_userdata;
 use function remove_action;
+use function wp_parse_args;
+use function implode;
+use function count;
+use function sprintf;
+use function is_array;
+use function trim;
+use function ltrim;
+use function rtrim;
+use function strpos;
+use function explode;
+use function str_replace;
+use function is_object;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
@@ -110,7 +122,7 @@ class UserTypeAPI extends AbstractUserTypeAPI
         // Execute the query. Original solution from:
         // @see https://developer.wordpress.org/reference/functions/get_users/#source
         // Only difference: use `total_count` => true, `get_total` instead of `get_results`
-        $args                = \wp_parse_args($query);
+        $args                = wp_parse_args($query);
         $args['count_total'] = true;
         $user_search = new WP_User_Query($args);
         $ret = (int) $user_search->get_total();

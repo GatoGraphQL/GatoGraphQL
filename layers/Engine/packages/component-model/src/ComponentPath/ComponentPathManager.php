@@ -7,6 +7,8 @@ namespace PoP\ComponentModel\ComponentPath;
 use PoP\ComponentModel\Component\Component;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function array_pop;
+
 class ComponentPathManager implements ComponentPathManagerInterface
 {
     /**

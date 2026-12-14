@@ -6,6 +6,15 @@ namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function substr;
+use function strlen;
+use function file_exists;
+use function strpos;
+use function sprintf;
+use function is_numeric;
+
+use const DIRECTORY_SEPARATOR;
+
 abstract class AbstractFixtureQueryExecutionGraphQLServerTestCase extends AbstractGraphQLServerTestCase
 {
     use FixtureQueryExecutionGraphQLServerTestCaseTrait;
@@ -79,7 +88,7 @@ abstract class AbstractFixtureQueryExecutionGraphQLServerTestCase extends Abstra
              * append it to the named dataset
              */
             $graphQLFilesSubfolder = substr($filePath, strlen($fixtureFolder) + 1);
-            $dataName = ($graphQLFilesSubfolder !== '' ? $graphQLFilesSubfolder . \DIRECTORY_SEPARATOR : '') . $fileName;
+            $dataName = ($graphQLFilesSubfolder !== '' ? $graphQLFilesSubfolder . DIRECTORY_SEPARATOR : '') . $fileName;
 
             /**
              * Make sure the test is not temporarily disabled
@@ -90,7 +99,7 @@ abstract class AbstractFixtureQueryExecutionGraphQLServerTestCase extends Abstra
 
             $graphQLResponseFile = static::getGraphQLResponseFile($filePath, $fileName);
             $graphQLVariablesFile = static::getGraphQLVariablesFile($filePath, $fileName);
-            if (!\file_exists($graphQLVariablesFile)) {
+            if (!file_exists($graphQLVariablesFile)) {
                 $graphQLVariablesFile = null;
             }
 
@@ -110,7 +119,7 @@ abstract class AbstractFixtureQueryExecutionGraphQLServerTestCase extends Abstra
              * other results"
              */
             $graphQLResponseForOperationFileNameFileInfos = static::findFilesInDirectory(
-                $responseFixtureFolder . ($graphQLFilesSubfolder !== '' ? \DIRECTORY_SEPARATOR . $graphQLFilesSubfolder : ''),
+                $responseFixtureFolder . ($graphQLFilesSubfolder !== '' ? DIRECTORY_SEPARATOR . $graphQLFilesSubfolder : ''),
                 [$fileName . ':*.json'],
                 ['*.disabled.json', '*.var.json'],
             );
@@ -119,7 +128,7 @@ abstract class AbstractFixtureQueryExecutionGraphQLServerTestCase extends Abstra
                 $operationFileName = $graphQLResponseForOperationFileInfo->getFilenameWithoutExtension();
                 $operationName = substr($operationFileName, strpos($operationFileName, ':') + 1);
                 $graphQLVariablesForOperationFile = static::getGraphQLVariablesFile($filePath, $fileName . ':' . $operationName);
-                if (!\file_exists($graphQLVariablesForOperationFile)) {
+                if (!file_exists($graphQLVariablesForOperationFile)) {
                     $graphQLVariablesForOperationFile = $graphQLVariablesFile;
                 }
                 $operationDataName = sprintf(

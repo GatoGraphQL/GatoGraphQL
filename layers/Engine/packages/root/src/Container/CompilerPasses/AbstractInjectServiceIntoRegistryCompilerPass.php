@@ -6,6 +6,8 @@ namespace PoP\Root\Container\CompilerPasses;
 
 use PoP\Root\Container\ContainerBuilderWrapperInterface;
 
+use function is_a;
+
 abstract class AbstractInjectServiceIntoRegistryCompilerPass extends AbstractCompilerPass
 {
     use AutoconfigurableServicesCompilerPassTrait;

@@ -11,6 +11,8 @@ use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 
+use function implode;
+
 final class AdditionalDowngradeRectorAfterConfigsCommand extends AbstractSymplifyCommand
 {
     /**

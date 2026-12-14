@@ -14,6 +14,8 @@ use PoPCMSSchema\SchemaCommons\DataLoading\ReturnTypes;
 use WP_Post;
 
 use function get_post;
+use function array_merge;
+use function get_page_by_path;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
@@ -135,7 +137,7 @@ class PageTypeAPI extends AbstractCustomPostTypeAPI implements PageTypeAPIInterf
             $exposeSensitiveDataInSchema = $moduleConfiguration->exposeSensitiveDataInSchema();
             foreach ($paths as $path) {
                 /** @var WP_Post|null */
-                $page = \get_page_by_path($path);
+                $page = get_page_by_path($path);
                 if ($page === null) {
                     continue;
                 }

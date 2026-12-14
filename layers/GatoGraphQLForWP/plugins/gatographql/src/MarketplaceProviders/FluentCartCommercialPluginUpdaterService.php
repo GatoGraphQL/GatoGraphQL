@@ -11,6 +11,8 @@ use stdClass;
 use WP_Error;
 
 use function add_filter;
+use function json_decode;
+use function json_encode;
 
 /**
  * Based on code from FluentCart's `PluginUpdater` class

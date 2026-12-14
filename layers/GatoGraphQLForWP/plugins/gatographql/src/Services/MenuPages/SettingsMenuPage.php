@@ -24,6 +24,10 @@ use function array_keys;
 use function get_option;
 use function is_array;
 use function update_option;
+use function array_values;
+use function array_filter;
+use function in_array;
+use function array_map;
 
 /**
  * Settings menu page

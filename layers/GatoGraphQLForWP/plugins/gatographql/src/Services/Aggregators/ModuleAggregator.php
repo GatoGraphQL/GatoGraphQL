@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Aggregators;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function is_a;
+
 class ModuleAggregator extends AbstractBasicService
 {
     private ?ModuleRegistryInterface $moduleRegistry = null;
@@ -31,7 +33,7 @@ class ModuleAggregator extends AbstractBasicService
         $modules = [];
         foreach ($this->getModuleRegistry()->getAllModules() as $module) {
             $moduleResolver = $this->getModuleRegistry()->getModuleResolver($module);
-            if (!\is_a($moduleResolver, $class, true)) {
+            if (!is_a($moduleResolver, $class, true)) {
                 continue;
             }
             $modules[] = $module;

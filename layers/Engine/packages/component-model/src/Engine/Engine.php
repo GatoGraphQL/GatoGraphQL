@@ -55,6 +55,27 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\AbstractBasicService;
 use SplObjectStorage;
 
+use function str_replace;
+use function json_encode;
+use function preg_replace;
+use function implode;
+use function hash;
+use function in_array;
+use function array_replace_recursive;
+use function array_merge;
+use function array_map;
+use function is_null;
+use function array_merge_recursive;
+use function array_pop;
+use function is_array;
+use function reset;
+use function key;
+use function array_keys;
+use function count;
+use function array_flip;
+use function array_filter;
+use function array_values;
+
 class Engine extends AbstractBasicService implements EngineInterface
 {
     public final const CACHETYPE_IMMUTABLEDATASETSETTINGS = 'static-datasetsettings';

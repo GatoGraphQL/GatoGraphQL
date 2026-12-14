@@ -7,6 +7,9 @@ namespace PoPWPSchema\PageBuilder\TypeAPIs;
 use PoPWPSchema\PageBuilder\Services\PageBuilderServiceInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_keys;
+use function in_array;
+
 class PageBuilderTypeAPI extends AbstractBasicService implements PageBuilderTypeAPIInterface
 {
     private ?PageBuilderServiceInterface $pageBuilderService = null;

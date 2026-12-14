@@ -8,6 +8,8 @@ use PHPUnitForGatoGraphQL\WebserverRequests\AbstractDisabledClientWebserverReque
 use PHPUnitForGatoGraphQL\WebserverRequests\EnableDisableModuleWebserverRequestTestTrait;
 use PHPUnitForGatoGraphQL\WebserverRequests\RequestRESTAPIWordPressAuthenticatedUserWebserverRequestTestTrait;
 
+use function str_starts_with;
+
 /**
  * Test that disabling clients (GraphiQL/Voyager) works well
  */

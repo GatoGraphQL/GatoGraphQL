@@ -15,6 +15,20 @@ use PoP\Root\Services\AbstractBasicService;
 use function error_log;
 use function json_encode;
 use function str_pad;
+use function in_array;
+use function date;
+use function sprintf;
+use function max;
+use function array_map;
+use function strlen;
+use function file_exists;
+use function dirname;
+use function is_dir;
+use function mkdir;
+use function fopen;
+use function fclose;
+
+use const DIRECTORY_SEPARATOR;
 
 class Logger extends AbstractBasicService implements LoggerInterface
 {
@@ -65,7 +79,7 @@ class Logger extends AbstractBasicService implements LoggerInterface
 
         /** @var string */
         $logsDir = $moduleConfiguration->getLogsDir();
-        $logFile = $logsDir . \DIRECTORY_SEPARATOR . $this->generateLogFilename($loggerSource);
+        $logFile = $logsDir . DIRECTORY_SEPARATOR . $this->generateLogFilename($loggerSource);
         $hasLogFile = $this->maybeCreateLogFile($logFile);
         if (!$hasLogFile) {
             return;
@@ -170,7 +184,7 @@ class Logger extends AbstractBasicService implements LoggerInterface
             return true;
         }
 
-        $dir = \dirname($filename);
+        $dir = dirname($filename);
         if (!is_dir($dir) && @mkdir($dir, 0777, true) === false) {
             $this->getSystemLogger()->log('Can\'t create directory to store log files, under path ' . $dir);
             return false;

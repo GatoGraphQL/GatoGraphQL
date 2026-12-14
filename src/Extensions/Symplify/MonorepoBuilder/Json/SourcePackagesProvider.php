@@ -8,6 +8,11 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\Package\CustomPackageProvider;
 use PoP\PoP\Extensions\Symplify\MonorepoBuilder\Utils\PackageUtils;
 use PoP\PoP\Extensions\Symplify\MonorepoBuilder\ValueObject\CustomPackage;
 
+use function array_values;
+use function array_filter;
+use function array_map;
+use function array_diff;
+
 final class SourcePackagesProvider
 {
     public function __construct(

@@ -9,6 +9,8 @@ use PoP\ComponentModel\Constants\Params;
 use PoP\Root\FeedbackItemProviders\AbstractFeedbackItemProvider;
 use PoP\ComponentModel\Feedback\FeedbackCategories;
 
+use function sprintf;
+
 class WarningFeedbackItemProvider extends AbstractFeedbackItemProvider
 {
     public final const W1 = 'w1';

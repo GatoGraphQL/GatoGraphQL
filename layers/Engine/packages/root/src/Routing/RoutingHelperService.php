@@ -7,6 +7,10 @@ namespace PoP\Root\Routing;
 use PoP\Root\App;
 use PoP\Root\Services\AbstractBasicService;
 
+use function strpos;
+use function substr;
+use function trim;
+
 class RoutingHelperService extends AbstractBasicService implements RoutingHelperServiceInterface
 {
     private bool $requestURIInitialized = false;

@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaTypeModuleResolver;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
+use function __;
+
 class SchemaConfigSchemaSettingsBlock extends AbstractSchemaConfigSchemaAllowAccessToEntriesBlock
 {
     use MainPluginBlockTrait;
@@ -29,7 +31,7 @@ class SchemaConfigSchemaSettingsBlock extends AbstractSchemaConfigSchemaAllowAcc
 
     protected function getBlockTitle(): string
     {
-        return \__('Settings', 'gatographql');
+        return __('Settings', 'gatographql');
     }
 
     protected function getRenderBlockLabel(): string

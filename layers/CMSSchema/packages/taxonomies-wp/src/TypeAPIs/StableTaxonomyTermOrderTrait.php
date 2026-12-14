@@ -6,6 +6,10 @@ namespace PoPCMSSchema\TaxonomiesWP\TypeAPIs;
 
 use function add_filter;
 use function remove_filter;
+use function str_contains;
+use function trim;
+use function preg_replace;
+use function sprintf;
 
 trait StableTaxonomyTermOrderTrait
 {

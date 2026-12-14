@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PoP\PoP\Extensions\Symplify\MonorepoBuilder\Utils;
 
+use function str_ends_with;
+use function array_filter;
+use function str_starts_with;
+use function count;
+
 final class PackageUtils
 {
     /**

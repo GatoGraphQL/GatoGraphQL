@@ -13,6 +13,7 @@ use WP_Error;
 use function add_user_meta;
 use function delete_user_meta;
 use function update_user_meta;
+use function sprintf;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
