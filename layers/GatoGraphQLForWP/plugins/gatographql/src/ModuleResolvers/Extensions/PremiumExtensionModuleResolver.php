@@ -29,6 +29,7 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
     public const SELF_HOSTED_LLM_TRANSLATION = Plugin::NAMESPACE . '\\extensions\\self-hosted-llm-translation';
     public const TRANSLATION = Plugin::NAMESPACE . '\\extensions\\translation';
     public const WOOCOMMERCE = Plugin::NAMESPACE . '\\extensions\\woocommerce';
+    public const WPML = Plugin::NAMESPACE . '\\extensions\\wpml';
 
     /**
      * @return string[]
@@ -55,6 +56,7 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
             self::SELF_HOSTED_LLM_TRANSLATION,
             self::TRANSLATION,
             self::WOOCOMMERCE,
+            self::WPML,
         ];
     }
 
@@ -80,6 +82,7 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
             self::SELF_HOSTED_LLM_TRANSLATION => \__('Self-Hosted LLM Translation', 'gatographql'),
             self::TRANSLATION => \__('Translation', 'gatographql'),
             self::WOOCOMMERCE => \__('WooCommerce', 'gatographql'),
+            self::WPML => \__('WPML', 'gatographql'),
             default => $module,
         };
     }
@@ -106,6 +109,7 @@ class PremiumExtensionModuleResolver extends AbstractExtensionModuleResolver
             self::SELF_HOSTED_LLM_TRANSLATION => \__('Translate content to multiple languages using a Self-Hosted LLM provider.', 'gatographql'),
             self::TRANSLATION => \__('Translate content to multiple languages using any provider\'s API.', 'gatographql'),
             self::WOOCOMMERCE => \__('Integration with WooCommerce, to fetch and mutate product data.', 'gatographql'),
+            self::WPML => \__('Integration with plugin "WPML", adding fields to the schema to fetch multilingual data.', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

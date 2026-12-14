@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace PoPWPSchema\Menus\Overrides\FieldResolvers\ObjectType;
 
 use PoPCMSSchema\Menus\FieldResolvers\ObjectType\RootObjectTypeFieldResolver as UpstreamRootObjectTypeFieldResolver;
+use PoPWPSchema\Menus\Constants\HookNames;
 use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedbackStore;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
+use PoP\Root\App;
 
 class RootObjectTypeFieldResolver extends UpstreamRootObjectTypeFieldResolver
 {
@@ -32,6 +34,20 @@ class RootObjectTypeFieldResolver extends UpstreamRootObjectTypeFieldResolver
                     }
                 }
                 if ($menuParam === null) {
+                    /**
+                     * Another package may have added a member to the "by"
+                     * input, and resolve it here
+                     *
+                     * @var string|int|null
+                     */
+                    $menuID = App::applyFilters(
+                        HookNames::RESOLVE_MENU_BY,
+                        null,
+                        $by
+                    );
+                    if ($menuID !== null) {
+                        return $menuID;
+                    }
                     return parent::resolveValue($objectTypeResolver, $object, $fieldDataAccessor, $objectTypeFieldResolutionFeedbackStore);
                 }
                 $menu = wp_get_nav_menu_object($menuParam);

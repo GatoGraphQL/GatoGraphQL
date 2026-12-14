@@ -251,6 +251,7 @@ class PowerBundleExtensionModuleResolver extends AbstractBundleExtensionModuleRe
                 PremiumExtensionModuleResolver::SELF_HOSTED_LLM_TRANSLATION,
                 PremiumExtensionModuleResolver::TRANSLATION,
                 PremiumExtensionModuleResolver::WOOCOMMERCE,
+                PremiumExtensionModuleResolver::WPML,
             ],
             self::POWER_EXTENSIONS => [
                 PowerExtensionModuleResolver::ACCESS_CONTROL,
@@ -357,6 +358,7 @@ class PowerBundleExtensionModuleResolver extends AbstractBundleExtensionModuleRe
                 PremiumBundleExtensionModuleResolver::POLYLANG,
                 PremiumBundleExtensionModuleResolver::TRANSLATION,
                 PremiumBundleExtensionModuleResolver::WOOCOMMERCE,
+                PremiumBundleExtensionModuleResolver::WPML,
             ],
             self::POWER_EXTENSIONS => [
                 self::ACCESS_CONTROL,
