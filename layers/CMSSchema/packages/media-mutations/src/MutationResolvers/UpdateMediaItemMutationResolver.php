@@ -98,6 +98,11 @@ class UpdateMediaItemMutationResolver extends AbstractCreateOrUpdateMediaItemMut
 
         // Allow for additional operations
         $this->additionals($mediaItemID, $fieldDataAccessor);
+        $this->triggerExecuteCreateOrUpdateHook(
+            $mediaItemID,
+            $fieldDataAccessor,
+            $objectTypeFieldResolutionFeedbackStore,
+        );
 
         return $mediaItemID;
     }

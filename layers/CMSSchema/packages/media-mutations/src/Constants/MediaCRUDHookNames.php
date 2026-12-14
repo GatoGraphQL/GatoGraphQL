@@ -7,6 +7,7 @@ namespace PoPCMSSchema\MediaMutations\Constants;
 class MediaCRUDHookNames
 {
     public final const CREATE_OR_UPDATE_MEDIA_ITEM = __CLASS__ . ':createOrUpdateMediaItem';
+    public final const EXECUTE_CREATE_OR_UPDATE_MEDIA_ITEM = __CLASS__ . ':executeCreateOrUpdateMediaItem';
     public final const CREATE_MEDIA_ITEM = __CLASS__ . ':createMediaItem';
     public final const UPDATE_MEDIA_ITEM = __CLASS__ . ':updateMediaItem';
 
