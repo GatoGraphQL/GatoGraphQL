@@ -7,6 +7,9 @@ namespace PoPSchema\SchemaCommons\Services;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 use PHPUnit\Framework\TestCase;
 
+use function restore_error_handler;
+use function set_error_handler;
+
 class AllowOrDenySettingsServiceTest extends TestCase
 {
     private function getService(): AllowOrDenySettingsService
@@ -60,6 +63,24 @@ class AllowOrDenySettingsServiceTest extends TestCase
         $this->assertTrue(
             $service->isEntryAllowed('blogname', ['/^plugin_api_key$/'], Behaviors::DENY)
         );
+    }
+
+    public function testABrokenRegexEntryMatchesNothingWithoutAWarning(): void
+    {
+        $service = $this->getService();
+        $warnings = [];
+        set_error_handler(static function (int $errno, string $errstr) use (&$warnings): bool {
+            $warnings[] = $errstr;
+            return true;
+        });
+        try {
+            $this->assertFalse($service->isEntryAllowed('_edit_lock', ['/^_edit_[/'], Behaviors::ALLOW));
+            $this->assertTrue($service->isEntryAllowed('_edit_lock', ['/^_edit_[/', '/^_edit_/'], Behaviors::ALLOW), 'The other entries still match');
+            $this->assertTrue($service->isEntryAllowed('_edit_lock', ['/^_edit_[/'], Behaviors::DENY));
+        } finally {
+            restore_error_handler();
+        }
+        $this->assertSame([], $warnings);
     }
 
     /**
