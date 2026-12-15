@@ -10,6 +10,10 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 - The Extensions page lists the new WPML extension, which adds fields, filters and mutations to query and translate the content of a multilingual site run by WPML, and the new WPML bundle (#3488)
 
+### Improved
+
+- A license key now belongs to an extension by the product's ID in the Gato Store, not by its name, so renaming a product in the store, or an extension, keeps its license valid (#3492)
+
 ### Fixed
 
 - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click **Check again**), so WordPress offers a new release right away, instead of up to a day later (#3485)

@@ -21,6 +21,7 @@ use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolver;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\AdminHelpers;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseProductHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PluginVersionHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
@@ -448,7 +449,14 @@ class ExtensionManager extends AbstractPluginManager
         /**
          * Make sure the activated plugin is the corresponding one to the license.
          */
-        if ($extensionCommercialExtensionActivatedLicenseObjectProperties->productName !== $extensionProductName) {
+        if (
+            !LicenseProductHelpers::doesLicenseBelongToExtension(
+                $extensionCommercialExtensionActivatedLicenseObjectProperties->productName,
+                $extensionCommercialExtensionActivatedLicenseObjectProperties->productID,
+                $extensionProductName,
+                $extensionData->marketplaceProductIDs,
+            )
+        ) {
             $this->showAdminWarningNotice(
                 $extensionName,
                 'unmatching',

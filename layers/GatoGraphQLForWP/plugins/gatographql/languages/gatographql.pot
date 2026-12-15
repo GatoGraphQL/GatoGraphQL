@@ -9673,44 +9673,44 @@ msgstr ""
 msgid "Process data from external services"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:92
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:93
 #, php-format
 msgid "The extension with class '%s' has not been registered yet"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:483
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:491
 #, php-format
 msgid "The license is invalid. Please <a href=\"%s\">enter a new license key in %s</a> to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:484
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:492
 #, php-format
 msgid "The provided license key belongs to a different extension. Please <a href=\"%s\">enter the right license key in %s</a> to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:485
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:493
 #, php-format
 msgid "Please <a href=\"%s\">enter the license key in %s</a> to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:508
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:516
 msgid "The license is invalid. Please enter a new license key to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:509
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:517
 msgid "The provided license key belongs to a different extension. Please enter the right license key to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:510
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:518
 msgid "Please enter the license key to enable it"
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:514
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:522
 #, php-format
 msgid "<strong>%s</strong>: %s."
 msgstr ""
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:516
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:524
 msgid "Gato GraphQL PRO"
 msgstr ""
 
