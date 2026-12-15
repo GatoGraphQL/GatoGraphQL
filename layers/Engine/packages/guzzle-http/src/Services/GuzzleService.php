@@ -8,6 +8,8 @@ use Exception;
 use GuzzleHttp\BodySummarizer;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Promise\Each;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\Psr7\Request;
 use PoP\ComponentModel\App;
@@ -21,6 +23,11 @@ use PoP\GuzzleHTTP\UpstreamWrappers\Http\Message\ResponseWrapper;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface as UpstreamResponseInterface;
 use Throwable;
+
+use function array_values;
+use function count;
+use function ksort;
+use function max;
 
 class GuzzleService extends AbstractBasicService implements GuzzleServiceInterface
 {
@@ -126,27 +133,23 @@ class GuzzleService extends AbstractBasicService implements GuzzleServiceInterfa
      * own, and leaves it to the caller to say whether one failure fails
      * everything.
      *
+     * With a concurrency, no more requests than that are in flight at
+     * once: each one that ends lets the next one go, so that a service
+     * which limits bursts is not sent them all in the same instant.
+     *
      * @param RequestInput[] $requestInputs
+     * @param int|null $concurrency The most requests in flight at once, or `null` for all of them
      * @return array<ResponseInterface|Exception>
      *
      * @throws GuzzleHTTPRequestException
      */
-    public function sendAsyncHTTPRequestSettled(array $requestInputs): array
+    public function sendAsyncHTTPRequestSettled(array $requestInputs, ?int $concurrency = null): array
     {
         $client = $this->getClient();
         try {
-            // Build the list of promises from the URLs and the body JSON queries
-            $promises = [];
-            foreach ($requestInputs as $requestInput) {
-                $promises[] = $client->requestAsync(
-                    $requestInput->method,
-                    $requestInput->url,
-                    $requestInput->options,
-                );
-            }
-
-            // Wait for the requests to complete, even if some of them fail
-            $results = Utils::settle($promises)->wait();
+            $results = $concurrency === null || $concurrency >= count($requestInputs)
+                ? Utils::settle($this->createRequestPromises($client, $requestInputs))->wait()
+                : $this->settleRequestPromisesWithConcurrency($client, $requestInputs, max(1, $concurrency));
         } catch (Exception $exception) {
             $this->throwException($exception);
         }
@@ -167,6 +170,46 @@ class GuzzleService extends AbstractBasicService implements GuzzleServiceInterfa
                 : new GuzzleHTTPRequestException('The request failed');
         }
         return $responses;
+    }
+
+    /**
+     * @param RequestInput[] $requestInputs
+     * @return iterable<int,PromiseInterface>
+     */
+    protected function createRequestPromises(Client $client, array $requestInputs): iterable
+    {
+        foreach (array_values($requestInputs) as $position => $requestInput) {
+            yield $position => $client->requestAsync(
+                $requestInput->method,
+                $requestInput->url,
+                $requestInput->options,
+            );
+        }
+    }
+
+    /**
+     * Settle the requests as `Utils::settle` does, with no more than the
+     * concurrency of them in flight at once.
+     *
+     * @param RequestInput[] $requestInputs
+     * @return array<int,array<string,mixed>>
+     */
+    protected function settleRequestPromisesWithConcurrency(Client $client, array $requestInputs, int $concurrency): array
+    {
+        /** @var array<int,array<string,mixed>> */
+        $results = [];
+        Each::ofLimit(
+            $this->createRequestPromises($client, $requestInputs),
+            $concurrency,
+            function (mixed $value, int $position) use (&$results): void {
+                $results[$position] = ['state' => PromiseInterface::FULFILLED, 'value' => $value];
+            },
+            function (mixed $reason, int $position) use (&$results): void {
+                $results[$position] = ['state' => PromiseInterface::REJECTED, 'reason' => $reason];
+            },
+        )->wait();
+        ksort($results);
+        return $results;
     }
 
     /**
