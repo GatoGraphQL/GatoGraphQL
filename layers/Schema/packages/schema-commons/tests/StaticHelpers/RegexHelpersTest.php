@@ -39,10 +39,10 @@ class RegexHelpersTest extends TestCase
     public static function brokenRegexProvider(): array
     {
         return [
-            'No delimiter' => ['allo', 'Delimiter must not be alphanumeric'],
-            'No ending delimiter' => ['/allo', 'No ending delimiter'],
+            'No delimiter' => ['hello', 'Delimiter must not be alphanumeric'],
+            'No ending delimiter' => ['/hello', 'No ending delimiter'],
             'Unclosed bracket' => ['/^_edit_[/', 'missing terminating ]'],
-            'Unknown modifier' => ['/allo/Q', 'Unknown modifier'],
+            'Unknown modifier' => ['/hello/Q', 'Unknown modifier'],
         ];
     }
 
@@ -61,7 +61,7 @@ class RegexHelpersTest extends TestCase
     public static function validRegexProvider(): array
     {
         return [
-            'Slashes' => ['/allo/'],
+            'Slashes' => ['/hello/'],
             'Hashes, with modifiers' => ['#^_edit_.*$#iu'],
             'Matching nothing in an empty string' => ['/.+/'],
         ];
