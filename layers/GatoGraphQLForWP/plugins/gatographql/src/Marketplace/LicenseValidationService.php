@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Marketplace;
 
+use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseProductHelpers;
 use GatoGraphQL\GatoGraphQL\Container\ContainerManagerInterface;
 use GatoGraphQL\GatoGraphQL\Facades\Settings\OptionNamespacerFacade;
 use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
@@ -201,6 +202,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -267,6 +269,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -328,6 +331,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -470,12 +474,16 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
         return $commercialExtensionActivatedLicenseEntries;
     }
 
+    /**
+     * @param array<string,string|int> $extensionMarketplaceProductIDs Key: marketplaceVersion, value: ID
+     */
     protected function showAdminMessagesOnLicenseOperationSuccess(
         string $extensionSlug,
         string $extensionName,
         CommercialExtensionActivatedLicenseObjectProperties $commercialExtensionActivatedLicenseObjectProperties,
         string $successMessage,
         string $formSettingName,
+        array $extensionMarketplaceProductIDs = [],
     ): void {
         /**
          * Make sure this method is invoked only when
@@ -493,7 +501,14 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
             'success'
         );
 
-        if ($commercialExtensionActivatedLicenseObjectProperties->productName === $extensionName) {
+        if (
+            LicenseProductHelpers::doesLicenseBelongToExtension(
+                $commercialExtensionActivatedLicenseObjectProperties->productName,
+                $commercialExtensionActivatedLicenseObjectProperties->productID,
+                $extensionName,
+                $extensionMarketplaceProductIDs,
+            )
+        ) {
             return;
         }
 
