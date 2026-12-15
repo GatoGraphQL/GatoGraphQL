@@ -255,6 +255,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 * Fixed - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click <strong>Check again</strong>), so WordPress offers a new release right away, instead of up to a day later (#3485)
 * Fixed - After an update through WP-CLI (such as <code>wp plugin update</code> or <code>wp plugin install --force</code>), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
 * Fixed - An entry in an allowlist or denylist (such as the option names of <strong>Settings</strong>, or the meta keys of <strong>Custom Post Meta</strong>) written as a regex that PHP can't read, such as <code>/^_edit_[/</code>, no longer makes PHP log a warning every time the plugin checks it; the entry still matches nothing (#3490)
+* Fixed - Field <code>Menu.locations</code> no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
 
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)
