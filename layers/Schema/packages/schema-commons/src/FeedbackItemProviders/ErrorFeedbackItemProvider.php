@@ -10,6 +10,7 @@ use PoP\ComponentModel\Feedback\FeedbackCategories;
 class ErrorFeedbackItemProvider extends AbstractFeedbackItemProvider
 {
     public final const E1 = 'e1';
+    public final const E2 = 'e2';
 
     /**
      * @return string[]
@@ -18,6 +19,7 @@ class ErrorFeedbackItemProvider extends AbstractFeedbackItemProvider
     {
         return [
             self::E1,
+            self::E2,
         ];
     }
 
@@ -25,6 +27,7 @@ class ErrorFeedbackItemProvider extends AbstractFeedbackItemProvider
     {
         return match ($code) {
             self::E1 => $this->__('The execution of the regex replace produced error: \'%s\'', 'gatographql'),
+            self::E2 => $this->__('The regex `%s` is not valid: %s', 'gatographql'),
             default => parent::getMessagePlaceholder($code),
         };
     }

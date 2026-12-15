@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PoPSchema\SchemaCommons\Services;
 
+use PoPSchema\SchemaCommons\StaticHelpers\RegexHelpers;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
 use function array_filter;
@@ -39,8 +40,16 @@ class AllowOrDenySettingsService implements AllowOrDenySettingsServiceInterface
                     (str_starts_with($termOrRegex, '/') && str_ends_with($termOrRegex, '/'))
                     || (str_starts_with($termOrRegex, '#') && str_ends_with($termOrRegex, '#'))
                 ) {
-                    return preg_match($termOrRegex . 'i', $name) === 1
-                        || preg_match($termOrRegex . 'i', $normalizedName) === 1;
+                    /**
+                     * An entry that is not a valid regex matches nothing,
+                     * without PHP warning about it on every check.
+                     */
+                    $regex = $termOrRegex . 'i';
+                    if (!RegexHelpers::isValidRegex($regex)) {
+                        return false;
+                    }
+                    return preg_match($regex, $name) === 1
+                        || preg_match($regex, $normalizedName) === 1;
                 }
                 // Check it's a full match
                 return $this->normalizeEntryName($termOrRegex) === $normalizedName;
