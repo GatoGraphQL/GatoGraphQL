@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
-"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: es\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -14005,10 +14005,15 @@ msgstr ""
 msgid " "
 msgstr " "
 
-#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:27
+#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:29
 #, php-format
 msgid "The execution of the regex replace produced error: '%s'"
 msgstr "La ejecución del reemplazo de expresión regular produjo el error: '%s'"
+
+#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:30
+#, php-format
+msgid "The regex `%s` is not valid: %s"
+msgstr "La expresión regular `%s` no es válida: %s"
 
 #: Schema/packages/schema-commons/src/FeedbackItemProviders/InputValueCoercionErrorFeedbackItemProvider.php:29
 #, php-format

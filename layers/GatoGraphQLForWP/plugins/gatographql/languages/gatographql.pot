@@ -11626,9 +11626,14 @@ msgstr ""
 msgid " "
 msgstr ""
 
-#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:27
+#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:29
 #, php-format
 msgid "The execution of the regex replace produced error: '%s'"
+msgstr ""
+
+#: Schema/packages/schema-commons/src/FeedbackItemProviders/ErrorFeedbackItemProvider.php:30
+#, php-format
+msgid "The regex `%s` is not valid: %s"
 msgstr ""
 
 #: Schema/packages/schema-commons/src/FeedbackItemProviders/InputValueCoercionErrorFeedbackItemProvider.php:29
