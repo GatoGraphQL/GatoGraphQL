@@ -13,6 +13,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 ### Improved
 
 - A license key now belongs to an extension by the product's ID in the Gato Store, not by its name, so renaming a product in the store, or an extension, keeps its license valid (#3492)
+- The license settings list the main plugin first, and then the extensions sorted by the name they show, instead of by their slug (#3494)
 
 ### Fixed
 
