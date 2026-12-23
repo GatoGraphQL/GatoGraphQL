@@ -11368,12 +11368,12 @@ msgstr "Webhook"
 msgid "Process data from external services"
 msgstr "Xử lý dữ liệu từ các dịch vụ bên ngoài"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:93
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:95
 #, php-format
 msgid "The extension with class '%s' has not been registered yet"
 msgstr "Tiện mở rộng với class '%s' chưa được đăng ký"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:491
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:493
 #, php-format
 msgid ""
 "The license is invalid. Please <a href=\"%s\">enter a new license key in %s</"
@@ -11382,7 +11382,7 @@ msgstr ""
 "Giấy phép không hợp lệ. Vui lòng <a href=\"%s\">nhập khóa giấy phép mới "
 "trong %s</a> để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:492
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:494
 #, php-format
 msgid ""
 "The provided license key belongs to a different extension. Please <a "
@@ -11391,16 +11391,16 @@ msgstr ""
 "Khóa giấy phép được cung cấp thuộc về một tiện mở rộng khác. Vui lòng <a "
 "href=\"%s\">nhập khóa giấy phép đúng trong %s</a> để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:493
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:495
 #, php-format
 msgid "Please <a href=\"%s\">enter the license key in %s</a> to enable it"
 msgstr "Vui lòng <a href=\"%s\">nhập khóa giấy phép trong %s</a> để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:516
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:518
 msgid "The license is invalid. Please enter a new license key to enable it"
 msgstr "Giấy phép không hợp lệ. Vui lòng nhập khóa giấy phép mới để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:517
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:519
 msgid ""
 "The provided license key belongs to a different extension. Please enter the "
 "right license key to enable it"
@@ -11408,16 +11408,16 @@ msgstr ""
 "Khóa giấy phép được cung cấp thuộc về một tiện mở rộng khác. Vui lòng nhập "
 "khóa giấy phép đúng để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:518
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:520
 msgid "Please enter the license key to enable it"
 msgstr "Vui lòng nhập khóa giấy phép để kích hoạt"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:522
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:524
 #, php-format
 msgid "<strong>%s</strong>: %s."
 msgstr "<strong>%s</strong>: %s."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:524
+#: GatoGraphQLForWP/plugins/gatographql/src/PluginManagement/ExtensionManager.php:526
 msgid "Gato GraphQL PRO"
 msgstr "Gato GraphQL PRO"
 

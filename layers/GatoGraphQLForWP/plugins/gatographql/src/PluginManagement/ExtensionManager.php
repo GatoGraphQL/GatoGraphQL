@@ -36,7 +36,9 @@ use function in_array;
 use function add_action;
 use function printf;
 use function array_map;
-use function ksort;
+use function strcasecmp;
+use function strcmp;
+use function uksort;
 
 class ExtensionManager extends AbstractPluginManager
 {
@@ -568,16 +570,31 @@ class ExtensionManager extends AbstractPluginManager
     }
 
     /**
+     * The main plugin goes first, when it has a license of its own, and
+     * the extensions follow sorted by their product name, as the list
+     * shows that name.
+     *
      * @return array<string,string> Extension Slug => Extension Product Name
      */
     public function getCommercialExtensionSlugProductNames(): array
     {
         if ($this->commercialExtensionSlugProductNames === null) {
-            $this->commercialExtensionSlugProductNames = array_map(
+            $commercialExtensionSlugProductNames = array_map(
                 fn (ActiveLicenseCommercialExtensionData $extensionData) => $extensionData->productName,
                 $this->getAllLicenseCommercialExtensionSlugDataEntries(),
             );
-            ksort($this->commercialExtensionSlugProductNames);
+            $mainPluginSlug = PluginApp::getMainPluginManager()->getPlugin()->getPluginSlug();
+            uksort(
+                $commercialExtensionSlugProductNames,
+                function (string $slug, string $otherSlug) use ($commercialExtensionSlugProductNames, $mainPluginSlug): int {
+                    if ($slug === $mainPluginSlug || $otherSlug === $mainPluginSlug) {
+                        return ($otherSlug === $mainPluginSlug) <=> ($slug === $mainPluginSlug);
+                    }
+                    return strcasecmp($commercialExtensionSlugProductNames[$slug], $commercialExtensionSlugProductNames[$otherSlug])
+                        ?: strcmp($slug, $otherSlug);
+                }
+            );
+            $this->commercialExtensionSlugProductNames = $commercialExtensionSlugProductNames;
         }
         return $this->commercialExtensionSlugProductNames;
     }
