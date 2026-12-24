@@ -8317,7 +8317,7 @@ msgid "Disabled"
 msgstr "無効"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:575
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:565
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:548
 msgid "Description"
 msgstr "説明"
 
@@ -11613,54 +11613,54 @@ msgstr "APIレスポンスに追加するカスタムヘッダー"
 msgid "Expose self fields in the schema?"
 msgstr "スキーマでselfフィールドを公開しますか？"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:756
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:739
 #, php-format
 msgid "<p class=\"%s\"><strong>Description: </strong>%s</p>"
 msgstr "<p class=\"%s\"><strong>説明: </strong>%s</p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:961
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:962
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:944
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:945
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:85
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:86
 #, php-format
 msgid "Add New %s"
 msgstr "新しい %s を追加"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:963
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:946
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:83
 #, php-format
 msgid "Edit %s"
 msgstr "%s を編集"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:964
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:947
 #, php-format
 msgid "New %s"
 msgstr "新しい %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:966
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:949
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:87
 #, php-format
 msgid "View %s"
 msgstr "%s を表示"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:967
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:950
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:81
 #, php-format
 msgid "Search %s"
 msgstr "%s を検索"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:968
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:951
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:92
 #, php-format
 msgid "No %s found"
 msgstr "%s が見つかりません"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:969
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
 #, php-format
 msgid "No %s found in Trash"
 msgstr "ゴミ箱に %s が見つかりません"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:970
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
 #, php-format
 msgid "Parent %s:"
 msgstr "親の %s:"

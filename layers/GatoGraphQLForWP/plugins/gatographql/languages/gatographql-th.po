@@ -7961,7 +7961,7 @@ msgid "Disabled"
 msgstr "ปิดใช้งานแล้ว"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:575
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:565
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:548
 msgid "Description"
 msgstr "คำอธิบาย"
 
@@ -11160,54 +11160,54 @@ msgstr "headers แบบกำหนดเองที่จะเพิ่ม�
 msgid "Expose self fields in the schema?"
 msgstr "เปิดเผย self fields ใน schema?"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:756
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:739
 #, php-format
 msgid "<p class=\"%s\"><strong>Description: </strong>%s</p>"
 msgstr "<p class=\"%s\"><strong>คำอธิบาย: </strong>%s</p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:961
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:962
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:944
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:945
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:85
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:86
 #, php-format
 msgid "Add New %s"
 msgstr "เพิ่ม %s ใหม่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:963
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:946
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:83
 #, php-format
 msgid "Edit %s"
 msgstr "แก้ไข %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:964
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:947
 #, php-format
 msgid "New %s"
 msgstr "%s ใหม่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:966
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:949
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:87
 #, php-format
 msgid "View %s"
 msgstr "ดู %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:967
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:950
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:81
 #, php-format
 msgid "Search %s"
 msgstr "ค้นหา %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:968
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:951
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:92
 #, php-format
 msgid "No %s found"
 msgstr "ไม่พบ %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:969
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
 #, php-format
 msgid "No %s found in Trash"
 msgstr "ไม่พบ %s ในถังขยะ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:970
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
 #, php-format
 msgid "Parent %s:"
 msgstr "พาเรนต์ %s:"
