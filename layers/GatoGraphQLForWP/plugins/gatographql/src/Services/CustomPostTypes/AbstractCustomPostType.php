@@ -281,12 +281,6 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 'admin_head',
                 $this->removeMediaButtons(...)
             );
-            add_filter(
-                'media_buttons_context',
-                $this->removeMediaButtonsContext(...),
-                10,
-                1
-            );
 
             // Remove HTML formatting buttons (Quicktags) from editor
             add_filter(
@@ -359,17 +353,6 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
                 display: none !important;
             }
         </style>';
-    }
-
-    /**
-     * Remove "Add Media" button from editor using filter
-     */
-    protected function removeMediaButtonsContext(string $context): string
-    {
-        if ($this->isEditingThisCustomPostType()) {
-            return '';
-        }
-        return $context;
     }
 
     /**
