@@ -21,6 +21,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 - After an update through WP-CLI (such as `wp plugin update` or `wp plugin install --force`), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
 - An entry in an allowlist or denylist (such as the option names of **Settings**, or the meta keys of **Custom Post Meta**) written as a regex that PHP can't read, such as `/^_edit_[/`, no longer makes PHP log a warning every time the plugin checks it; the entry still matches nothing (#3490)
 - Field `Menu.locations` no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
+- WordPress no longer logs a notice that the hook `media_buttons_context` is deprecated on the screens with the classic editor, when `WP_DEBUG` is on (#3495)
 
 ## 21.1.0 - 08/12/2026
 
