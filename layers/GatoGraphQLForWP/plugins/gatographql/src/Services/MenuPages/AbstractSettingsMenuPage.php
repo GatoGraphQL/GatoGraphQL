@@ -8,6 +8,7 @@ use Exception;
 use GatoGraphQL\GatoGraphQL\App;
 use GatoGraphQL\GatoGraphQL\Constants\HookNames;
 use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
+use GatoGraphQL\GatoGraphQL\Facades\Instances\PluginOptionsFormHandlerFacade;
 use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginGeneralSettingsFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
@@ -18,6 +19,7 @@ use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolverIn
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsControlHelpers;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsValueHelpers;
 use PoP\ComponentModel\Configuration\RequestHelpers;
 
 use function __;
@@ -118,6 +120,13 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
      * @var array<array<string,mixed>>
      */
     protected ?array $settingsItems = null;
+
+    /**
+     * The settings categories whose form was already saved, in this request
+     *
+     * @var array<string,true>
+     */
+    private array $savedFormSettingsCategories = [];
 
     private ?UserSettingsManagerInterface $userSettingsManager = null;
     private ?SettingsNormalizerInterface $settingsNormalizer = null;
@@ -274,8 +283,49 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
         array $values,
         string $settingsCategory,
     ): array {
+        $isEmpty = $values === [];
         $values = $this->getSettingsNormalizer()->normalizeSettingsByCategory($values, $settingsCategory);
-        return $this->keepStoredJSONTexts($values, $settingsCategory);
+        $values = $this->keepStoredJSONTexts($values, $settingsCategory);
+
+        /**
+         * Only for the values of a form: other code storing the settings
+         * decides what to remove, and storing no values resets them all.
+         *
+         * And only once: the button that submitted the form may store the
+         * settings again, to keep only what that button is for.
+         */
+        if (
+            $isEmpty
+            || isset($this->savedFormSettingsCategories[$settingsCategory])
+            || !PluginOptionsFormHandlerFacade::getInstance()->isSavingSettingsCategoryForm($settingsCategory)
+        ) {
+            return $values;
+        }
+        $this->savedFormSettingsCategories[$settingsCategory] = true;
+        return $this->keepStoredValuesNotShown($values, $settingsCategory);
+    }
+
+    /**
+     * @param array<string,mixed> $values
+     * @return array<string,mixed>
+     */
+    protected function keepStoredValuesNotShown(
+        array $values,
+        string $settingsCategory,
+    ): array {
+        $storedValues = get_option($this->getSettingsCategoryRegistry()->getSettingsCategoryResolver($settingsCategory)->getDBOptionName($settingsCategory), []);
+        if (!is_array($storedValues)) {
+            return $values;
+        }
+        $itemSettings = [];
+        foreach ($this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory) as $item) {
+            $itemSettings = [...$itemSettings, ...$item['settings']];
+        }
+        return SettingsValueHelpers::keepStoredValuesNotShown(
+            $values,
+            $storedValues,
+            $itemSettings,
+        );
     }
 
     /**

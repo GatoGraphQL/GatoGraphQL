@@ -140,11 +140,6 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         string $module,
         string $option,
     ): mixed {
-        global $pagenow;
-        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
-            return $value;
-        }
-
         if (!$this->checkIsExpectedSubmittedForm($module, $option)) {
             return $value;
         }
@@ -152,14 +147,27 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         return $this->doOverrideValueFromForm($value, $module, $option);
     }
 
+    protected function checkIsExpectedSubmittedForm(string $module, string $option): bool
+    {
+        global $pagenow;
+        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
+            return false;
+        }
+        $moduleResolver = SystemModuleRegistryFacade::getInstance()->getModuleResolver($module);
+        return $this->isSavingSettingsCategoryForm($moduleResolver->getSettingsCategory($module));
+    }
+
     /**
      * The form is posted to options.php to save a single tab, or
      * to admin-post.php to save the changes of several tabs at once
      */
-    protected function checkIsExpectedSubmittedForm(string $module, string $option): bool
+    public function isSavingSettingsCategoryForm(string $settingsCategory): bool
     {
         global $pagenow;
-        $optionsFormName = $this->getSettingsCategoryOptionsFormName($module);
+        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
+            return false;
+        }
+        $optionsFormName = SystemSettingsCategoryRegistryFacade::getInstance()->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);
         if ($pagenow === 'admin-post.php') {
             $saveAll = App::request(SettingsMenuPage::SAVE_ALL);
             $tabs = is_array($saveAll) ? ($saveAll[SettingsMenuPage::SAVE_ALL_TABS] ?? []) : [];
@@ -167,17 +175,6 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         }
         $formOrigin = App::request(SettingsMenuPage::FORM_ORIGIN);
         return $formOrigin === $optionsFormName;
-    }
-
-    protected function getSettingsCategoryOptionsFormName(string $module): string
-    {
-        $moduleRegistry = SystemModuleRegistryFacade::getInstance();
-        $settingsCategoryRegistry = SystemSettingsCategoryRegistryFacade::getInstance();
-
-        $moduleResolver = $moduleRegistry->getModuleResolver($module);
-        $settingsCategory = $moduleResolver->getSettingsCategory($module);
-
-        return $settingsCategoryRegistry->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);
     }
 
     protected function doOverrideValueFromForm(

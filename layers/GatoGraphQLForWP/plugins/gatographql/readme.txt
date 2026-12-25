@@ -258,6 +258,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 * Fixed - An entry in an allowlist or denylist (such as the option names of <strong>Settings</strong>, or the meta keys of <strong>Custom Post Meta</strong>) written as a regex that PHP can't read, such as <code>/^_edit_[/</code>, no longer makes PHP log a warning every time the plugin checks it; the entry still matches nothing (#3490)
 * Fixed - Field <code>Menu.locations</code> no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
 * Fixed - WordPress no longer logs a notice that the hook <code>media_buttons_context</code> is deprecated on the screens with the classic editor, when <code>WP_DEBUG</code> is on (#3495)
+* Fixed - Saving the Settings no longer deletes the stored values that the screen doesn't show, such as the ones of an extension you deactivated, or its license key: they are back when you activate it again (#3496)
 
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)
