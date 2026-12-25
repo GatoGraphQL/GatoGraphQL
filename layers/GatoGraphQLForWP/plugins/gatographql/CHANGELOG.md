@@ -22,6 +22,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 - An entry in an allowlist or denylist (such as the option names of **Settings**, or the meta keys of **Custom Post Meta**) written as a regex that PHP can't read, such as `/^_edit_[/`, no longer makes PHP log a warning every time the plugin checks it; the entry still matches nothing (#3490)
 - Field `Menu.locations` no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
 - WordPress no longer logs a notice that the hook `media_buttons_context` is deprecated on the screens with the classic editor, when `WP_DEBUG` is on (#3495)
+- Saving the Settings no longer deletes the stored values that the screen doesn't show, such as the ones of an extension you deactivated, or its license key: they are back when you activate it again (#3496)
 
 ## 21.1.0 - 08/12/2026
 
