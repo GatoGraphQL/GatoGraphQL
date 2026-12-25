@@ -259,6 +259,7 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 * Fixed - Field <code>Menu.locations</code> no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
 * Fixed - WordPress no longer logs a notice that the hook <code>media_buttons_context</code> is deprecated on the screens with the classic editor, when <code>WP_DEBUG</code> is on (#3495)
 * Fixed - Saving the Settings no longer deletes the stored values that the screen doesn't show, such as the ones of an extension you deactivated, or its license key: they are back when you activate it again (#3496)
+* Fixed - A request no longer fails when it loads the plugin's cached service container while another request is still writing it, such as right after clearing the cache; and if that file is ever damaged, the plugin builds it again (#3497)
 
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)
