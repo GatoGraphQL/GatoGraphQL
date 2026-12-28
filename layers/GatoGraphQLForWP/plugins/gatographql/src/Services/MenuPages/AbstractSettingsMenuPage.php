@@ -297,7 +297,7 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     ): array {
         if (
             !current_user_can('manage_options')
-            && PluginOptionsFormHandlerFacade::getInstance()->isSavingSettingsCategoryForm($settingsCategory)
+            && PluginOptionsFormHandlerFacade::getInstance()->isStoringSettingsFromForm($settingsCategory)
         ) {
             return $this->sanitizeValuesByPermission($values, $settingsCategory);
         }

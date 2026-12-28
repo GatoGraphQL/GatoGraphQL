@@ -186,6 +186,16 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         return $formOrigin === $optionsFormName;
     }
 
+    /**
+     * options.php stores the options by their "option_page", so the
+     * input "form-origin" can be missing, or name another form
+     */
+    public function isStoringSettingsFromForm(string $settingsCategory): bool
+    {
+        global $pagenow;
+        return $pagenow === 'options.php' || $this->isSavingSettingsCategoryForm($settingsCategory);
+    }
+
     protected function doOverrideValueFromForm(
         mixed $value,
         string $module,
