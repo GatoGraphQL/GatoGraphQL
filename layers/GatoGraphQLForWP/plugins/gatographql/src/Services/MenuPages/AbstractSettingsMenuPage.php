@@ -16,7 +16,7 @@ use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Registries\SettingsCategoryRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
-use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\PermissionsSettingsTab;
+use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\SettingsTabInterface;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolverInterface;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
@@ -135,7 +135,6 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     private ?SettingsCategoryRegistryInterface $settingsCategoryRegistry = null;
     private ?ModuleRegistryInterface $moduleRegistry = null;
     private ?PermissionManagerInterface $permissionManager = null;
-    private ?PermissionsSettingsTab $permissionsSettingsTab = null;
     private ?PluginGeneralSettingsFunctionalityModuleResolver $PluginGeneralSettingsFunctionalityModuleResolver = null;
 
     final protected function getUserSettingsManager(): UserSettingsManagerInterface
@@ -177,15 +176,6 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
             $this->permissionManager = $permissionManager;
         }
         return $this->permissionManager;
-    }
-    final protected function getPermissionsSettingsTab(): PermissionsSettingsTab
-    {
-        if ($this->permissionsSettingsTab === null) {
-            /** @var PermissionsSettingsTab */
-            $permissionsSettingsTab = $this->instanceManager->getInstance(PermissionsSettingsTab::class);
-            $this->permissionsSettingsTab = $permissionsSettingsTab;
-        }
-        return $this->permissionsSettingsTab;
     }
     final protected function getPluginGeneralSettingsFunctionalityModuleResolver(): PluginGeneralSettingsFunctionalityModuleResolver
     {
@@ -515,7 +505,8 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     public function print(): void
     {
         $settingsItems = $this->getSettingsItems();
-        if (!$settingsItems) {
+        $settingsTabs = $this->getSettingsTabs();
+        if (!$settingsItems && $settingsTabs === []) {
             esc_html_e('There are no items to be configured', 'gatographql');
             return;
         }
@@ -543,10 +534,8 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 break;
             }
         }
-        $permissionsSettingsTab = $this->getPermissionsSettingsTab();
-        $printPermissionsTab = $this->printsPermissionsTab() && $permissionsSettingsTab->isShown();
-        if ($printPermissionsTab && $activeCategory === PermissionsSettingsTab::ID) {
-            $activeCategoryID = PermissionsSettingsTab::ID;
+        if (is_string($activeCategory) && isset($settingsTabs[$activeCategory])) {
+            $activeCategoryID = $activeCategory;
         }
 
         $activeModule = App::query(RequestParams::MODULE);
@@ -632,12 +621,15 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                                 ><?php echo esc_html($settingsCategoryResolver->getName($settingsCategory)) ?><span class="gato-dot" hidden></span></a>
                             <?php
                         }
-                        if ($printPermissionsTab) {
+                        foreach ($settingsTabs as $settingsTabID => $settingsTab) {
+                            if ($activeCategoryID === null) {
+                                $activeCategoryID = $settingsTabID;
+                            }
                             ?>
                                 <a
-                                    href="#<?php echo esc_attr(PermissionsSettingsTab::ID) ?>"
-                                    class="nav-tab <?php echo esc_attr($activeCategoryID === PermissionsSettingsTab::ID ? 'nav-tab-active' : '') ?>"
-                                ><?php echo esc_html($permissionsSettingsTab->getName()) ?><span class="gato-dot" hidden></span></a>
+                                    href="#<?php echo esc_attr($settingsTabID) ?>"
+                                    class="nav-tab <?php echo esc_attr($settingsTabID === $activeCategoryID ? 'nav-tab-active' : '') ?>"
+                                ><?php echo esc_html($settingsTab->getName()) ?><span class="gato-dot" hidden></span></a>
                             <?php
                         }
                         ?>
@@ -797,10 +789,10 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                             </div>
                             <?php
                         }
-                        if ($printPermissionsTab) {
+                        foreach ($settingsTabs as $settingsTabID => $settingsTab) {
                             ?>
-                            <div id="<?php echo esc_attr(PermissionsSettingsTab::ID) ?>" class="tab-content" style="<?php echo esc_attr(sprintf('display: %s;', $activeCategoryID === PermissionsSettingsTab::ID ? 'block' : 'none')) ?>">
-                                <?php $permissionsSettingsTab->print($this->getScreenID()) ?>
+                            <div id="<?php echo esc_attr($settingsTabID) ?>" class="tab-content" style="<?php echo esc_attr(sprintf('display: %s;', $settingsTabID === $activeCategoryID ? 'block' : 'none')) ?>">
+                                <?php $settingsTab->print($this->getScreenID()) ?>
                             </div>
                             <?php
                         }
@@ -854,11 +846,13 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     }
 
     /**
-     * Whether the page has the tab to grant the plugin's permissions
+     * The tabs printed after those of the settings categories
+     *
+     * @return array<string,SettingsTabInterface> Under their ID
      */
-    protected function printsPermissionsTab(): bool
+    protected function getSettingsTabs(): array
     {
-        return false;
+        return [];
     }
 
     /**

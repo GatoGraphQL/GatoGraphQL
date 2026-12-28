@@ -61,6 +61,9 @@ services:
     GatoGraphQL\GatoGraphQL\Registries\PermissionRegistryInterface:
         class: \GatoGraphQL\GatoGraphQL\Registries\PermissionRegistry
 
+    GatoGraphQL\GatoGraphQL\Registries\SettingsTabRegistryInterface:
+        class: \GatoGraphQL\GatoGraphQL\Registries\SettingsTabRegistry
+
     GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface:
         class: \GatoGraphQL\GatoGraphQL\Security\PermissionManager
 

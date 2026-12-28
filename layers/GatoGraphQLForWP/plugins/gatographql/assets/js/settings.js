@@ -216,6 +216,35 @@
 	}
 
 	/**
+	 * The address opens the page on the tab and section shown, as when
+	 * reloading it
+	 */
+	function setAddress( categoryID, sectionID ) {
+		const url = new URL( window.location.href );
+		url.searchParams.set( 'category', categoryID );
+		if ( sectionID ) {
+			url.searchParams.set( 'module', sectionID );
+		} else {
+			url.searchParams.delete( 'module' );
+		}
+		window.history.replaceState( window.history.state, '', url.toString() );
+	}
+
+	/**
+	 * Clicking a tab puts it in the address, with the section it shows
+	 * when it has sections down its side
+	 */
+	function initTabAddress( page ) {
+		page.querySelectorAll( ':scope > .nav-tab-container > .nav-tab-wrapper > a.nav-tab[href^="#"]' ).forEach( ( tab ) => {
+			tab.addEventListener( 'click', () => {
+				const panelID = tab.getAttribute( 'href' ).slice( 1 );
+				const sideTab = document.getElementById( panelID ).querySelector( '.gato-sidenav > a.nav-tab-active[data-tab-target]' );
+				setAddress( panelID, sideTab ? sideTab.dataset.tabTarget.slice( 1 ) : null );
+			} );
+		} );
+	}
+
+	/**
 	 * The tabs down the side of a primary tab: the panel shows the
 	 * section of the active tab alone, and clicking a tab shows its own.
 	 * PHP prints the section the address names (or the first one) and
@@ -248,17 +277,6 @@
 			}
 			const adminBar = document.getElementById( 'wpadminbar' );
 			return adminBar && getComputedStyle( adminBar ).position === 'fixed' ? adminBar.getBoundingClientRect().bottom : 0;
-		};
-
-		/**
-		 * The address opens the page on the section shown, as when
-		 * reloading it
-		 */
-		const setAddress = ( nav, index ) => {
-			const url = new URL( window.location.href );
-			url.searchParams.set( 'category', nav.panel.id );
-			url.searchParams.set( 'module', nav.sections[ index ].id );
-			window.history.replaceState( window.history.state, '', url.toString() );
 		};
 
 		/**
@@ -298,7 +316,7 @@
 				// tabpanel.js shows the target of the tab clicked
 				section.style.removeProperty( 'display' );
 			} );
-			setAddress( nav, index );
+			setAddress( nav.panel.id, nav.sections[ index ].id );
 			scheduleFit();
 		};
 
@@ -339,13 +357,7 @@
 		} );
 
 		page.querySelectorAll( ':scope > .nav-tab-container > .nav-tab-wrapper > a.nav-tab' ).forEach( ( tab ) => {
-			tab.addEventListener( 'click', () => {
-				const nav = navs.find( ( candidate ) => '#' + candidate.panel.id === tab.getAttribute( 'href' ) );
-				if ( nav ) {
-					setAddress( nav, Math.max( 0, nav.links.findIndex( ( link ) => link.classList.contains( 'nav-tab-active' ) ) ) );
-				}
-				scheduleFit();
-			} );
+			tab.addEventListener( 'click', scheduleFit );
 		} );
 
 		if ( typeof window.ResizeObserver === 'function' ) {
@@ -1346,6 +1358,7 @@
 		initButtonGroups( page );
 		initDependencies( page );
 		initSearch( page );
+		initTabAddress( page );
 		initSectionNav( page );
 		initPermissions( page );
 		const moreTabs = initMoreTabs( page );

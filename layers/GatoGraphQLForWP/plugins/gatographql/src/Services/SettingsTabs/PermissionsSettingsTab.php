@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\Services\SettingsTabs;
 
 use GatoGraphQL\GatoGraphQL\App;
+use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Registries\PermissionRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
 use GatoGraphQL\GatoGraphQL\Security\Permissions\PermissionInterface;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PermissionGrantHelpers;
-use PoP\Root\Services\AbstractBasicService;
 use WP_User;
 
 use function __;
@@ -60,9 +60,9 @@ use function wp_verify_nonce;
  * It is not a settings category, as nobody else can be let in: whoever
  * grants permissions could grant themselves all of them.
  */
-class PermissionsSettingsTab extends AbstractBasicService
+class PermissionsSettingsTab extends AbstractSettingsTab
 {
-    public final const ID = 'permissions';
+    private const ID = 'permissions';
 
     /**
      * The user to show in the tab, before they hold any permission
@@ -94,6 +94,11 @@ class PermissionsSettingsTab extends AbstractBasicService
             $this->permissionManager = $permissionManager;
         }
         return $this->permissionManager;
+    }
+
+    public function getID(): string
+    {
+        return self::ID;
     }
 
     public function isShown(): bool
@@ -171,7 +176,7 @@ class PermissionsSettingsTab extends AbstractBasicService
                 method="post"
                 action="<?php echo esc_url(admin_url('admin-post.php')) ?>"
                 class="gato-settings-form"
-                data-category-id="<?php echo esc_attr(self::ID) ?>"
+                data-category-id="<?php echo esc_attr($this->getID()) ?>"
                 data-category-name="<?php echo esc_attr($this->getName()) ?>"
                 data-save-with-others="0"
             >
@@ -440,7 +445,7 @@ class PermissionsSettingsTab extends AbstractBasicService
 
         $queryArgs = [
             'page' => is_string($post[self::FIELD_PAGE] ?? null) ? sanitize_text_field($post[self::FIELD_PAGE]) : '',
-            'category' => self::ID,
+            RequestParams::CATEGORY => $this->getID(),
         ];
         if ($userID !== null) {
             $queryArgs[self::PARAM_USER] = (string) $userID;

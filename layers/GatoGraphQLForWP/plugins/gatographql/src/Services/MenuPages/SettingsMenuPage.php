@@ -12,6 +12,8 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\EndpointFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginManagementFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Targets;
+use GatoGraphQL\GatoGraphQL\Registries\SettingsTabRegistryInterface;
+use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\SettingsTabInterface;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolver;
 use GatoGraphQL\GatoGraphQL\Settings\OptionNamespacerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\Options;
@@ -44,6 +46,7 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
     private ?LicenseValidationServiceInterface $licenseValidationService = null;
     private ?ContainerManagerInterface $containerManager = null;
     private ?OptionNamespacerInterface $optionNamespacer = null;
+    private ?SettingsTabRegistryInterface $settingsTabRegistry = null;
 
     final protected function getLicenseValidationService(): LicenseValidationServiceInterface
     {
@@ -72,10 +75,25 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         }
         return $this->optionNamespacer;
     }
-
-    protected function printsPermissionsTab(): bool
+    final protected function getSettingsTabRegistry(): SettingsTabRegistryInterface
     {
-        return true;
+        if ($this->settingsTabRegistry === null) {
+            /** @var SettingsTabRegistryInterface */
+            $settingsTabRegistry = $this->instanceManager->getInstance(SettingsTabRegistryInterface::class);
+            $this->settingsTabRegistry = $settingsTabRegistry;
+        }
+        return $this->settingsTabRegistry;
+    }
+
+    /**
+     * @return array<string,SettingsTabInterface>
+     */
+    protected function getSettingsTabs(): array
+    {
+        return array_filter(
+            $this->getSettingsTabRegistry()->getSettingsTabs(),
+            fn (SettingsTabInterface $settingsTab): bool => $settingsTab->isShown()
+        );
     }
 
     public function getScreenID(): string
