@@ -20,6 +20,7 @@ use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 
 use function __;
 use function add_action;
+use function add_filter;
 use function array_keys;
 use function get_option;
 use function is_array;
@@ -96,6 +97,11 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         return __('Settings', 'gatographql');
     }
 
+    public function getRequiredCapability(): string
+    {
+        return $this->getPermissionManager()->getSettingsPageCapability();
+    }
+
     protected function getOptionsFormNamePrefix(): string
     {
         return '';
@@ -123,7 +129,7 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
             }
             $settingsItems[] = $settingItem;
         }
-        return $settingsItems;
+        return $this->getPermissionManager()->filterSettingsItems($settingsItems);
     }
 
     /**
@@ -134,6 +140,24 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         parent::initialize();
 
         $settingsCategoryRegistry = $this->getSettingsCategoryRegistry();
+
+        /**
+         * WordPress demands "manage_options" to save a form in options.php
+         */
+        add_action(
+            'admin_init',
+            function () use ($settingsCategoryRegistry): void {
+                foreach ($settingsCategoryRegistry->getSettingsCategorySettingsCategoryResolvers() as $settingsCategory => $settingsCategoryResolver) {
+                    $optionsFormOrigin = $this->getOptionsFormOrigin($settingsCategoryResolver, $settingsCategory);
+                    add_filter(
+                        "option_page_capability_{$optionsFormOrigin}",
+                        fn (): string => $this->getPermissionManager()->getSettingsFormCapability(
+                            $this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory)
+                        )
+                    );
+                }
+            }
+        );
 
         $settingsCategory = SettingsCategoryResolver::PLUGIN_MANAGEMENT;
         $option = $settingsCategoryRegistry->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);

@@ -58,6 +58,12 @@ services:
     GatoGraphQL\GatoGraphQL\Meta\MetaNamespacerInterface:
         class: \GatoGraphQL\GatoGraphQL\Meta\MetaNamespacer
 
+    GatoGraphQL\GatoGraphQL\Registries\PermissionRegistryInterface:
+        class: \GatoGraphQL\GatoGraphQL\Registries\PermissionRegistry
+
+    GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface:
+        class: \GatoGraphQL\GatoGraphQL\Security\PermissionManager
+
     GatoGraphQL\GatoGraphQL\Services\:
         resource: ../src/Services/*
 

@@ -14,7 +14,9 @@ use PoP\Root\App;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 
+use function current_user_can;
 use function did_action;
+use function function_exists;
 use function in_array;
 use function is_array;
 use function trim;
@@ -151,6 +153,13 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
     {
         global $pagenow;
         if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
+            return false;
+        }
+        /**
+         * Whoever can't manage the site's options may submit a value
+         * they are not allowed to change, so use the stored one
+         */
+        if (!function_exists('wp_get_current_user') || !current_user_can('manage_options')) {
             return false;
         }
         $moduleResolver = SystemModuleRegistryFacade::getInstance()->getModuleResolver($module);

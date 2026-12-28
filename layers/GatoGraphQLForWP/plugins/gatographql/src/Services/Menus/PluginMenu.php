@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\Services\Menus;
 
 use GatoGraphQL\GatoGraphQL\PluginApp;
+use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
 use GatoGraphQL\GatoGraphQL\Security\UserAuthorizationInterface;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\LogsMenuPage;
 
@@ -19,6 +20,7 @@ class PluginMenu extends AbstractMenu
 
     private ?UserAuthorizationInterface $userAuthorization = null;
     private ?LogsMenuPage $logsMenuPage = null;
+    private ?PermissionManagerInterface $permissionManager = null;
 
     final protected function getUserAuthorization(): UserAuthorizationInterface
     {
@@ -38,6 +40,15 @@ class PluginMenu extends AbstractMenu
         }
         return $this->logsMenuPage;
     }
+    final protected function getPermissionManager(): PermissionManagerInterface
+    {
+        if ($this->permissionManager === null) {
+            /** @var PermissionManagerInterface */
+            $permissionManager = $this->instanceManager->getInstance(PermissionManagerInterface::class);
+            $this->permissionManager = $permissionManager;
+        }
+        return $this->permissionManager;
+    }
 
     public function getName(): string
     {
@@ -47,7 +58,9 @@ class PluginMenu extends AbstractMenu
     public function addMenuPage(): void
     {
         $menuName = $this->getMenuName();
-        $schemaEditorAccessCapability = $this->getUserAuthorization()->getSchemaEditorAccessCapability();
+        $menuCapability = $this->getPermissionManager()->getMenuCapability(
+            $this->getUserAuthorization()->getSchemaEditorAccessCapability()
+        );
 
         $menuNameTitle = $menuName;
         $logsMenuPage = $this->getLogsMenuPage();
@@ -61,7 +74,7 @@ class PluginMenu extends AbstractMenu
         add_menu_page(
             $menuName,
             $menuNameTitle,
-            $schemaEditorAccessCapability,
+            $menuCapability,
             $this->getName(),
             function (): void {
             },
