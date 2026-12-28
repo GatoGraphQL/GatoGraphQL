@@ -8,6 +8,7 @@ use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 
 use function array_diff_key;
 use function array_flip;
+use function array_key_exists;
 use function array_keys;
 use function array_merge;
 use function array_replace;
@@ -18,6 +19,47 @@ use function is_array;
  */
 class SettingsValueHelpers
 {
+    /**
+     * Remove the values that the form does not show, as the user is not
+     * allowed to change them.
+     *
+     * The form does not print a password to whoever can't read it, so an
+     * empty one means that the user did not replace it.
+     *
+     * @param array<string,mixed> $values
+     * @param array<string,mixed> $storedValues
+     * @param array<array<string,mixed>> $itemSettings The settings shown in the form
+     * @return array<string,mixed>
+     */
+    public static function leaveOnlyValuesShown(
+        array $values,
+        array $storedValues,
+        array $itemSettings,
+    ): array {
+        $shownValues = [];
+        foreach ($itemSettings as $itemSetting) {
+            // No option => it is a label
+            if (($itemSetting[Properties::INPUT] ?? null) === null) {
+                continue;
+            }
+            /** @var string */
+            $name = $itemSetting[Properties::NAME];
+            if (
+                ($itemSetting[Properties::SUBTYPE] ?? null) === Properties::TYPE_PASSWORD
+                && empty($values[$name])
+                && isset($storedValues[$name])
+            ) {
+                $shownValues[$name] = $storedValues[$name];
+                continue;
+            }
+            if (!array_key_exists($name, $values)) {
+                continue;
+            }
+            $shownValues[$name] = $values[$name];
+        }
+        return $shownValues;
+    }
+
     /**
      * The form submits only what it shows. A value stored that it could
      * not show (the setting of an inactive extension or a disabled

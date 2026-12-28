@@ -15,6 +15,8 @@ use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Registries\SettingsCategoryRegistryInterface;
+use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
+use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\SettingsTabInterface;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolverInterface;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
@@ -132,6 +134,7 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     private ?SettingsNormalizerInterface $settingsNormalizer = null;
     private ?SettingsCategoryRegistryInterface $settingsCategoryRegistry = null;
     private ?ModuleRegistryInterface $moduleRegistry = null;
+    private ?PermissionManagerInterface $permissionManager = null;
     private ?PluginGeneralSettingsFunctionalityModuleResolver $PluginGeneralSettingsFunctionalityModuleResolver = null;
 
     final protected function getUserSettingsManager(): UserSettingsManagerInterface
@@ -164,6 +167,15 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
             $this->moduleRegistry = $moduleRegistry;
         }
         return $this->moduleRegistry;
+    }
+    final protected function getPermissionManager(): PermissionManagerInterface
+    {
+        if ($this->permissionManager === null) {
+            /** @var PermissionManagerInterface */
+            $permissionManager = $this->instanceManager->getInstance(PermissionManagerInterface::class);
+            $this->permissionManager = $permissionManager;
+        }
+        return $this->permissionManager;
     }
     final protected function getPluginGeneralSettingsFunctionalityModuleResolver(): PluginGeneralSettingsFunctionalityModuleResolver
     {
@@ -283,6 +295,13 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
         array $values,
         string $settingsCategory,
     ): array {
+        if (
+            !current_user_can('manage_options')
+            && PluginOptionsFormHandlerFacade::getInstance()->isStoringSettingsFromForm($settingsCategory)
+        ) {
+            return $this->sanitizeValuesByPermission($values, $settingsCategory);
+        }
+
         $isEmpty = $values === [];
         $values = $this->getSettingsNormalizer()->normalizeSettingsByCategory($values, $settingsCategory);
         $values = $this->keepStoredJSONTexts($values, $settingsCategory);
@@ -303,6 +322,58 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
         }
         $this->savedFormSettingsCategories[$settingsCategory] = true;
         return $this->keepStoredValuesNotShown($values, $settingsCategory);
+    }
+
+    /**
+     * Take from the form only the settings that the user can change,
+     * and keep all the others as they are stored
+     *
+     * @param array<string,mixed> $values
+     * @return array<string,mixed>
+     */
+    protected function sanitizeValuesByPermission(
+        array $values,
+        string $settingsCategory,
+    ): array {
+        $storedValues = get_option($this->getSettingsCategoryRegistry()->getSettingsCategoryResolver($settingsCategory)->getDBOptionName($settingsCategory), []);
+        if (!is_array($storedValues)) {
+            $storedValues = [];
+        }
+        $itemSettings = [];
+        $settingsItems = $this->getPermissionManager()->filterSettingsItems(
+            $this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory)
+        );
+        foreach ($settingsItems as $item) {
+            $itemSettings = [...$itemSettings, ...$item['settings']];
+        }
+        // Storing no values would reset them all
+        if ($values === []) {
+            return $storedValues;
+        }
+        /**
+         * The form always submits when it was printed, also when none of
+         * its fields is (eg: all its switches turned off)
+         */
+        $lastSavedTimestamp = [
+            self::FORM_FIELD_LAST_SAVED_TIMESTAMP => $values[self::FORM_FIELD_LAST_SAVED_TIMESTAMP] ?? (string) time(),
+        ];
+        $values = $lastSavedTimestamp + SettingsValueHelpers::leaveOnlyValuesShown(
+            $values,
+            $storedValues,
+            $itemSettings,
+        );
+        $values = $this->getSettingsNormalizer()->normalizeSettingsByCategory($values, $settingsCategory);
+        $values = $lastSavedTimestamp + SettingsValueHelpers::leaveOnlyValuesShown(
+            $values,
+            $storedValues,
+            $itemSettings,
+        );
+        $values = $this->keepStoredJSONTexts($values, $settingsCategory);
+        return SettingsValueHelpers::keepStoredValuesNotShown(
+            $values,
+            $storedValues,
+            $itemSettings,
+        );
     }
 
     /**
@@ -434,7 +505,8 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     public function print(): void
     {
         $settingsItems = $this->getSettingsItems();
-        if (!$settingsItems) {
+        $settingsTabs = $this->getSettingsTabs();
+        if (!$settingsItems && $settingsTabs === []) {
             esc_html_e('There are no items to be configured', 'gatographql');
             return;
         }
@@ -458,9 +530,16 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 if ($settingsCategoryID !== $activeCategory) {
                     continue;
                 }
+                // The user can't see any item of the category => Select the 1st tab
+                if ($this->getCategorySettingsItems($settingsCategory, $settingsItems) === []) {
+                    break;
+                }
                 $activeCategoryID = $settingsCategoryID;
                 break;
             }
+        }
+        if (is_string($activeCategory) && isset($settingsTabs[$activeCategory])) {
+            $activeCategoryID = $activeCategory;
         }
 
         $activeModule = App::query(RequestParams::MODULE);
@@ -544,6 +623,17 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                                     href="#<?php echo esc_attr($settingsCategoryID) ?>"
                                     class="nav-tab <?php echo esc_attr($settingsCategoryID === $activeCategoryID ? 'nav-tab-active' : '') ?>"
                                 ><?php echo esc_html($settingsCategoryResolver->getName($settingsCategory)) ?><span class="gato-dot" hidden></span></a>
+                            <?php
+                        }
+                        foreach ($settingsTabs as $settingsTabID => $settingsTab) {
+                            if ($activeCategoryID === null) {
+                                $activeCategoryID = $settingsTabID;
+                            }
+                            ?>
+                                <a
+                                    href="#<?php echo esc_attr($settingsTabID) ?>"
+                                    class="nav-tab <?php echo esc_attr($settingsTabID === $activeCategoryID ? 'nav-tab-active' : '') ?>"
+                                ><?php echo esc_html($settingsTab->getName()) ?><span class="gato-dot" hidden></span></a>
                             <?php
                         }
                         ?>
@@ -703,6 +793,13 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                             </div>
                             <?php
                         }
+                        foreach ($settingsTabs as $settingsTabID => $settingsTab) {
+                            ?>
+                            <div id="<?php echo esc_attr($settingsTabID) ?>" class="tab-content" style="<?php echo esc_attr(sprintf('display: %s;', $settingsTabID === $activeCategoryID ? 'block' : 'none')) ?>">
+                                <?php $settingsTab->print($this->getScreenID()) ?>
+                            </div>
+                            <?php
+                        }
                         ?>
                     </div>
                 </div>
@@ -750,6 +847,16 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
 
             <?php settings_fields($optionsFormOrigin); ?>
         <?php
+    }
+
+    /**
+     * The tabs printed after those of the settings categories
+     *
+     * @return array<string,SettingsTabInterface> Under their ID
+     */
+    protected function getSettingsTabs(): array
+    {
+        return [];
     }
 
     /**
@@ -1399,9 +1506,19 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
             $maxNumber = $itemSetting[Properties::MAX_NUMBER] ?? null;
         }
         $isPassword = ($itemSetting[Properties::TYPE] ?? null) === Properties::TYPE_STRING && ($itemSetting[Properties::SUBTYPE] ?? null) === Properties::TYPE_PASSWORD;
+        /**
+         * Whoever can't manage the site's options can replace
+         * a stored password, but not read it
+         */
+        $hidePassword = $isPassword && !empty($value) && !current_user_can('manage_options');
+        if ($hidePassword) {
+            $value = '';
+        }
         $useTextarea = ($itemSetting[Properties::USE_TEXTAREA] ?? false) || ($itemSetting[Properties::CONTROL] ?? null) === Properties::CONTROL_TEXTAREA;
         /** @var string|null */
-        $placeholder = $itemSetting[Properties::PLACEHOLDER] ?? null;
+        $placeholder = $hidePassword
+            ? __('Stored. Type a new value to replace it', 'gatographql')
+            : ($itemSetting[Properties::PLACEHOLDER] ?? null);
         /** @var string|null */
         $unit = $itemSetting[Properties::UNIT] ?? null;
         $fieldName = $optionsFormName . '[' . $name . ']';
@@ -2067,7 +2184,7 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
         $isPartial = !empty($saveAll[self::SAVE_ALL_IS_PARTIAL]);
         $isFirst = !empty($saveAll[self::SAVE_ALL_IS_FIRST]);
 
-        if (!current_user_can('manage_options')) {
+        if (!current_user_can($this->getPermissionManager()->getSettingsPageCapability())) {
             wp_die(esc_html__('Sorry, you are not allowed to manage options for this site.', 'gatographql'), 403);
         }
 

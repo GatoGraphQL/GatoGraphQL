@@ -9,12 +9,15 @@ use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFac
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\PluginLifecycleHooks;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\OptionsScreenHelpers;
 use PoPAPI\APIEndpoints\EndpointUtils;
 use PoP\Root\App;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 
+use function current_user_can;
 use function did_action;
+use function function_exists;
 use function in_array;
 use function is_array;
 use function trim;
@@ -153,6 +156,13 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
             return false;
         }
+        /**
+         * Whoever can't manage the site's options may submit a value
+         * they are not allowed to change, so use the stored one
+         */
+        if (!function_exists('wp_get_current_user') || !current_user_can('manage_options')) {
+            return false;
+        }
         $moduleResolver = SystemModuleRegistryFacade::getInstance()->getModuleResolver($module);
         return $this->isSavingSettingsCategoryForm($moduleResolver->getSettingsCategory($module));
     }
@@ -175,6 +185,15 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         }
         $formOrigin = App::request(SettingsMenuPage::FORM_ORIGIN);
         return $formOrigin === $optionsFormName;
+    }
+
+    /**
+     * options.php stores the options by their "option_page", so the
+     * input "form-origin" can be missing, or name another form
+     */
+    public function isStoringSettingsFromForm(string $settingsCategory): bool
+    {
+        return OptionsScreenHelpers::isOptionsScreen() || $this->isSavingSettingsCategoryForm($settingsCategory);
     }
 
     protected function doOverrideValueFromForm(

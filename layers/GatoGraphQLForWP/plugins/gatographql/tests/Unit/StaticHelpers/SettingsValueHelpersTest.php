@@ -125,4 +125,42 @@ class SettingsValueHelpersTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * @param array<string,mixed> $values
+     * @param array<string,mixed> $storedValues
+     * @param array<string,mixed> $expectedValues
+     */
+    #[DataProvider('provideValuesByPermission')]
+    public function testLeaveOnlyValuesShown(
+        array $values,
+        array $storedValues,
+        array $expectedValues,
+    ): void {
+        $itemSettings = [
+            [Properties::INPUT => 'model', Properties::NAME => 'model', Properties::TYPE => Properties::TYPE_STRING],
+            [Properties::INPUT => 'key', Properties::NAME => 'key', Properties::TYPE => Properties::TYPE_STRING, Properties::SUBTYPE => Properties::TYPE_PASSWORD],
+            [Properties::NAME => 'label', Properties::TYPE => Properties::TYPE_NULL],
+        ];
+        $this->assertSame(
+            $expectedValues,
+            SettingsValueHelpers::leaveOnlyValuesShown($values, $storedValues, $itemSettings)
+        );
+    }
+
+    /**
+     * @return array<string,array{0:array<string,mixed>,1:array<string,mixed>,2:array<string,mixed>}>
+     */
+    public static function provideValuesByPermission(): array
+    {
+        return [
+            'a setting the user can change' => [['model' => 'new'], ['model' => 'old'], ['model' => 'new']],
+            'a setting the user can not change' => [['model' => 'new', 'url' => 'https://other.test'], ['url' => 'https://mine.test'], ['model' => 'new']],
+            'the name of a label' => [['label' => 'text'], [], []],
+            'an empty password keeps the stored one' => [['key' => ''], ['key' => 'secret'], ['key' => 'secret']],
+            'a missing password keeps the stored one' => [[], ['key' => 'secret'], ['key' => 'secret']],
+            'a new password replaces the stored one' => [['key' => 'new'], ['key' => 'secret'], ['key' => 'new']],
+            'an empty password, with none stored' => [['key' => ''], [], ['key' => '']],
+        ];
+    }
 }

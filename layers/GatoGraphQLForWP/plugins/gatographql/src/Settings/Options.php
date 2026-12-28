@@ -85,4 +85,9 @@ class Options
      * have been activated
      */
     public final const COMMERCIAL_EXTENSION_ACTIVATED_LICENSE_ENTRIES = 'commercial-extension-activated-license-entries';
+    /**
+     * Option name under which to store the permissions granted
+     * to roles and users
+     */
+    public final const PERMISSION_GRANTS = 'permission-grants';
 }

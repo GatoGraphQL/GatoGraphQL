@@ -12,14 +12,18 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\EndpointFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginManagementFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Targets;
+use GatoGraphQL\GatoGraphQL\Registries\SettingsTabRegistryInterface;
+use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\SettingsTabInterface;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolver;
 use GatoGraphQL\GatoGraphQL\Settings\OptionNamespacerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\Options;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseActionHelpers;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\OptionsScreenHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 
 use function __;
 use function add_action;
+use function add_filter;
 use function array_keys;
 use function get_option;
 use function is_array;
@@ -43,6 +47,7 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
     private ?LicenseValidationServiceInterface $licenseValidationService = null;
     private ?ContainerManagerInterface $containerManager = null;
     private ?OptionNamespacerInterface $optionNamespacer = null;
+    private ?SettingsTabRegistryInterface $settingsTabRegistry = null;
 
     final protected function getLicenseValidationService(): LicenseValidationServiceInterface
     {
@@ -71,6 +76,26 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         }
         return $this->optionNamespacer;
     }
+    final protected function getSettingsTabRegistry(): SettingsTabRegistryInterface
+    {
+        if ($this->settingsTabRegistry === null) {
+            /** @var SettingsTabRegistryInterface */
+            $settingsTabRegistry = $this->instanceManager->getInstance(SettingsTabRegistryInterface::class);
+            $this->settingsTabRegistry = $settingsTabRegistry;
+        }
+        return $this->settingsTabRegistry;
+    }
+
+    /**
+     * @return array<string,SettingsTabInterface>
+     */
+    protected function getSettingsTabs(): array
+    {
+        return array_filter(
+            $this->getSettingsTabRegistry()->getSettingsTabs(),
+            fn (SettingsTabInterface $settingsTab): bool => $settingsTab->isShown()
+        );
+    }
 
     public function getScreenID(): string
     {
@@ -94,6 +119,11 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
     public function getMenuPageTitle(): string
     {
         return __('Settings', 'gatographql');
+    }
+
+    public function getRequiredCapability(): string
+    {
+        return $this->getPermissionManager()->getSettingsPageCapability();
     }
 
     protected function getOptionsFormNamePrefix(): string
@@ -123,7 +153,7 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
             }
             $settingsItems[] = $settingItem;
         }
-        return $settingsItems;
+        return $this->getPermissionManager()->filterSettingsItems($settingsItems);
     }
 
     /**
@@ -134,6 +164,26 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         parent::initialize();
 
         $settingsCategoryRegistry = $this->getSettingsCategoryRegistry();
+
+        /**
+         * WordPress demands "manage_options" to save a form in options.php
+         */
+        add_action(
+            'admin_init',
+            function () use ($settingsCategoryRegistry): void {
+                foreach ($settingsCategoryRegistry->getSettingsCategorySettingsCategoryResolvers() as $settingsCategory => $settingsCategoryResolver) {
+                    $optionsFormOrigin = $this->getOptionsFormOrigin($settingsCategoryResolver, $settingsCategory);
+                    add_filter(
+                        "option_page_capability_{$optionsFormOrigin}",
+                        fn (string $capability): string => $this->isSavingSettings()
+                            ? $this->getPermissionManager()->getSettingsFormCapability(
+                                $this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory)
+                            )
+                            : $capability
+                    );
+                }
+            }
+        );
 
         $settingsCategory = SettingsCategoryResolver::PLUGIN_MANAGEMENT;
         $option = $settingsCategoryRegistry->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);
@@ -325,6 +375,15 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
                 )
             );
         }
+    }
+
+    /**
+     * Without the action to save, options.php shows all the options of
+     * the site, which are for administrators only
+     */
+    protected function isSavingSettings(): bool
+    {
+        return !OptionsScreenHelpers::isOptionsScreen() || OptionsScreenHelpers::isSavingOptions();
     }
 
     /**

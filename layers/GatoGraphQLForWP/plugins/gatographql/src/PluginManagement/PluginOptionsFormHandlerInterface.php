@@ -14,6 +14,13 @@ interface PluginOptionsFormHandlerInterface
     public function isSavingSettingsCategoryForm(string $settingsCategory): bool;
 
     /**
+     * Whether the values of the settings category stored in this request
+     * come from a form, whichever form the request says it is: what to
+     * ask before trusting them
+     */
+    public function isStoringSettingsFromForm(string $settingsCategory): bool;
+
+    /**
      * If we are in options.php, already set the new slugs in the hook,
      * so that the EndpointHandler's `addRewriteEndpoints` (executed on `init`)
      * adds the rewrite with the new slug, which will be persisted on
