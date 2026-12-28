@@ -24,6 +24,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 - WordPress no longer logs a notice that the hook `media_buttons_context` is deprecated on the screens with the classic editor, when `WP_DEBUG` is on (#3495)
 - Saving the Settings no longer deletes the stored values that the screen doesn't show, such as the ones of an extension you deactivated, or its license key: they are back when you activate it again (#3496)
 - A request no longer fails when it loads the plugin's cached service container while another request is still writing it, such as right after clearing the cache; and if that file is ever damaged, the plugin builds it again (#3497)
+- The bulk actions to enable and disable modules, on the Modules page, now verify that the user can manage the site's options and that the request comes from that page (#3499)
 
 ## 21.1.0 - 08/12/2026
 

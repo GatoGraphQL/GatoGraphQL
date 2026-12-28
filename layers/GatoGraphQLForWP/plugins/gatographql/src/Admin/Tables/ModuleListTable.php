@@ -40,6 +40,7 @@ use function array_pop;
 use function implode;
 use function array_merge;
 use function wp_create_nonce;
+use function wp_nonce_field;
 use function admin_url;
 use function array_diff;
 
@@ -459,7 +460,7 @@ class ModuleListTable extends AbstractItemListTable
      */
     protected function getColumnActions(array $item): array
     {
-        $nonce = wp_create_nonce('gatographql_enable_or_disable_module');
+        $nonce = wp_create_nonce(ModuleListTableAction::NONCE_ACTION);
         $currentViews = $this->getCurrentViews();
         $maybeCurrentViewParam = $currentViews !== [] ? '&' . AdminRequestParams::MODULE_TYPE . '=' . implode(',', $currentViews) : '';
         $linkPlaceholder = '<a href="?page=%s&action=%s&item=%s&_wpnonce=%s' . ($maybeCurrentViewParam) . '">%s</a>';
@@ -597,6 +598,27 @@ class ModuleListTable extends AbstractItemListTable
             ModuleListTableAction::ACTION_ENABLE => __('Enable', 'gatographql'),
             ModuleListTableAction::ACTION_DISABLE => __('Disable', 'gatographql'),
         ];
+    }
+
+    /**
+     * Print the nonce that ModuleListTableAction validates for the bulk
+     * actions. The one printed by WP_List_Table can't be used, as its
+     * name contains the translated name of the items.
+     *
+     * @param string $which
+     * @return void
+     * phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps
+     */
+    protected function extra_tablenav($which)
+    {
+        if ($which !== 'top') {
+            return;
+        }
+        wp_nonce_field(
+            ModuleListTableAction::BULK_NONCE_ACTION,
+            ModuleListTableAction::INPUT_BULK_ACTION_NONCE,
+            false
+        );
     }
 
     /**
