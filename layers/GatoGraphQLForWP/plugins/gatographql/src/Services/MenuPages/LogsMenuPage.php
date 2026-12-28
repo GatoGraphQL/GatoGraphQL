@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Services\MenuPages;
 
+use GatoGraphQL\GatoGraphQL\Constants\HookNames;
 use GatoGraphQL\GatoGraphQL\Facades\LogEntryCounterSettingsManagerFacade;
 use GatoGraphQL\GatoGraphQL\Log\Controllers\FileHandler\{ File, FileController, FileListTable, SearchListTable };
 use GatoGraphQL\GatoGraphQL\Log\Controllers\PageController;
@@ -127,6 +128,29 @@ class LogsMenuPage extends AbstractPluginMenuPage implements PageController
                 }
             );
         });
+    }
+
+    public function getRequiredCapability(): string
+    {
+        /** @var string */
+        return App::applyFilters(HookNames::LOGS_CAPABILITY, 'manage_options');
+    }
+
+    public function canDeleteLogFiles(): bool
+    {
+        return current_user_can($this->getUserAuthorization()->getSchemaEditorAccessCapability());
+    }
+
+    /**
+     * Whoever was given access to the logs can download what they can read
+     */
+    protected function canDownloadLogFiles(): bool
+    {
+        $requiredCapability = $this->getRequiredCapability();
+        if ($requiredCapability !== 'manage_options' && current_user_can($requiredCapability)) {
+            return true;
+        }
+        return current_user_can($this->getUserAuthorization()->getSchemaEditorAccessCapability());
     }
 
     public function getMenuPageSlug(): string
@@ -379,12 +403,14 @@ class LogsMenuPage extends AbstractPluginMenuPage implements PageController
                 ?>
                 <?php
                 // Delete button.
-                printf(
-                    '<a href="%1$s" class="button button-secondary" onclick="%2$s">%3$s</a>',
-                    esc_url($delete_url),
-                    esc_attr($delete_confirmation_js),
-                    esc_html__('Delete permanently', 'gatographql')
-                );
+                if ($this->canDeleteLogFiles()) {
+                    printf(
+                        '<a href="%1$s" class="button button-secondary" onclick="%2$s">%3$s</a>',
+                        esc_url($delete_url),
+                        esc_attr($delete_confirmation_js),
+                        esc_html__('Delete permanently', 'gatographql')
+                    );
+                }
                 ?>
             </div>
         </header>
@@ -588,9 +614,7 @@ class LogsMenuPage extends AbstractPluginMenuPage implements PageController
         if ($action) {
             check_admin_referer('bulk-log-files');
 
-            $schemaEditorAccessCapability = $this->getUserAuthorization()->getSchemaEditorAccessCapability();
-
-            if (! current_user_can($schemaEditorAccessCapability)) {
+            if (! ($action === 'export' ? $this->canDownloadLogFiles() : $this->canDeleteLogFiles())) {
                 wp_die(esc_html__('You do not have permission to manage log files.', 'gatographql'));
             }
 

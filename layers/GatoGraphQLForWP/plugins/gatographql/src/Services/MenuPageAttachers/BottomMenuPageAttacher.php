@@ -399,7 +399,7 @@ class BottomMenuPageAttacher extends AbstractPluginMenuPageAttacher
                     $menuName,
                     $logsMenuPageTitle,
                     $logsMenuPageMenuTitle,
-                    'manage_options',
+                    $logsMenuPage->getRequiredCapability(),
                     $logsMenuPage->getScreenID(),
                     [$logsMenuPage, 'print']
                 )

@@ -12,6 +12,11 @@ interface PermissionManagerInterface
     public function getGrants(): array;
 
     /**
+     * Whether the grants were ever stored, even if there are none
+     */
+    public function hasStoredGrants(): bool;
+
+    /**
      * @param array{roles:array<string,string[]>,users:array<int,string[]>} $grants
      */
     public function storeGrants(array $grants): void;

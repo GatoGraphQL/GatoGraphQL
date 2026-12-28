@@ -51,6 +51,11 @@ class PermissionManager extends AbstractBasicService implements PermissionManage
         return PermissionGrantHelpers::normalizeGrants(get_option($this->getOptionName(), []));
     }
 
+    public function hasStoredGrants(): bool
+    {
+        return get_option($this->getOptionName()) !== false;
+    }
+
     /**
      * @param array{roles:array<string,string[]>,users:array<int,string[]>} $grants
      */

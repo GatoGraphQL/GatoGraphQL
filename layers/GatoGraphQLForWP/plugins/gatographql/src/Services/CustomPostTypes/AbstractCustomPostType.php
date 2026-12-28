@@ -820,12 +820,20 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
     }
 
     /**
+     * Whether the current user can see and edit the entries of this CPT
+     */
+    protected function canManageCustomPostType(): bool
+    {
+        return $this->getUserAuthorization()->canAccessSchemaEditor();
+    }
+
+    /**
      * Show in menu
      */
     public function showInMenu(): ?string
     {
-        $canAccessSchemaEditor = $this->getUserAuthorization()->canAccessSchemaEditor();
-        return $canAccessSchemaEditor ? $this->getMenu()->getName() : null;
+        $canManageCustomPostType = $this->canManageCustomPostType();
+        return $canManageCustomPostType ? $this->getMenu()->getName() : null;
     }
 
     /**
@@ -877,7 +885,7 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
             'public' => $this->isPublic(),
             'publicly_queryable' => $this->isPubliclyQueryable(),
         ];
-        $canAccessSchemaEditor = $this->getUserAuthorization()->canAccessSchemaEditor();
+        $canManageCustomPostType = $this->canManageCustomPostType();
         $showInMenu = $this->showInMenu();
         /** @var array<string,mixed> */
         $postTypeArgs = array_merge(
@@ -885,14 +893,14 @@ abstract class AbstractCustomPostType extends AbstractAutomaticallyInstantiatedS
             [
                 'label' => $this->getCustomPostTypeName(),
                 'labels' => $this->getCustomPostTypeLabels($name_uc, $names_uc, $names_lc),
-                'capability_type' => $canAccessSchemaEditor ? 'post' : '',
+                'capability_type' => $canManageCustomPostType ? 'post' : '',
                 'hierarchical' => $this->isAPIHierarchyModuleEnabled() && $this->isHierarchical(),
                 'exclude_from_search' => true,
                 'show_in_admin_bar' => $this->showInAdminBar(),
                 'show_in_nav_menus' => $showInMenu !== null,
                 'show_ui' => $showInMenu !== null,
                 'show_in_menu' => $showInMenu ?? false,
-                'show_in_rest' => $canAccessSchemaEditor,
+                'show_in_rest' => $canManageCustomPostType,
                 'supports' => [
                     'title',
                     'editor',

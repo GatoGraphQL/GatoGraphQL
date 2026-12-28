@@ -33,4 +33,9 @@ class HookNames
      * the module, and the option (or `null` for the texts in its section)
      */
     public final const SETTING_CAPABILITY = __CLASS__ . ':setting-capability';
+
+    /**
+     * The capability needed to see and download the logs
+     */
+    public final const LOGS_CAPABILITY = __CLASS__ . ':logs-capability';
 }
