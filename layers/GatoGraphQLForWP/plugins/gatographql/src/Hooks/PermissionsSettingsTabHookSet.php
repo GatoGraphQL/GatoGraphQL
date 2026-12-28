@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace GatoGraphQL\GatoGraphQL\Hooks;
 
 use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\PermissionsSettingsTab;
-use PoP\Root\Hooks\AbstractHookSet;
 
 use function add_action;
 
-class PermissionsSettingsTabHookSet extends AbstractHookSet
+class PermissionsSettingsTabHookSet extends AbstractMainAppThreadHookSet
 {
     private ?PermissionsSettingsTab $permissionsSettingsTab = null;
 

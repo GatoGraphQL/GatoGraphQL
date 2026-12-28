@@ -530,6 +530,10 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 if ($settingsCategoryID !== $activeCategory) {
                     continue;
                 }
+                // The user can't see any item of the category => Select the 1st tab
+                if ($this->getCategorySettingsItems($settingsCategory, $settingsItems) === []) {
+                    break;
+                }
                 $activeCategoryID = $settingsCategoryID;
                 break;
             }

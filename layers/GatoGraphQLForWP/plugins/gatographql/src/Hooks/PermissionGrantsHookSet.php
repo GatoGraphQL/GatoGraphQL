@@ -7,18 +7,20 @@ namespace GatoGraphQL\GatoGraphQL\Hooks;
 use GatoGraphQL\GatoGraphQL\Registries\PermissionRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PermissionGrantHelpers;
-use PoP\Root\Hooks\AbstractHookSet;
 use WP_User;
 
+use function add_action;
 use function add_filter;
 use function array_keys;
+use function is_multisite;
+use function is_user_member_of_blog;
 
 /**
  * Give each user the permissions granted to them or to their roles,
  * when WordPress checks a capability. Neither the roles nor the users
  * are modified.
  */
-class PermissionGrantsHookSet extends AbstractHookSet
+class PermissionGrantsHookSet extends AbstractMainAppThreadHookSet
 {
     private ?PermissionRegistryInterface $permissionRegistry = null;
     private ?PermissionManagerInterface $permissionManager = null;
@@ -45,6 +47,23 @@ class PermissionGrantsHookSet extends AbstractHookSet
     protected function init(): void
     {
         add_filter('user_has_cap', $this->addGrantedCapabilities(...), 10, 4);
+        add_action('remove_user_from_blog', $this->removeGrantsOfUser(...));
+        add_action('deleted_user', $this->removeGrantsOfUser(...));
+    }
+
+    /**
+     * Otherwise, the user would have them again when somebody adds them
+     * back to the site
+     */
+    public function removeGrantsOfUser(int|string $userID): void
+    {
+        $permissionManager = $this->getPermissionManager();
+        $grants = $permissionManager->getGrants();
+        if (!isset($grants[PermissionGrantHelpers::USERS][(int) $userID])) {
+            return;
+        }
+        unset($grants[PermissionGrantHelpers::USERS][(int) $userID]);
+        $permissionManager->storeGrants($grants);
     }
 
     /**
@@ -63,11 +82,16 @@ class PermissionGrantsHookSet extends AbstractHookSet
         if ($permissionCapabilities === []) {
             return $userCapabilities;
         }
+        /**
+         * On a multisite, the users that are not members of the site can
+         * still log in to it, so ignore what somebody granted them
+         */
+        $userID = is_multisite() && !is_user_member_of_blog($user->ID) ? 0 : $user->ID;
         return PermissionGrantHelpers::addGrantedCapabilities(
             $userCapabilities,
             $permissionCapabilities,
             $user->roles,
-            $user->ID,
+            $userID,
             $this->getPermissionManager()->getGrants(),
         );
     }

@@ -19,6 +19,7 @@ use GatoGraphQL\GatoGraphQL\Settings\OptionNamespacerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\Options;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseActionHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
+use PoP\ComponentModel\App;
 
 use function __;
 use function add_action;
@@ -174,9 +175,11 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
                     $optionsFormOrigin = $this->getOptionsFormOrigin($settingsCategoryResolver, $settingsCategory);
                     add_filter(
                         "option_page_capability_{$optionsFormOrigin}",
-                        fn (): string => $this->getPermissionManager()->getSettingsFormCapability(
-                            $this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory)
-                        )
+                        fn (string $capability): string => $this->isSavingSettings()
+                            ? $this->getPermissionManager()->getSettingsFormCapability(
+                                $this->getSettingsNormalizer()->getAllSettingsItems($settingsCategory)
+                            )
+                            : $capability
                     );
                 }
             }
@@ -372,6 +375,16 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
                 )
             );
         }
+    }
+
+    /**
+     * Without the action to save, options.php shows all the options of
+     * the site, which are for administrators only
+     */
+    protected function isSavingSettings(): bool
+    {
+        global $pagenow;
+        return $pagenow !== 'options.php' || (App::request('action') ?? App::query('action')) === 'update';
     }
 
     /**

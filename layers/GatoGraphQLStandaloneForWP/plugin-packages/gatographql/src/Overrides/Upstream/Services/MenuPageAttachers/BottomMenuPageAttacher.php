@@ -6,23 +6,43 @@ namespace GatoGraphQLStandalone\GatoGraphQL\Overrides\Upstream\Services\MenuPage
 
 use GatoGraphQL\GatoGraphQL\Services\MenuPageAttachers\BottomMenuPageAttacher as UpstreamBottomMenuPageAttacher;
 
+use function add_action;
+use function current_user_can;
+use function remove_menu_page;
+
+use const PHP_INT_MAX;
+
 class BottomMenuPageAttacher extends UpstreamBottomMenuPageAttacher
 {
-    /**
-     * Standalone plugins: The Settings page needs capability
-     * "manage_options". If the current user does not fulfil it,
-     * and this page was added as the first item,
-     * then WordPress will still add a first entry with the same
-     * name as the plugin. Remove that entry from the menu!
-     */
-    public function addMenuPages(): void
+    public function initialize(): void
     {
-        parent::addMenuPages();
+        parent::initialize();
+
+        add_action('admin_menu', $this->maybeRemoveSettingsPageFromMenu(...), PHP_INT_MAX);
+    }
+
+    /**
+     * Standalone plugins: The plugin's menu opens the Settings page.
+     * If the current user can't open it, WordPress still adds a first
+     * entry to it, with the same name as the plugin. Remove that entry,
+     * and the whole menu when the user can't open any other page.
+     */
+    public function maybeRemoveSettingsPageFromMenu(): void
+    {
+        if (current_user_can($this->getSettingsMenuPage()->getRequiredCapability())) {
+            return;
+        }
 
         global $submenu;
         $menuName = $this->getMenuName();
-        if (($submenu[$menuName][0][0] ?? null) === $this->getPluginMenu()->getMenuName()) {
-            unset($submenu[$menuName][0]);
+        foreach ($submenu[$menuName] ?? [] as $index => $submenuItem) {
+            if ($submenuItem[2] !== $menuName) {
+                continue;
+            }
+            unset($submenu[$menuName][$index]);
+        }
+        if (($submenu[$menuName] ?? []) === []) {
+            remove_menu_page($menuName);
         }
     }
 }

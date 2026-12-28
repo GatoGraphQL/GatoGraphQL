@@ -7,13 +7,15 @@ namespace GatoGraphQLStandalone\GatoGraphQL\PluginManagement;
 use GatoGraphQLStandalone\GatoGraphQL\Constants\Params;
 use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemModuleRegistryFacade;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
+use GatoGraphQL\GatoGraphQL\ModuleSettings\Targets;
 use GatoGraphQL\GatoGraphQL\PluginManagement\PluginOptionsFormHandler as UpstreamPluginOptionsFormHandler;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use PoP\ComponentModel\App;
 
-use function in_array;
-use function array_values;
+use function array_diff;
 use function array_filter;
+use function array_values;
+use function in_array;
 
 abstract class AbstractPluginOptionsFormHandler extends UpstreamPluginOptionsFormHandler
 {
@@ -64,13 +66,14 @@ abstract class AbstractPluginOptionsFormHandler extends UpstreamPluginOptionsFor
             return false;
         }
 
-        $formTargets = $setting[Properties::FORM_TARGETS] ?? [];
+        // The Settings page is not a form to execute an action
+        $formTargets = array_diff($setting[Properties::FORM_TARGETS] ?? [], [Targets::SETTINGS_PAGE]);
         if ($formTargets === []) {
             return false;
         }
 
         $formOrigin = App::request(SettingsMenuPage::FORM_ORIGIN);
-        return in_array($formOrigin, $formTargets);
+        return in_array($formOrigin, $formTargets, true);
     }
 
     protected function isSupportedBulkActionPage(): bool
