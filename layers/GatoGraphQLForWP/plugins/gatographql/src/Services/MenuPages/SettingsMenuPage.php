@@ -18,8 +18,8 @@ use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolver;
 use GatoGraphQL\GatoGraphQL\Settings\OptionNamespacerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\Options;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseActionHelpers;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\OptionsScreenHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
-use PoP\ComponentModel\App;
 
 use function __;
 use function add_action;
@@ -383,8 +383,7 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
      */
     protected function isSavingSettings(): bool
     {
-        global $pagenow;
-        return $pagenow !== 'options.php' || (App::request('action') ?? App::query('action')) === 'update';
+        return !OptionsScreenHelpers::isOptionsScreen() || OptionsScreenHelpers::isSavingOptions();
     }
 
     /**

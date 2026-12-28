@@ -9,6 +9,7 @@ use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFac
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\PluginLifecycleHooks;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\OptionsScreenHelpers;
 use PoPAPI\APIEndpoints\EndpointUtils;
 use PoP\Root\App;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
@@ -192,8 +193,7 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
      */
     public function isStoringSettingsFromForm(string $settingsCategory): bool
     {
-        global $pagenow;
-        return $pagenow === 'options.php' || $this->isSavingSettingsCategoryForm($settingsCategory);
+        return OptionsScreenHelpers::isOptionsScreen() || $this->isSavingSettingsCategoryForm($settingsCategory);
     }
 
     protected function doOverrideValueFromForm(
