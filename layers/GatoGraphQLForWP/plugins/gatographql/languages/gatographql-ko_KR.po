@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
-"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: ko\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
@@ -7120,7 +7120,7 @@ msgstr ""
 #: Engine/packages/component-model/src/MutationResolvers/AbstractOneofMutationResolver.php:112
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:328
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:545
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2131
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2248
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/TutorialMenuPage.php:147
 #: Schema/packages/schema-commons/src/TypeResolvers/ScalarType/AbstractEnumStringScalarTypeResolver.php:141
 msgid ", "
@@ -8004,7 +8004,7 @@ msgstr "활성화됨"
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:511
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaTypeModuleResolver.php:391
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Blocks/SchemaConfigSchemaSettingsBlock.php:34
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:96
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:121
 msgid "Settings"
 msgstr "설정"
 
@@ -8146,46 +8146,46 @@ msgid "No log files found."
 msgstr "로그 파일을 찾을 수 없습니다."
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:77
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:377
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:407
 msgid "Download"
 msgstr "다운로드"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:78
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:386
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:80
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:417
 msgid "Delete permanently"
 msgstr "영구 삭제"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:116
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:119
 msgid "Filter by log source"
 msgstr "로그 소스별 필터"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:118
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:121
 msgid "All sources"
 msgstr "모든 소스"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:127
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1321
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1428
 msgid "Filter"
 msgstr "필터"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:210
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
 msgid "Source"
 msgstr "소스"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:211
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:214
 msgid "Date created"
 msgstr "생성 날짜"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:212
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:215
 msgid "Date modified"
 msgstr "수정 날짜"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:216
 msgid "File size"
 msgstr "파일 크기"
 
 #. translators: 1. a date, 2. a slug-style name for a file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:258
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:261
 #, php-format
 msgid "Select the %1$s log file for %2$s"
 msgstr "%2$s의 %1$s 로그 파일 선택"
@@ -8365,7 +8365,7 @@ msgid "'%2$s' on the website"
 msgstr "웹사이트의 '%2$s'"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/CommonModuleResolverTrait.php:85
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1019
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1126
 msgid "Help"
 msgstr "도움말"
 
@@ -9525,8 +9525,8 @@ msgstr "일반"
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:113
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:282
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:344
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:139
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:156
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:169
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:186
 msgid "Logs"
 msgstr "로그"
 
@@ -11279,49 +11279,49 @@ msgstr "스키마에서 self 필드를 노출하시겠습니까?"
 msgid "<p class=\"%s\"><strong>Description: </strong>%s</p>"
 msgstr "<p class=\"%s\"><strong>설명: </strong>%s</p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:944
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:945
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:85
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:86
 #, php-format
 msgid "Add New %s"
 msgstr "새 %s 추가"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:946
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:954
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:83
 #, php-format
 msgid "Edit %s"
 msgstr "%s 편집"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:947
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:955
 #, php-format
 msgid "New %s"
 msgstr "새 %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:949
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:957
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:87
 #, php-format
 msgid "View %s"
 msgstr "%s 보기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:950
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:958
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:81
 #, php-format
 msgid "Search %s"
 msgstr "%s 검색"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:951
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:959
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:92
 #, php-format
 msgid "No %s found"
 msgstr "%s을(를) 찾을 수 없음"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:960
 #, php-format
 msgid "No %s found in Trash"
 msgstr "휴지통에서 %s을(를) 찾을 수 없음"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:961
 #, php-format
 msgid "Parent %s:"
 msgstr "상위 %s:"
@@ -11737,85 +11737,85 @@ msgstr "자세히 보기"
 msgid "<strong>Compatible</strong> with your version of WordPress"
 msgstr "WordPress 버전과 <strong>호환</strong>됩니다"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:438
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:510
 msgid "There are no items to be configured"
 msgstr "구성할 항목이 없습니다"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:507
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:508
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:586
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:587
 msgid "Search all settings"
 msgstr "모든 설정 검색"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:764
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1312
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:871
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1419
 msgid "No unsaved changes"
 msgstr "저장하지 않은 변경 사항 없음"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:766
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:873
 msgid "Discard"
 msgstr "취소"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:767
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:874
 msgid "Save all changes"
 msgstr "모든 변경 사항 저장"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "Docs"
 msgstr "문서"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "(opens in a new tab)"
 msgstr "(새 탭에서 열림)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1165
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1272
 #, php-format
 msgid "Turn off “%s” to use this."
 msgstr "이 기능을 사용하려면 “%s”을(를) 끄세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1166
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1273
 #, php-format
 msgid "Turn on “%s” to use this."
 msgstr "이 기능을 사용하려면 “%s”을(를) 켜세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1172
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1279
 #, php-format
 msgid "Set “%1$s” to “%2$s” to use this."
 msgstr "이 기능을 사용하려면 “%1$s”을(를) “%2$s”(으)로 설정하세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1175
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1282
 msgid "” or “"
 msgstr "” 또는 “"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1194
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1301
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractTableMenuPage.php:29
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractVerticalTabDocsMenuPage.php:215
 #, php-format
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1269
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1376
 msgid "More"
 msgstr "더 보기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1311
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1418
 #, php-format
 msgid "More (%s)"
 msgstr "더 보기 (%s)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1313
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1420
 msgid "1 unsaved change:"
 msgstr "저장하지 않은 변경 사항 1개:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1314
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1421
 #, php-format
 msgid "%s unsaved changes:"
 msgstr "저장되지 않은 변경 사항 %s개:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1315
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1422
 msgid "Saving…"
 msgstr "저장 중…"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1316
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1423
 #, php-format
 msgid ""
 "The \"%s\" tab has more fields than the server accepts in one request, so it "
@@ -11824,108 +11824,114 @@ msgstr ""
 "\"%s\" 탭은 서버가 한 번의 요청으로 받을 수 있는 필드 수를 초과하여 저장할 "
 "수 없습니다. 저장하려면 PHP 설정 max_input_vars 값을 늘리세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1317
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1424
 #, php-format
 msgid "The changes could not be saved: %s"
 msgstr "변경 사항을 저장할 수 없습니다: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1318
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1425
 #, php-format
 msgid "This is not valid JSON: %s"
 msgstr "유효한 JSON이 아닙니다: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1319
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1426
 msgid "Fix the JSON in 1 field to save the changes:"
 msgstr "변경 사항을 저장하려면 1개 필드의 JSON을 수정하세요:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1320
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1427
 #, php-format
 msgid "Fix the JSON in %s fields to save the changes:"
 msgstr "변경 사항을 저장하려면 %s개 필드의 JSON을 수정하세요:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1322
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1429
 #, php-format
 msgid "%1$s of %2$s selected"
 msgstr "%2$s개 중 %1$s개 선택됨"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1323
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1561
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1430
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1678
 msgid "Set all to:"
 msgstr "모두 다음으로 설정:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1324
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1431
 msgid "Add an entry, then press Enter"
 msgstr "항목을 추가한 다음 Enter를 누르세요"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1325
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1432
 #, php-format
 msgid "Remove %s"
 msgstr "%s 제거"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1326
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1433
 msgid "No settings found"
 msgstr "설정을 찾을 수 없습니다"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1327
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1434
 #, php-format
 msgid "%s settings found"
 msgstr "설정 %s개를 찾았습니다"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1328
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1435
 msgid "Unsaved changes"
 msgstr "저장되지 않은 변경 사항"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1329
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1436
 #, php-format
 msgid "%1$s: all %2$s"
 msgstr "%1$s: 모든 %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1330
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1437
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "On"
 msgstr "켜기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "Off"
 msgstr "끄기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1548
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1550
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1520
+msgid "Stored. Type a new value to replace it"
+msgstr "저장되었습니다. 바꾸려면 새 값을 입력하세요"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1665
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1667
 msgid "Customize"
 msgstr "사용자 지정"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1549
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1666
 msgid "Done"
 msgstr "완료"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1694
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1695
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1696
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1811
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1812
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1813
 msgid "Show"
 msgstr "표시"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1697
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1814
 msgid "Hide"
 msgstr "숨기기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1733
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1850
 msgid "Manage"
 msgstr "관리"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2036
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2153
 #, php-format
 msgid "Save All Changes ('%s' tab)"
 msgstr "모든 변경 사항 저장 ('%s' 탭)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2071
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
 msgid "Sorry, you are not allowed to manage options for this site."
 msgstr "죄송합니다. 이 사이트의 옵션을 관리할 권한이 없습니다."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2082
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2199
 #, php-format
 msgid ""
 "Nothing was saved: the server received %1$s of the %2$s fields sent. Try "
@@ -11934,21 +11940,21 @@ msgstr ""
 "아무것도 저장되지 않았습니다. 서버가 전송된 %2$s개 필드 중 %1$s개만 받았습니"
 "다. 다시 시도하거나 각 탭을 개별적으로 저장하세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2247
 #, php-format
 msgid "The changes in these tabs were saved: %s."
 msgstr "다음 탭의 변경 사항을 저장했습니다: %s."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2144
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2261
 msgid "Settings saved."
 msgstr "설정을 저장했습니다."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2305
 #, php-format
 msgid "Tab \"%s\" can't be saved with the others."
 msgstr "\"%s\" 탭은 다른 탭과 함께 저장할 수 없습니다."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2206
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2323
 #, php-format
 msgid ""
 "The changes in tab \"%s\" were not saved, as the page had expired. Please "
@@ -11957,7 +11963,7 @@ msgstr ""
 "페이지가 만료되어 \"%s\" 탭의 변경 사항을 저장하지 못했습니다. 페이지를 새로"
 "고침한 다음 다시 저장하세요."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2221
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2338
 #, php-format
 msgid "You are not allowed to save the settings in tab \"%s\"."
 msgstr "\"%s\" 탭의 설정을 저장할 권한이 없습니다."
@@ -12083,65 +12089,65 @@ msgstr ""
 "\"Execute Query\" 버튼을 클릭하거나 Ctrl+Enter(Mac에서는 Command+Enter)를 누"
 "르세요"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:181
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:211
 msgid "← Browse log files"
 msgstr "← 로그 파일 탐색"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:239
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:269
 msgid "Browse log files"
 msgstr "로그 파일 탐색"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:275
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:305
 msgid "Return to the file list."
 msgstr "파일 목록으로 돌아가기."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:303
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:333
 msgid "Delete this log file permanently?"
 msgstr "이 로그 파일을 영구적으로 삭제하시겠습니까?"
 
 #. translators: %s is the name of a log file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:335
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:365
 #, php-format
 msgid "Viewing log file %s"
 msgstr "로그 파일 %s 보기"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:346
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:376
 msgid "File rotations:"
 msgstr "파일 로테이션:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:354
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:384
 msgid "Current"
 msgstr "현재"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:425
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:457
 msgid "Search results"
 msgstr "검색 결과"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:594
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:624
 msgid "You do not have permission to manage log files."
 msgstr "로그 파일을 관리할 권한이 없습니다."
 
 #. translators: %s is a number of files.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:653
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:683
 #, php-format
 msgid "%s log file deleted."
 msgid_plural "%s log files deleted."
 msgstr[0] "%s 로그 파일이 삭제되었습니다."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:736
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:766
 msgid "Additional context"
 msgstr "추가 컨텍스트"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:794
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:824
 msgid "Search within these files"
 msgstr "이 파일들 내에서 검색"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:803
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:833
 msgid "Search"
 msgstr "검색"
 
 #. translators: %s is a number.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:810
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:840
 #, php-format
 msgid ""
 "⚠️ Only %s files can be searched at one time. Try filtering the file list "
@@ -12248,6 +12254,88 @@ msgid ""
 msgstr ""
 "\"%s\" 스크립트를 위해 먼저 `npm start` 또는 `npm run build`를 실행해야 합니"
 "다."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:112
+msgid "Permissions"
+msgstr "권한"
+
+#. translators: %s is the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:140
+#, php-format
+msgid "Everyone with the role %s"
+msgstr "%s 역할을 가진 모든 사용자"
+
+#. translators: 1: the name of a user, 2: their username
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:154
+#, php-format
+msgid "Only %1$s (%2$s)"
+msgstr "%1$s(%2$s)만"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:173
+msgid ""
+"Choose who else can use each part of the plugin. Administrators can use all "
+"of them, and only they can open this tab."
+msgstr ""
+"플러그인의 각 부분을 그 밖에 누가 사용할 수 있는지 선택하세요. 관리자는 모든 "
+"부분을 사용할 수 있으며, 이 탭은 관리자만 열 수 있습니다."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:186
+msgid "Who you grant the permissions to"
+msgstr "권한을 부여할 대상"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:201
+msgid "Save Permissions"
+msgstr "권한 저장"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:208
+msgid "Grant permissions to one person only:"
+msgstr "한 사람에게만 권한 부여:"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:209
+msgid "Username or email"
+msgstr "사용자명 또는 이메일"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:210
+msgid "Choose permissions"
+msgstr "권한 선택"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:211
+msgid ""
+"The person needs an account that can enter the WordPress admin, such as an "
+"Editor."
+msgstr ""
+"이 사람에게는 편집자(Editor)처럼 워드프레스 관리자 화면에 접속할 수 있는 계정"
+"이 필요합니다."
+
+#. translators: 1: the name of a user, 2: the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:264
+#, php-format
+msgid "%1$s already has it through the role %2$s."
+msgstr "%1$s 사용자는 이미 %2$s 역할을 통해 이 권한을 가지고 있습니다."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:379
+msgid "Permissions saved."
+msgstr "권한이 저장되었습니다."
+
+#. translators: %s is the username or email that somebody typed
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:399
+#, php-format
+msgid "This site has no user with the username or email \"%s\"."
+msgstr "이 사이트에는 사용자명 또는 이메일이 \"%s\"인 사용자가 없습니다."
+
+#. translators: %s is the name of a user
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:407
+#, php-format
+msgid "%s is an administrator, so they already have every permission."
+msgstr "%s 사용자는 관리자이므로 이미 모든 권한을 가지고 있습니다."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:426
+msgid ""
+"Sorry, you are not allowed to manage the permissions, or the page has "
+"expired. Reload it, and try again."
+msgstr ""
+"죄송합니다. 권한을 관리할 수 없거나 페이지가 만료되었습니다. 페이지를 새로고"
+"침한 후 다시 시도하세요."
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:84
 #, php-format

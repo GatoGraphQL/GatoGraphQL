@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
-"Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: th\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -7077,7 +7077,7 @@ msgstr ""
 #: Engine/packages/component-model/src/MutationResolvers/AbstractOneofMutationResolver.php:112
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:328
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:545
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2131
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2248
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/TutorialMenuPage.php:147
 #: Schema/packages/schema-commons/src/TypeResolvers/ScalarType/AbstractEnumStringScalarTypeResolver.php:141
 msgid ", "
@@ -7944,7 +7944,7 @@ msgstr "เปิดใช้งานแล้ว"
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:511
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaTypeModuleResolver.php:391
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Blocks/SchemaConfigSchemaSettingsBlock.php:34
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:96
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:121
 msgid "Settings"
 msgstr "การตั้งค่า"
 
@@ -8085,46 +8085,46 @@ msgid "No log files found."
 msgstr "ไม่พบไฟล์บันทึก"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:77
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:377
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:407
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:78
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:386
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:80
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:417
 msgid "Delete permanently"
 msgstr "ลบอย่างถาวร"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:116
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:119
 msgid "Filter by log source"
 msgstr "กรองตามแหล่งที่มาของบันทึก"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:118
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:121
 msgid "All sources"
 msgstr "แหล่งที่มาทั้งหมด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:127
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1321
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1428
 msgid "Filter"
 msgstr "ตัวกรอง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:210
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
 msgid "Source"
 msgstr "แหล่งที่มา"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:211
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:214
 msgid "Date created"
 msgstr "วันที่สร้าง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:212
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:215
 msgid "Date modified"
 msgstr "วันที่แก้ไข"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:216
 msgid "File size"
 msgstr "ขนาดไฟล์"
 
 #. translators: 1. a date, 2. a slug-style name for a file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:258
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:261
 #, php-format
 msgid "Select the %1$s log file for %2$s"
 msgstr "เลือกไฟล์บันทึก %1$s สำหรับ %2$s"
@@ -8297,7 +8297,7 @@ msgid "'%2$s' on the website"
 msgstr "'%2$s' บนเว็บไซต์"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/CommonModuleResolverTrait.php:85
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1019
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1126
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
@@ -9437,8 +9437,8 @@ msgstr "ทั่วไป"
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:113
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:282
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:344
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:139
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:156
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:169
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:186
 msgid "Logs"
 msgstr "บันทึก"
 
@@ -11165,49 +11165,49 @@ msgstr "เปิดเผย self fields ใน schema?"
 msgid "<p class=\"%s\"><strong>Description: </strong>%s</p>"
 msgstr "<p class=\"%s\"><strong>คำอธิบาย: </strong>%s</p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:944
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:945
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:85
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:86
 #, php-format
 msgid "Add New %s"
 msgstr "เพิ่ม %s ใหม่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:946
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:954
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:83
 #, php-format
 msgid "Edit %s"
 msgstr "แก้ไข %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:947
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:955
 #, php-format
 msgid "New %s"
 msgstr "%s ใหม่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:949
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:957
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:87
 #, php-format
 msgid "View %s"
 msgstr "ดู %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:950
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:958
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:81
 #, php-format
 msgid "Search %s"
 msgstr "ค้นหา %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:951
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:959
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:92
 #, php-format
 msgid "No %s found"
 msgstr "ไม่พบ %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:960
 #, php-format
 msgid "No %s found in Trash"
 msgstr "ไม่พบ %s ในถังขยะ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:961
 #, php-format
 msgid "Parent %s:"
 msgstr "พาเรนต์ %s:"
@@ -11622,85 +11622,85 @@ msgstr "รายละเอียดเพิ่มเติม"
 msgid "<strong>Compatible</strong> with your version of WordPress"
 msgstr "<strong>เข้ากันได้</strong> กับ WordPress เวอร์ชันของคุณ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:438
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:510
 msgid "There are no items to be configured"
 msgstr "ไม่มีรายการที่ต้องกำหนดค่า"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:507
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:508
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:586
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:587
 msgid "Search all settings"
 msgstr "ค้นหาการตั้งค่าทั้งหมด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:764
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1312
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:871
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1419
 msgid "No unsaved changes"
 msgstr "ไม่มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:766
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:873
 msgid "Discard"
 msgstr "ละทิ้ง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:767
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:874
 msgid "Save all changes"
 msgstr "บันทึกการเปลี่ยนแปลงทั้งหมด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "Docs"
 msgstr "เอกสาร"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "(opens in a new tab)"
 msgstr "(เปิดในแท็บใหม่)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1165
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1272
 #, php-format
 msgid "Turn off “%s” to use this."
 msgstr "ปิด “%s” เพื่อใช้งานส่วนนี้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1166
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1273
 #, php-format
 msgid "Turn on “%s” to use this."
 msgstr "เปิด “%s” เพื่อใช้งานส่วนนี้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1172
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1279
 #, php-format
 msgid "Set “%1$s” to “%2$s” to use this."
 msgstr "ตั้งค่า “%1$s” เป็น “%2$s” เพื่อใช้งานส่วนนี้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1175
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1282
 msgid "” or “"
 msgstr "” หรือ “"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1194
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1301
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractTableMenuPage.php:29
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractVerticalTabDocsMenuPage.php:215
 #, php-format
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1269
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1376
 msgid "More"
 msgstr "เพิ่มเติม"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1311
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1418
 #, php-format
 msgid "More (%s)"
 msgstr "เพิ่มเติม (%s)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1313
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1420
 msgid "1 unsaved change:"
 msgstr "มี 1 การเปลี่ยนแปลงที่ยังไม่ได้บันทึก:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1314
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1421
 #, php-format
 msgid "%s unsaved changes:"
 msgstr "การเปลี่ยนแปลงที่ยังไม่ได้บันทึก %s รายการ:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1315
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1422
 msgid "Saving…"
 msgstr "กำลังบันทึก…"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1316
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1423
 #, php-format
 msgid ""
 "The \"%s\" tab has more fields than the server accepts in one request, so it "
@@ -11709,108 +11709,114 @@ msgstr ""
 "แท็บ \"%s\" มีฟิลด์มากกว่าที่เซิร์ฟเวอร์รับได้ในคำขอเดียว จึงไม่สามารถบันทึกได้ หากต้องการบันทึก "
 "ให้เพิ่มค่าการตั้งค่า PHP max_input_vars"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1317
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1424
 #, php-format
 msgid "The changes could not be saved: %s"
 msgstr "ไม่สามารถบันทึกการเปลี่ยนแปลงได้: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1318
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1425
 #, php-format
 msgid "This is not valid JSON: %s"
 msgstr "นี่ไม่ใช่ JSON ที่ถูกต้อง: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1319
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1426
 msgid "Fix the JSON in 1 field to save the changes:"
 msgstr "แก้ไข JSON ใน 1 ฟิลด์เพื่อบันทึกการเปลี่ยนแปลง:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1320
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1427
 #, php-format
 msgid "Fix the JSON in %s fields to save the changes:"
 msgstr "แก้ไข JSON ใน %s ฟิลด์เพื่อบันทึกการเปลี่ยนแปลง:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1322
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1429
 #, php-format
 msgid "%1$s of %2$s selected"
 msgstr "เลือกแล้ว %1$s จาก %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1323
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1561
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1430
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1678
 msgid "Set all to:"
 msgstr "ตั้งค่าทั้งหมดเป็น:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1324
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1431
 msgid "Add an entry, then press Enter"
 msgstr "เพิ่มรายการ แล้วกด Enter"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1325
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1432
 #, php-format
 msgid "Remove %s"
 msgstr "ลบ %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1326
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1433
 msgid "No settings found"
 msgstr "ไม่พบการตั้งค่า"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1327
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1434
 #, php-format
 msgid "%s settings found"
 msgstr "พบการตั้งค่า %s รายการ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1328
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1435
 msgid "Unsaved changes"
 msgstr "การเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1329
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1436
 #, php-format
 msgid "%1$s: all %2$s"
 msgstr "%1$s: ทั้งหมด %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1330
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1437
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "On"
 msgstr "เปิด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "Off"
 msgstr "ปิด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1548
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1550
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1520
+msgid "Stored. Type a new value to replace it"
+msgstr "จัดเก็บแล้ว พิมพ์ค่าใหม่เพื่อแทนที่ค่าเดิม"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1665
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1667
 msgid "Customize"
 msgstr "ปรับแต่ง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1549
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1666
 msgid "Done"
 msgstr "เสร็จสิ้น"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1694
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1695
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1696
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1811
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1812
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1813
 msgid "Show"
 msgstr "แสดง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1697
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1814
 msgid "Hide"
 msgstr "ซ่อน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1733
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1850
 msgid "Manage"
 msgstr "จัดการ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2036
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2153
 #, php-format
 msgid "Save All Changes ('%s' tab)"
 msgstr "บันทึกการเปลี่ยนแปลงทั้งหมด (แท็บ '%s')"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2071
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
 msgid "Sorry, you are not allowed to manage options for this site."
 msgstr "ขออภัย คุณไม่มีสิทธิ์จัดการตัวเลือกของเว็บไซต์นี้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2082
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2199
 #, php-format
 msgid ""
 "Nothing was saved: the server received %1$s of the %2$s fields sent. Try "
@@ -11819,21 +11825,21 @@ msgstr ""
 "ไม่มีการบันทึกใดๆ: เซิร์ฟเวอร์ได้รับ %1$s จาก %2$s ฟิลด์ที่ส่งไป ลองอีกครั้ง "
 "หรือบันทึกแต่ละแท็บแยกกัน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2247
 #, php-format
 msgid "The changes in these tabs were saved: %s."
 msgstr "บันทึกการเปลี่ยนแปลงในแท็บเหล่านี้แล้ว: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2144
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2261
 msgid "Settings saved."
 msgstr "บันทึกการตั้งค่าแล้ว"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2305
 #, php-format
 msgid "Tab \"%s\" can't be saved with the others."
 msgstr "ไม่สามารถบันทึกแท็บ \"%s\" พร้อมกับแท็บอื่นได้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2206
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2323
 #, php-format
 msgid ""
 "The changes in tab \"%s\" were not saved, as the page had expired. Please "
@@ -11842,7 +11848,7 @@ msgstr ""
 "ระบบไม่ได้บันทึกการเปลี่ยนแปลงในแท็บ \"%s\" เพราะหน้าเว็บหมดอายุ กรุณาโหลดหน้าใหม่ "
 "แล้วบันทึกอีกครั้ง"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2221
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2338
 #, php-format
 msgid "You are not allowed to save the settings in tab \"%s\"."
 msgstr "คุณไม่มีสิทธิ์บันทึกการตั้งค่าในแท็บ \"%s\""
@@ -11964,66 +11970,66 @@ msgid ""
 "Mac)"
 msgstr "คลิกปุ่ม \"Execute Query\" หรือกด Ctrl+Enter (Command+Enter บน Mac)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:181
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:211
 msgid "← Browse log files"
 msgstr "← เรียกดูไฟล์บันทึก"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:239
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:269
 msgid "Browse log files"
 msgstr "เรียกดูไฟล์บันทึก"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:275
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:305
 msgid "Return to the file list."
 msgstr "กลับไปยังรายการไฟล์"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:303
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:333
 msgid "Delete this log file permanently?"
 msgstr "ลบไฟล์บันทึกนี้อย่างถาวร?"
 
 #. translators: %s is the name of a log file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:335
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:365
 #, php-format
 msgid "Viewing log file %s"
 msgstr "กำลังดูไฟล์บันทึก %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:346
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:376
 msgid "File rotations:"
 msgstr "การหมุนเวียนไฟล์:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:354
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:384
 msgid "Current"
 msgstr "ปัจจุบัน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:425
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:457
 msgid "Search results"
 msgstr "ผลการค้นหา"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:594
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:624
 msgid "You do not have permission to manage log files."
 msgstr "คุณไม่มีสิทธิ์จัดการไฟล์บันทึก"
 
 #. translators: %s is a number of files.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:653
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:683
 #, php-format
 msgid "%s log file deleted."
 msgid_plural "%s log files deleted."
 msgstr[0] "ลบไฟล์บันทึก %s แล้ว"
 msgstr[1] "ลบไฟล์บันทึก %s แล้ว"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:736
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:766
 msgid "Additional context"
 msgstr "บริบทเพิ่มเติม"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:794
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:824
 msgid "Search within these files"
 msgstr "ค้นหาในไฟล์เหล่านี้"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:803
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:833
 msgid "Search"
 msgstr "ค้นหา"
 
 #. translators: %s is a number.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:810
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:840
 #, php-format
 msgid ""
 "⚠️ Only %s files can be searched at one time. Try filtering the file list "
@@ -12126,6 +12132,85 @@ msgstr "ชุดส่วนขยาย"
 msgid ""
 "You need to run `npm start` or `npm run build` for the \"%s\" script first."
 msgstr "คุณต้องรัน `npm start` หรือ `npm run build` สำหรับสคริปต์ \"%s\" ก่อน"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:112
+msgid "Permissions"
+msgstr "สิทธิ์การใช้งาน"
+
+#. translators: %s is the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:140
+#, php-format
+msgid "Everyone with the role %s"
+msgstr "ทุกคนที่มีบทบาท %s"
+
+#. translators: 1: the name of a user, 2: their username
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:154
+#, php-format
+msgid "Only %1$s (%2$s)"
+msgstr "เฉพาะ %1$s (%2$s)"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:173
+msgid ""
+"Choose who else can use each part of the plugin. Administrators can use all "
+"of them, and only they can open this tab."
+msgstr ""
+"เลือกว่าใครอีกบ้างที่ใช้งานแต่ละส่วนของปลั๊กอินได้ ผู้ดูแลระบบใช้งานได้ทุกส่วน "
+"และมีเพียงผู้ดูแลระบบเท่านั้นที่เปิดแท็บนี้ได้"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:186
+msgid "Who you grant the permissions to"
+msgstr "คุณจะให้สิทธิ์แก่ใคร"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:201
+msgid "Save Permissions"
+msgstr "บันทึกสิทธิ์"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:208
+msgid "Grant permissions to one person only:"
+msgstr "ให้สิทธิ์แก่บุคคลเดียวเท่านั้น:"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:209
+msgid "Username or email"
+msgstr "ชื่อผู้ใช้หรืออีเมล"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:210
+msgid "Choose permissions"
+msgstr "เลือกสิทธิ์"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:211
+msgid ""
+"The person needs an account that can enter the WordPress admin, such as an "
+"Editor."
+msgstr "บุคคลนั้นต้องมีบัญชีที่เข้าสู่หน้าผู้ดูแลระบบของ WordPress ได้ เช่น บัญชีบรรณาธิการ"
+
+#. translators: 1: the name of a user, 2: the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:264
+#, php-format
+msgid "%1$s already has it through the role %2$s."
+msgstr "%1$s มีสิทธิ์นี้อยู่แล้วผ่านบทบาท %2$s"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:379
+msgid "Permissions saved."
+msgstr "บันทึกสิทธิ์แล้ว"
+
+#. translators: %s is the username or email that somebody typed
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:399
+#, php-format
+msgid "This site has no user with the username or email \"%s\"."
+msgstr "เว็บไซต์นี้ไม่มีผู้ใช้ที่มีชื่อผู้ใช้หรืออีเมล \"%s\""
+
+#. translators: %s is the name of a user
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:407
+#, php-format
+msgid "%s is an administrator, so they already have every permission."
+msgstr "%s เป็นผู้ดูแลระบบ จึงมีสิทธิ์ทุกอย่างอยู่แล้ว"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:426
+msgid ""
+"Sorry, you are not allowed to manage the permissions, or the page has "
+"expired. Reload it, and try again."
+msgstr ""
+"ขออภัย คุณไม่ได้รับอนุญาตให้จัดการสิทธิ์ หรือหน้านี้หมดอายุแล้ว โปรดโหลดหน้าใหม่แล้วลองอีกครั้ง"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:84
 #, php-format

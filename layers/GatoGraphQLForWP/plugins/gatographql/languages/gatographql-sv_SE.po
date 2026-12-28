@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: sv\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -7422,7 +7422,7 @@ msgstr ""
 #: Engine/packages/component-model/src/MutationResolvers/AbstractOneofMutationResolver.php:112
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:328
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:545
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2131
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2248
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/TutorialMenuPage.php:147
 #: Schema/packages/schema-commons/src/TypeResolvers/ScalarType/AbstractEnumStringScalarTypeResolver.php:141
 msgid ", "
@@ -8332,7 +8332,7 @@ msgstr "Aktiverad"
 #: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:511
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaTypeModuleResolver.php:391
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Blocks/SchemaConfigSchemaSettingsBlock.php:34
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:96
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:121
 msgid "Settings"
 msgstr "Inställningar"
 
@@ -8477,46 +8477,46 @@ msgid "No log files found."
 msgstr "Inga loggfiler hittades."
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:77
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:377
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:407
 msgid "Download"
 msgstr "Ladda ned"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:78
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:386
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:80
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:417
 msgid "Delete permanently"
 msgstr "Ta bort permanent"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:116
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:119
 msgid "Filter by log source"
 msgstr "Filtrera efter loggkälla"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:118
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:121
 msgid "All sources"
 msgstr "Alla källor"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:127
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1321
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1428
 msgid "Filter"
 msgstr "Filter"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:210
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
 msgid "Source"
 msgstr "Källa"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:211
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:214
 msgid "Date created"
 msgstr "Skapat datum"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:212
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:215
 msgid "Date modified"
 msgstr "Ändrat datum"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:213
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:216
 msgid "File size"
 msgstr "Filstorlek"
 
 #. translators: 1. a date, 2. a slug-style name for a file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:258
+#: GatoGraphQLForWP/plugins/gatographql/src/Log/Controllers/FileHandler/FileListTable.php:261
 #, php-format
 msgid "Select the %1$s log file for %2$s"
 msgstr "Välj %1$s-loggfilen för %2$s"
@@ -8700,7 +8700,7 @@ msgid "'%2$s' on the website"
 msgstr "'%2$s' på webbplatsen"
 
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/CommonModuleResolverTrait.php:85
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1019
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1126
 msgid "Help"
 msgstr "Hjälp"
 
@@ -9872,8 +9872,8 @@ msgstr "Allmänt"
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:113
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:282
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginGeneralSettingsFunctionalityModuleResolver.php:344
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:139
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:156
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:169
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:186
 msgid "Logs"
 msgstr "Loggar"
 
@@ -11656,49 +11656,49 @@ msgstr "Exponera self-fält i schemat?"
 msgid "<p class=\"%s\"><strong>Description: </strong>%s</p>"
 msgstr "<p class=\"%s\"><strong>Beskrivning: </strong>%s</p>"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:944
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:945
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:85
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:86
 #, php-format
 msgid "Add New %s"
 msgstr "Lägg till ny %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:946
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:954
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:83
 #, php-format
 msgid "Edit %s"
 msgstr "Redigera %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:947
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:955
 #, php-format
 msgid "New %s"
 msgstr "Ny %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:949
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:957
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:87
 #, php-format
 msgid "View %s"
 msgstr "Visa %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:950
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:958
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:81
 #, php-format
 msgid "Search %s"
 msgstr "Sök %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:951
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:959
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:92
 #, php-format
 msgid "No %s found"
 msgstr "Inga %s hittades"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:952
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:960
 #, php-format
 msgid "No %s found in Trash"
 msgstr "Inga %s hittades i papperskorgen"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:953
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:961
 #, php-format
 msgid "Parent %s:"
 msgstr "Förälder %s:"
@@ -12127,85 +12127,85 @@ msgstr "Mer information"
 msgid "<strong>Compatible</strong> with your version of WordPress"
 msgstr "<strong>Kompatibel</strong> med din version av WordPress"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:438
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:510
 msgid "There are no items to be configured"
 msgstr "Det finns inga objekt att konfigurera"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:507
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:508
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:586
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:587
 msgid "Search all settings"
 msgstr "Sök i alla inställningar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:764
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1312
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:871
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1419
 msgid "No unsaved changes"
 msgstr "Inga osparade ändringar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:766
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:873
 msgid "Discard"
 msgstr "Ignorera"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:767
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:874
 msgid "Save all changes"
 msgstr "Spara alla ändringar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "Docs"
 msgstr "Dokumentation"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1044
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1151
 msgid "(opens in a new tab)"
 msgstr "(öppnas i en ny flik)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1165
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1272
 #, php-format
 msgid "Turn off “%s” to use this."
 msgstr "Stäng av ”%s” för att använda detta."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1166
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1273
 #, php-format
 msgid "Turn on “%s” to use this."
 msgstr "Slå på ”%s” för att använda detta."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1172
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1279
 #, php-format
 msgid "Set “%1$s” to “%2$s” to use this."
 msgstr "Ställ in ”%1$s” på ”%2$s” för att använda detta."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1175
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1282
 msgid "” or “"
 msgstr "” eller ”"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1194
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1301
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractTableMenuPage.php:29
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractVerticalTabDocsMenuPage.php:215
 #, php-format
 msgid "%s — %s"
 msgstr "%s — %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1269
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1376
 msgid "More"
 msgstr "Mer"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1311
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1418
 #, php-format
 msgid "More (%s)"
 msgstr "Mer (%s)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1313
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1420
 msgid "1 unsaved change:"
 msgstr "1 osparad ändring:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1314
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1421
 #, php-format
 msgid "%s unsaved changes:"
 msgstr "%s osparade ändringar:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1315
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1422
 msgid "Saving…"
 msgstr "Sparar…"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1316
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1423
 #, php-format
 msgid ""
 "The \"%s\" tab has more fields than the server accepts in one request, so it "
@@ -12215,108 +12215,114 @@ msgstr ""
 "kan inte sparas. Om du vill spara den höjer du PHP-inställningen "
 "max_input_vars."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1317
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1424
 #, php-format
 msgid "The changes could not be saved: %s"
 msgstr "Ändringarna kunde inte sparas: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1318
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1425
 #, php-format
 msgid "This is not valid JSON: %s"
 msgstr "Det här är inte giltig JSON: %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1319
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1426
 msgid "Fix the JSON in 1 field to save the changes:"
 msgstr "Åtgärda JSON i 1 fält för att spara ändringarna:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1320
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1427
 #, php-format
 msgid "Fix the JSON in %s fields to save the changes:"
 msgstr "Åtgärda JSON i %s fält för att spara ändringarna:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1322
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1429
 #, php-format
 msgid "%1$s of %2$s selected"
 msgstr "%1$s av %2$s markerade"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1323
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1561
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1430
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1678
 msgid "Set all to:"
 msgstr "Ange alla till:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1324
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1431
 msgid "Add an entry, then press Enter"
 msgstr "Lägg till en post och tryck sedan på Retur"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1325
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1432
 #, php-format
 msgid "Remove %s"
 msgstr "Ta bort %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1326
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1433
 msgid "No settings found"
 msgstr "Inga inställningar hittades"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1327
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1434
 #, php-format
 msgid "%s settings found"
 msgstr "%s inställningar hittades"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1328
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1435
 msgid "Unsaved changes"
 msgstr "Osparade ändringar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1329
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1436
 #, php-format
 msgid "%1$s: all %2$s"
 msgstr "%1$s: alla %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1330
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1437
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "On"
 msgstr "På"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1364
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1471
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:283
 msgid "Off"
 msgstr "Av"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1548
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1550
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1520
+msgid "Stored. Type a new value to replace it"
+msgstr "Webbplatsen har sparat värdet. Skriv in ett nytt för att ersätta det"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1665
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1667
 msgid "Customize"
 msgstr "Anpassa"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1549
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1666
 msgid "Done"
 msgstr "Klar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1694
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1695
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1696
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1811
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1812
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1813
 msgid "Show"
 msgstr "Visa"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1697
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1814
 msgid "Hide"
 msgstr "Dölj"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1733
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:1850
 msgid "Manage"
 msgstr "Hantera"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2036
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2153
 #, php-format
 msgid "Save All Changes ('%s' tab)"
 msgstr "Spara alla ändringar (fliken '%s')"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2071
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
 msgid "Sorry, you are not allowed to manage options for this site."
 msgstr "Du har inte behörighet att hantera alternativ för den här webbplatsen."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2082
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2199
 #, php-format
 msgid ""
 "Nothing was saved: the server received %1$s of the %2$s fields sent. Try "
@@ -12325,21 +12331,21 @@ msgstr ""
 "Inget sparades: servern tog emot %1$s av de %2$s fälten som skickades. "
 "Försök igen eller spara varje flik för sig."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2130
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2247
 #, php-format
 msgid "The changes in these tabs were saved: %s."
 msgstr "Ändringarna i dessa flikar sparades: %s."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2144
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2261
 msgid "Settings saved."
 msgstr "Inställningarna har sparats."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2188
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2305
 #, php-format
 msgid "Tab \"%s\" can't be saved with the others."
 msgstr "Fliken \"%s\" kan inte sparas tillsammans med de andra."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2206
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2323
 #, php-format
 msgid ""
 "The changes in tab \"%s\" were not saved, as the page had expired. Please "
@@ -12348,7 +12354,7 @@ msgstr ""
 "Ändringarna i fliken \"%s\" sparades inte eftersom sidan hade gått ut. Ladda "
 "om sidan och spara dem igen."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2221
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2338
 #, php-format
 msgid "You are not allowed to save the settings in tab \"%s\"."
 msgstr "Du har inte behörighet att spara inställningarna i fliken \"%s\"."
@@ -12473,66 +12479,66 @@ msgstr ""
 "Klicka på knappen \"Execute Query\", eller tryck på Ctrl+Enter "
 "(Command+Enter på Mac)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:181
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:211
 msgid "← Browse log files"
 msgstr "← Bläddra bland loggfiler"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:239
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:269
 msgid "Browse log files"
 msgstr "Bläddra bland loggfiler"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:275
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:305
 msgid "Return to the file list."
 msgstr "Återgå till fillistan."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:303
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:333
 msgid "Delete this log file permanently?"
 msgstr "Ta bort den här loggfilen permanent?"
 
 #. translators: %s is the name of a log file.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:335
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:365
 #, php-format
 msgid "Viewing log file %s"
 msgstr "Visar loggfilen %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:346
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:376
 msgid "File rotations:"
 msgstr "Filrotationer:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:354
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:384
 msgid "Current"
 msgstr "Aktuell"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:425
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:457
 msgid "Search results"
 msgstr "Sökresultat"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:594
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:624
 msgid "You do not have permission to manage log files."
 msgstr "Du har inte behörighet att hantera loggfiler."
 
 #. translators: %s is a number of files.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:653
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:683
 #, php-format
 msgid "%s log file deleted."
 msgid_plural "%s log files deleted."
 msgstr[0] "%s loggfil raderad."
 msgstr[1] "%s loggfiler raderade."
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:736
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:766
 msgid "Additional context"
 msgstr "Ytterligare kontext"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:794
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:824
 msgid "Search within these files"
 msgstr "Sök inom dessa filer"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:803
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:833
 msgid "Search"
 msgstr "Sök"
 
 #. translators: %s is a number.
-#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:810
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/LogsMenuPage.php:840
 #, php-format
 msgid ""
 "⚠️ Only %s files can be searched at one time. Try filtering the file list "
@@ -12638,6 +12644,90 @@ msgid ""
 "You need to run `npm start` or `npm run build` for the \"%s\" script first."
 msgstr ""
 "Du måste köra `npm start` eller `npm run build` för skriptet \"%s\" först."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:112
+msgid "Permissions"
+msgstr "Behörigheter"
+
+#. translators: %s is the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:140
+#, php-format
+msgid "Everyone with the role %s"
+msgstr "Alla med rollen %s"
+
+#. translators: 1: the name of a user, 2: their username
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:154
+#, php-format
+msgid "Only %1$s (%2$s)"
+msgstr "Endast %1$s (%2$s)"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:173
+msgid ""
+"Choose who else can use each part of the plugin. Administrators can use all "
+"of them, and only they can open this tab."
+msgstr ""
+"Välj vilka andra som kan använda varje del av tillägget. Administratörer kan "
+"använda alla delar, och bara de kan öppna den här fliken."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:186
+msgid "Who you grant the permissions to"
+msgstr "Vem du ger behörigheterna till"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:201
+msgid "Save Permissions"
+msgstr "Spara behörigheter"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:208
+msgid "Grant permissions to one person only:"
+msgstr "Ge behörigheter till endast en person:"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:209
+msgid "Username or email"
+msgstr "Användarnamn eller e-postadress"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:210
+msgid "Choose permissions"
+msgstr "Välj behörigheter"
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:211
+msgid ""
+"The person needs an account that can enter the WordPress admin, such as an "
+"Editor."
+msgstr ""
+"Personen behöver ett konto som kan logga in i WordPress adminpanel, till "
+"exempel en redaktör."
+
+#. translators: 1: the name of a user, 2: the name of a role, eg: "Editor"
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:264
+#, php-format
+msgid "%1$s already has it through the role %2$s."
+msgstr "%1$s har redan den behörigheten genom rollen %2$s."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:379
+msgid "Permissions saved."
+msgstr "Du har sparat behörigheterna."
+
+#. translators: %s is the username or email that somebody typed
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:399
+#, php-format
+msgid "This site has no user with the username or email \"%s\"."
+msgstr ""
+"Den här webbplatsen har ingen användare med användarnamnet eller e-"
+"postadressen \\\"%s\\\"."
+
+#. translators: %s is the name of a user
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:407
+#, php-format
+msgid "%s is an administrator, so they already have every permission."
+msgstr "%s är administratör och har därför redan alla behörigheter."
+
+#: GatoGraphQLForWP/plugins/gatographql/src/Services/SettingsTabs/PermissionsSettingsTab.php:426
+msgid ""
+"Sorry, you are not allowed to manage the permissions, or the page has "
+"expired. Reload it, and try again."
+msgstr ""
+"Tyvärr får du inte hantera behörigheterna, eller så har sidan gått ut. Ladda "
+"om den och försök igen."
 
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Taxonomies/AbstractTaxonomy.php:84
 #, php-format
