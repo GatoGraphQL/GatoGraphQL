@@ -138,7 +138,9 @@ class LogsMenuPage extends AbstractPluginMenuPage implements PageController
 
     public function canDeleteLogFiles(): bool
     {
-        return current_user_can($this->getUserAuthorization()->getSchemaEditorAccessCapability());
+        /** @var string */
+        $deleteLogsCapability = App::applyFilters(HookNames::DELETE_LOGS_CAPABILITY, 'manage_options');
+        return $this->canAccessLogFiles($deleteLogsCapability);
     }
 
     /**
@@ -146,8 +148,12 @@ class LogsMenuPage extends AbstractPluginMenuPage implements PageController
      */
     protected function canDownloadLogFiles(): bool
     {
-        $requiredCapability = $this->getRequiredCapability();
-        if ($requiredCapability !== 'manage_options' && current_user_can($requiredCapability)) {
+        return $this->canAccessLogFiles($this->getRequiredCapability());
+    }
+
+    protected function canAccessLogFiles(string $capability): bool
+    {
+        if ($capability !== 'manage_options' && current_user_can($capability)) {
             return true;
         }
         return current_user_can($this->getUserAuthorization()->getSchemaEditorAccessCapability());

@@ -38,4 +38,9 @@ class HookNames
      * The capability needed to see and download the logs
      */
     public final const LOGS_CAPABILITY = __CLASS__ . ':logs-capability';
+
+    /**
+     * The capability needed to delete the logs
+     */
+    public final const DELETE_LOGS_CAPABILITY = __CLASS__ . ':delete-logs-capability';
 }
