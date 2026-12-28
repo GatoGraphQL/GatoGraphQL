@@ -73,6 +73,11 @@ class SettingsMenuPage extends AbstractSettingsMenuPage
         return $this->optionNamespacer;
     }
 
+    protected function printsPermissionsTab(): bool
+    {
+        return true;
+    }
+
     public function getScreenID(): string
     {
         $isPrivateEndpointDisabled = !$this->getModuleRegistry()->isModuleEnabled(EndpointFunctionalityModuleResolver::PRIVATE_ENDPOINT);

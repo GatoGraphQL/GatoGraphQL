@@ -69,6 +69,34 @@ class PermissionGrantHelpersTest extends TestCase
         ];
     }
 
+    public function testReplaceShownGrantsKeepsWhatTheScreenDoesNotShow(): void
+    {
+        $this->assertSame(
+            [
+                'roles' => [
+                    'editor' => ['gato_prompts', 'gato_of_an_inactive_extension'],
+                    'role_of_an_inactive_plugin' => ['gato_logs'],
+                ],
+                'users' => [9 => ['gato_logs']],
+            ],
+            PermissionGrantHelpers::replaceShownGrants(
+                [
+                    'roles' => [
+                        'editor' => ['gato_logs', 'gato_of_an_inactive_extension'],
+                        'role_of_an_inactive_plugin' => ['gato_logs'],
+                    ],
+                    'users' => [7 => ['gato_logs']],
+                ],
+                [
+                    'roles' => ['editor' => ['gato_prompts', 'manage_options'], 'author' => ['gato_logs']],
+                    'users' => [9 => ['gato_logs']],
+                ],
+                ['roles' => ['editor'], 'users' => [7, 9]],
+                ['gato_prompts', 'gato_logs'],
+            )
+        );
+    }
+
     public function testNormalizeGrants(): void
     {
         $this->assertSame(

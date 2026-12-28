@@ -1304,6 +1304,29 @@
 		update();
 	}
 
+	/**
+	 * Show the permissions of one role or user at a time
+	 */
+	function initPermissions( page ) {
+		const container = page.querySelector( '.gato-permissions' );
+		if ( ! container ) {
+			return;
+		}
+		const buttons = Array.from( container.querySelectorAll( '.gato-permissions__holders > button' ) );
+		const getHolder = ( button ) => document.getElementById( button.getAttribute( 'aria-controls' ) );
+		const activate = ( activeButton ) => buttons.forEach( ( button ) => {
+			button.setAttribute( 'aria-pressed', button === activeButton ? 'true' : 'false' );
+			getHolder( button ).hidden = button !== activeButton;
+		} );
+		buttons.forEach( ( button ) => {
+			button.addEventListener( 'click', () => activate( button ) );
+			getHolder( button ).addEventListener( 'change', () => {
+				button.querySelector( '.gato-permissions__count' ).textContent = getHolder( button ).querySelectorAll( 'input:checked' ).length;
+			} );
+		} );
+		activate( buttons.find( ( button ) => button.getAttribute( 'aria-pressed' ) === 'true' ) || buttons[ 0 ] );
+	}
+
 	function init() {
 		const page = document.getElementById( 'gatographql-primary-settings' );
 		if ( ! page ) {
@@ -1324,6 +1347,7 @@
 		initDependencies( page );
 		initSearch( page );
 		initSectionNav( page );
+		initPermissions( page );
 		const moreTabs = initMoreTabs( page );
 		initSaveAll( page, moreTabs );
 		initStickyTop( page );

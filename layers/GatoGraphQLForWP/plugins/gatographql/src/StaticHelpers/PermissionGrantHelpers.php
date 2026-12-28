@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\StaticHelpers;
 
+use function array_diff;
 use function array_fill_keys;
 use function array_filter;
 use function array_intersect;
@@ -48,6 +49,36 @@ class PermissionGrantHelpers
             array_intersect($permissionCapabilities, $grantedCapabilities),
             true
         ) + $userCapabilities;
+    }
+
+    /**
+     * The stored grants with those of the roles and users shown on the
+     * screen replaced by the submitted ones. It keeps whatever the screen
+     * doesn't show: other roles and users, and the permissions of an
+     * extension that is not active.
+     *
+     * @param array{roles:array<string,string[]>,users:array<int,string[]>} $storedGrants
+     * @param array{roles:array<string,string[]>,users:array<int,string[]>} $submittedGrants
+     * @param array{roles:string[],users:int[]} $shownHolders
+     * @param string[] $permissionCapabilities
+     * @return array{roles:array<string,string[]>,users:array<int,string[]>}
+     */
+    public static function replaceShownGrants(
+        array $storedGrants,
+        array $submittedGrants,
+        array $shownHolders,
+        array $permissionCapabilities,
+    ): array {
+        $grants = $storedGrants;
+        foreach ([self::ROLES, self::USERS] as $holderType) {
+            foreach ($shownHolders[$holderType] as $holder) {
+                $grants[$holderType][$holder] = [
+                    ...array_intersect($permissionCapabilities, $submittedGrants[$holderType][$holder] ?? []),
+                    ...array_diff($storedGrants[$holderType][$holder] ?? [], $permissionCapabilities),
+                ];
+            }
+        }
+        return self::normalizeGrants($grants);
     }
 
     /**

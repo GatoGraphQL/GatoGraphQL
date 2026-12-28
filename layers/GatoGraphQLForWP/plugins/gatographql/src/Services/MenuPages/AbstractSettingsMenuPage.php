@@ -16,6 +16,7 @@ use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Registries\SettingsCategoryRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Security\PermissionManagerInterface;
+use GatoGraphQL\GatoGraphQL\Services\SettingsTabs\PermissionsSettingsTab;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolverInterface;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
 use GatoGraphQL\GatoGraphQL\Settings\UserSettingsManagerInterface;
@@ -134,6 +135,7 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
     private ?SettingsCategoryRegistryInterface $settingsCategoryRegistry = null;
     private ?ModuleRegistryInterface $moduleRegistry = null;
     private ?PermissionManagerInterface $permissionManager = null;
+    private ?PermissionsSettingsTab $permissionsSettingsTab = null;
     private ?PluginGeneralSettingsFunctionalityModuleResolver $PluginGeneralSettingsFunctionalityModuleResolver = null;
 
     final protected function getUserSettingsManager(): UserSettingsManagerInterface
@@ -175,6 +177,15 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
             $this->permissionManager = $permissionManager;
         }
         return $this->permissionManager;
+    }
+    final protected function getPermissionsSettingsTab(): PermissionsSettingsTab
+    {
+        if ($this->permissionsSettingsTab === null) {
+            /** @var PermissionsSettingsTab */
+            $permissionsSettingsTab = $this->instanceManager->getInstance(PermissionsSettingsTab::class);
+            $this->permissionsSettingsTab = $permissionsSettingsTab;
+        }
+        return $this->permissionsSettingsTab;
     }
     final protected function getPluginGeneralSettingsFunctionalityModuleResolver(): PluginGeneralSettingsFunctionalityModuleResolver
     {
@@ -532,6 +543,11 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                 break;
             }
         }
+        $permissionsSettingsTab = $this->getPermissionsSettingsTab();
+        $printPermissionsTab = $this->printsPermissionsTab() && $permissionsSettingsTab->isShown();
+        if ($printPermissionsTab && $activeCategory === PermissionsSettingsTab::ID) {
+            $activeCategoryID = PermissionsSettingsTab::ID;
+        }
 
         $activeModule = App::query(RequestParams::MODULE);
         $class = 'wrap';
@@ -614,6 +630,14 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                                     href="#<?php echo esc_attr($settingsCategoryID) ?>"
                                     class="nav-tab <?php echo esc_attr($settingsCategoryID === $activeCategoryID ? 'nav-tab-active' : '') ?>"
                                 ><?php echo esc_html($settingsCategoryResolver->getName($settingsCategory)) ?><span class="gato-dot" hidden></span></a>
+                            <?php
+                        }
+                        if ($printPermissionsTab) {
+                            ?>
+                                <a
+                                    href="#<?php echo esc_attr(PermissionsSettingsTab::ID) ?>"
+                                    class="nav-tab <?php echo esc_attr($activeCategoryID === PermissionsSettingsTab::ID ? 'nav-tab-active' : '') ?>"
+                                ><?php echo esc_html($permissionsSettingsTab->getName()) ?><span class="gato-dot" hidden></span></a>
                             <?php
                         }
                         ?>
@@ -773,6 +797,13 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
                             </div>
                             <?php
                         }
+                        if ($printPermissionsTab) {
+                            ?>
+                            <div id="<?php echo esc_attr(PermissionsSettingsTab::ID) ?>" class="tab-content" style="<?php echo esc_attr(sprintf('display: %s;', $activeCategoryID === PermissionsSettingsTab::ID ? 'block' : 'none')) ?>">
+                                <?php $permissionsSettingsTab->print($this->getScreenID()) ?>
+                            </div>
+                            <?php
+                        }
                         ?>
                     </div>
                 </div>
@@ -820,6 +851,14 @@ abstract class AbstractSettingsMenuPage extends AbstractPluginMenuPage
 
             <?php settings_fields($optionsFormOrigin); ?>
         <?php
+    }
+
+    /**
+     * Whether the page has the tab to grant the plugin's permissions
+     */
+    protected function printsPermissionsTab(): bool
+    {
+        return false;
     }
 
     /**
