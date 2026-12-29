@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Language: pt_BR\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -7568,7 +7568,7 @@ msgstr ""
 "que executa a mutação, mas %s foram fornecidos: '%s'"
 
 #: Engine/packages/component-model/src/MutationResolvers/AbstractOneofMutationResolver.php:112
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:328
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:329
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:545
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2248
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/TutorialMenuPage.php:147
@@ -8428,88 +8428,88 @@ msgctxt "plugin"
 msgid "Active"
 msgstr "Ativo"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:65
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:567
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:66
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:568
 msgid "Module"
 msgstr "Módulo"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:73
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:74
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/ModulesMenuPage.php:28
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/ModulesMenuPage.php:38
 msgid "Modules"
 msgstr "Módulos"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:176
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:177
 msgid "All"
 msgstr "Todos"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:265
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:266
 msgid "View details"
 msgstr "Ver detalhes"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:284
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:285
 msgid "-"
 msgstr "-"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:313
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:314
 msgid "⇠ as disabled"
 msgstr "⇠ como desabilitado"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:332
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:333
 #, php-format
 msgid "%s or %s"
 msgstr "%s ou %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:349
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:382
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:350
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:383
 #, php-format
 msgid "%s (version constraint: <code>%s</code>)"
 msgstr "%s (restrição de versão: <code>%s</code>)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:399
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:400
 msgid "Yes"
 msgstr "Sim"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:399
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:400
 msgid "No"
 msgstr "Não"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:478
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:598
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:479
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:599
 msgid "Disable"
 msgstr "Desabilitar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:481
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:572
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:482
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:573
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractGraphQLEndpointCustomPostType.php:294
 msgid "Enabled"
 msgstr "Habilitado"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:511
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:512
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaTypeModuleResolver.php:391
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Blocks/SchemaConfigSchemaSettingsBlock.php:34
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:121
 msgid "Settings"
 msgstr "Configurações"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:522
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:597
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:523
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:598
 msgid "Enable"
 msgstr "Habilitar"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:529
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:530
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:657
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaConfigurationFunctionalityModuleResolver.php:337
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractGraphQLEndpointCustomPostType.php:298
 msgid "Disabled"
 msgstr "Desabilitado"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:575
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:576
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:548
 msgid "Description"
 msgstr "Descrição"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:577
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:578
 #, php-format
 msgid ""
 "%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;"
@@ -8518,23 +8518,23 @@ msgstr ""
 "%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;"
 "%s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:578
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:579
 msgid "Depends on:"
 msgstr "Depende de:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:579
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:580
 msgid "▹ active module"
 msgstr "▹ módulo ativo"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:580
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:581
 msgid "☑︎ active plugin"
 msgstr "☑︎ plugin ativo"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:581
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:582
 msgid "☒ inactive plugin"
 msgstr "☒ plugin inativo"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:582
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:583
 msgid "✎ active theme"
 msgstr "✎ tema ativo"
 
@@ -8543,27 +8543,27 @@ msgstr "✎ tema ativo"
 msgid "Schema Configurations"
 msgstr "Configurações de Schema"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:82
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:87
 msgid "Module enabled successfully"
 msgstr "Módulo habilitado com sucesso"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:84
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:89
 msgid "Modules enabled successfully"
 msgstr "Módulos habilitados com sucesso"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:86
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:91
 msgid "Module disabled successfully"
 msgstr "Módulo desabilitado com sucesso"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:88
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:93
 msgid "Modules disabled successfully"
 msgstr "Módulos desabilitados com sucesso"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:100
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:105
 msgid "Operation successful"
 msgstr "Operação realizada com sucesso"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:153
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:185
 #, php-format
 msgid ""
 "This URL is either stale or not valid. Please <a href=\"%s\">click here to "

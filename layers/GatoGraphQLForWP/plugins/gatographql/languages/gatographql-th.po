@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Language: th\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
 "X-Domain: gatographql\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -7075,7 +7075,7 @@ msgstr ""
 "แต่ได้รับมา %s รายการ: '%s'"
 
 #: Engine/packages/component-model/src/MutationResolvers/AbstractOneofMutationResolver.php:112
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:328
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:329
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:545
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/AbstractSettingsMenuPage.php:2248
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/TutorialMenuPage.php:147
@@ -7884,88 +7884,88 @@ msgctxt "plugin"
 msgid "Active"
 msgstr "เปิดใช้งาน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:65
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:567
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:66
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:568
 msgid "Module"
 msgstr "โมดูล"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:73
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:74
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/ModulesMenuPage.php:28
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/ModulesMenuPage.php:38
 msgid "Modules"
 msgstr "โมดูล"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:176
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:177
 msgid "All"
 msgstr "ทั้งหมด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:265
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:266
 msgid "View details"
 msgstr "ดูรายละเอียด"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:284
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:285
 msgid "-"
 msgstr "-"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:313
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:314
 msgid "⇠ as disabled"
 msgstr "⇠ เป็นปิดใช้งาน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:332
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:333
 #, php-format
 msgid "%s or %s"
 msgstr "%s หรือ %s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:349
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:382
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:350
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:383
 #, php-format
 msgid "%s (version constraint: <code>%s</code>)"
 msgstr "%s (ข้อจำกัดเวอร์ชัน: <code>%s</code>)"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:399
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:400
 msgid "Yes"
 msgstr "ใช่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:399
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:400
 msgid "No"
 msgstr "ไม่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:478
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:598
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:479
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:599
 msgid "Disable"
 msgstr "ปิดใช้งาน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:481
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:572
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:482
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:573
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractGraphQLEndpointCustomPostType.php:294
 msgid "Enabled"
 msgstr "เปิดใช้งานแล้ว"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:511
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:512
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaTypeModuleResolver.php:391
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/Blocks/SchemaConfigSchemaSettingsBlock.php:34
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/MenuPages/SettingsMenuPage.php:121
 msgid "Settings"
 msgstr "การตั้งค่า"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:522
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:597
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:523
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:598
 msgid "Enable"
 msgstr "เปิดใช้งาน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:529
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:530
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/PluginManagementFunctionalityModuleResolver.php:657
 #: GatoGraphQLForWP/plugins/gatographql/src/ModuleResolvers/SchemaConfigurationFunctionalityModuleResolver.php:337
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractGraphQLEndpointCustomPostType.php:298
 msgid "Disabled"
 msgstr "ปิดใช้งานแล้ว"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:575
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:576
 #: GatoGraphQLForWP/plugins/gatographql/src/Services/CustomPostTypes/AbstractCustomPostType.php:548
 msgid "Description"
 msgstr "คำอธิบาย"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:577
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:578
 #, php-format
 msgid ""
 "%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;"
@@ -7974,23 +7974,23 @@ msgstr ""
 "%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;%s<br/>&nbsp;&nbsp;"
 "%s"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:578
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:579
 msgid "Depends on:"
 msgstr "ขึ้นอยู่กับ:"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:579
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:580
 msgid "▹ active module"
 msgstr "▹ โมดูลที่ใช้งานอยู่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:580
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:581
 msgid "☑︎ active plugin"
 msgstr "☑︎ ปลั๊กอินที่ใช้งานอยู่"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:581
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:582
 msgid "☒ inactive plugin"
 msgstr "☒ ปลั๊กอินที่ไม่ได้ใช้งาน"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:582
+#: GatoGraphQLForWP/plugins/gatographql/src/Admin/Tables/ModuleListTable.php:583
 msgid "✎ active theme"
 msgstr "✎ ธีมที่ใช้งานอยู่"
 
@@ -7999,27 +7999,27 @@ msgstr "✎ ธีมที่ใช้งานอยู่"
 msgid "Schema Configurations"
 msgstr "การกำหนดค่า Schema"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:82
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:87
 msgid "Module enabled successfully"
 msgstr "เปิดใช้งานโมดูลสำเร็จ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:84
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:89
 msgid "Modules enabled successfully"
 msgstr "เปิดใช้งานโมดูลสำเร็จ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:86
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:91
 msgid "Module disabled successfully"
 msgstr "ปิดใช้งานโมดูลสำเร็จ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:88
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:93
 msgid "Modules disabled successfully"
 msgstr "ปิดใช้งานโมดูลสำเร็จ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:100
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:105
 msgid "Operation successful"
 msgstr "ดำเนินการสำเร็จ"
 
-#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:153
+#: GatoGraphQLForWP/plugins/gatographql/src/ConditionalOnContext/Admin/SystemServices/TableActions/ModuleListTableAction.php:185
 #, php-format
 msgid ""
 "This URL is either stale or not valid. Please <a href=\"%s\">click here to "
