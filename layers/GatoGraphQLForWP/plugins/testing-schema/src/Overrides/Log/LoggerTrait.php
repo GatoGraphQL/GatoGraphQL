@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\TestingSchema\Overrides\Log;
 
+use function headers_sent;
+use function header;
+use function sprintf;
+use function str_replace;
+
 trait LoggerTrait
 {
     /**

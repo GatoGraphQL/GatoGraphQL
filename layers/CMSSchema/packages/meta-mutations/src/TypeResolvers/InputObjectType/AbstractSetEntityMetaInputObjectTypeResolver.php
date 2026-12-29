@@ -11,6 +11,8 @@ use PoP\ComponentModel\TypeResolvers\InputObjectType\AbstractInputObjectTypeReso
 use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ScalarType\IDScalarTypeResolver;
 
+use function array_merge;
+
 abstract class AbstractSetEntityMetaInputObjectTypeResolver extends AbstractInputObjectTypeResolver implements SetEntityMetaInputObjectTypeResolverInterface
 {
     private ?IDScalarTypeResolver $idScalarTypeResolver = null;

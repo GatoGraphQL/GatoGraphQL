@@ -7,6 +7,13 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\Executers;
 use GatoGraphQL\GatoGraphQL\GatoGraphQL;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\Constants\Actions;
 
+use function is_array;
+use function in_array;
+use function add_action;
+use function home_url;
+use function sprintf;
+use function __;
+
 class GatoGraphQLAdminEndpointsTestExecuter
 {
     use GraphQLServerTestExecuterTrait;
@@ -23,7 +30,7 @@ class GatoGraphQLAdminEndpointsTestExecuter
             return;
         }
 
-        \add_action(
+        add_action(
             'init',
             $this->testGatoGraphQLAdminEndpoints(...)
         );
@@ -46,7 +53,7 @@ class GatoGraphQLAdminEndpointsTestExecuter
         ];
 
         foreach ($methodToExpectedEndpoints as $methodEndpoint => $expectedEndpoint) {
-            $expectedEndpoint = \home_url($expectedEndpoint);
+            $expectedEndpoint = home_url($expectedEndpoint);
             // The "?actions=..." param is also added to the endpoint
             // phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
             $actions = $_GET['actions'] ?? null;
@@ -56,7 +63,7 @@ class GatoGraphQLAdminEndpointsTestExecuter
                 continue;
             }
             $this->outputArtificialErrorAsJSONResponse(sprintf(
-                \__('Admin endpoint "%s" is expected, but "%s" is returned instead', 'gatographql-testing'),
+                __('Admin endpoint "%s" is expected, but "%s" is returned instead', 'gatographql-testing'),
                 $expectedEndpoint,
                 $methodEndpoint
             ));

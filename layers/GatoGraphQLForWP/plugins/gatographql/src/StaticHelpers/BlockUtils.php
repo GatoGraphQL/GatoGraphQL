@@ -6,6 +6,10 @@ namespace GatoGraphQL\GatoGraphQL\StaticHelpers;
 
 use function serialize_blocks;
 use function version_compare;
+use function array_map;
+use function array_pad;
+use function count;
+use function str_replace;
 
 class BlockUtils
 {

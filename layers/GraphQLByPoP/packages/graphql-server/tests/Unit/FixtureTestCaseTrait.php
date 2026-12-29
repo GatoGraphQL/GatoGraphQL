@@ -8,6 +8,10 @@ use RuntimeException;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
+use function iterator_to_array;
+use function array_values;
+use function sprintf;
+
 trait FixtureTestCaseTrait
 {
     /**

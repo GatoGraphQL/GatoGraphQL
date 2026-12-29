@@ -14,6 +14,10 @@ use GraphQLByPoP\GraphQLClientsForWP\Module as GraphQLClientsForWPModule;
 use GraphQLByPoP\GraphQLClientsForWP\ModuleConfiguration as GraphQLClientsForWPModuleConfiguration;
 use PoP\Root\App;
 
+use function get_option;
+use function __;
+use function sprintf;
+
 /**
  * Modules exposing clients to interact with the API
  *
@@ -80,7 +84,7 @@ class ClientFunctionalityModuleResolver extends AbstractFunctionalityModuleResol
                 /**
                  * Permalink structure must be enabled
                  */
-                return !empty(\get_option('permalink_structure'));
+                return !empty(get_option('permalink_structure'));
         }
         return parent::areRequirementsSatisfied($module);
     }
@@ -88,8 +92,8 @@ class ClientFunctionalityModuleResolver extends AbstractFunctionalityModuleResol
     public function getName(string $module): string
     {
         return match ($module) {
-            self::GRAPHIQL_FOR_SINGLE_ENDPOINT => \__('GraphiQL for Single Endpoint', 'gatographql'),
-            self::INTERACTIVE_SCHEMA_FOR_SINGLE_ENDPOINT => \__('Interactive Schema for Single Endpoint', 'gatographql'),
+            self::GRAPHIQL_FOR_SINGLE_ENDPOINT => __('GraphiQL for Single Endpoint', 'gatographql'),
+            self::INTERACTIVE_SCHEMA_FOR_SINGLE_ENDPOINT => __('Interactive Schema for Single Endpoint', 'gatographql'),
             default => $module,
         };
     }
@@ -110,13 +114,13 @@ class ClientFunctionalityModuleResolver extends AbstractFunctionalityModuleResol
         $moduleConfiguration = App::getModule(GraphQLClientsForWPModule::class)->getConfiguration();
         switch ($module) {
             case self::GRAPHIQL_FOR_SINGLE_ENDPOINT:
-                return \sprintf(
-                    \__('Make a public GraphiQL client available under <code>%s</code>, to execute queries against the single endpoint. It requires pretty permalinks enabled', 'gatographql'),
+                return sprintf(
+                    __('Make a public GraphiQL client available under <code>%s</code>, to execute queries against the single endpoint. It requires pretty permalinks enabled', 'gatographql'),
                     $moduleConfiguration->getGraphiQLClientEndpoint()
                 );
             case self::INTERACTIVE_SCHEMA_FOR_SINGLE_ENDPOINT:
-                return \sprintf(
-                    \__('Make a public Interactive Schema client available under <code>%s</code>, to visualize the schema accessible through the single endpoint. It requires pretty permalinks enabled', 'gatographql'),
+                return sprintf(
+                    __('Make a public Interactive Schema client available under <code>%s</code>, to visualize the schema accessible through the single endpoint. It requires pretty permalinks enabled', 'gatographql'),
                     $moduleConfiguration->getVoyagerClientEndpoint()
                 );
         }
@@ -170,8 +174,8 @@ class ClientFunctionalityModuleResolver extends AbstractFunctionalityModuleResol
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Client path', 'gatographql'),
-                Properties::DESCRIPTION => \__('The URL path of the public GraphiQL client.', 'gatographql'),
+                Properties::TITLE => __('Client path', 'gatographql'),
+                Properties::DESCRIPTION => __('The URL path of the public GraphiQL client.', 'gatographql'),
                 Properties::DOCS_URL => 'https://gatographql.com/guides/config/configuring-the-graphiql-client-for-the-single-endpoint',
                 Properties::TYPE => Properties::TYPE_STRING,
             ];
@@ -183,8 +187,8 @@ class ClientFunctionalityModuleResolver extends AbstractFunctionalityModuleResol
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Client path', 'gatographql'),
-                Properties::DESCRIPTION => \__('The URL path of the public Interactive Schema client.', 'gatographql'),
+                Properties::TITLE => __('Client path', 'gatographql'),
+                Properties::DESCRIPTION => __('The URL path of the public Interactive Schema client.', 'gatographql'),
                 Properties::DOCS_URL => 'https://gatographql.com/guides/config/configuring-the-voyager-client-for-the-single-endpoint',
                 Properties::TYPE => Properties::TYPE_STRING,
             ];

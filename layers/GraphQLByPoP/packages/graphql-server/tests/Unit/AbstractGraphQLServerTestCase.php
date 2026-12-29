@@ -14,6 +14,12 @@ use RuntimeException;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use stdClass;
 
+use function json_encode;
+use function file_get_contents;
+use function sprintf;
+use function json_decode;
+use function is_array;
+
 abstract class AbstractGraphQLServerTestCase extends TestCase
 {
     private static StandaloneGraphQLServer $standaloneGraphQLServer;

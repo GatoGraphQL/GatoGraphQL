@@ -12,6 +12,9 @@ use PoP\ComponentModel\ModelInstance\ModelInstance;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function is_object;
+use function implode;
+
 class ModelInstanceHookSet extends AbstractHookSet
 {
     public final const HOOK_VARY_MODEL_INSTANCE_BY_CATEGORY = __CLASS__ . ':vary-model-instance-by-category';

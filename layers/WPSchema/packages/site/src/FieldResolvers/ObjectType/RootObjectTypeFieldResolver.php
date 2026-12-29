@@ -17,6 +17,7 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
 use function get_locale;
 use function get_site_url;
+use function explode;
 
 class RootObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {

@@ -10,6 +10,8 @@ use GatoGraphQL\GatoGraphQL\ModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Constants\BlockConstants;
 use PoP\ComponentModel\Registries\TypeRegistryInterface;
 
+use function explode;
+
 trait WithTypeFieldControlBlockTrait
 {
     abstract protected function getTypeRegistry(): TypeRegistryInterface;

@@ -9,6 +9,13 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginGeneralSettingsFunctionalityMo
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use PoP\Root\Environment as RootEnvironment;
 
+use function array_search;
+use function array_splice;
+use function array_unshift;
+use function in_array;
+use function array_merge;
+use function __;
+
 class PluginGeneralSettingsFunctionalityModuleResolver extends UpstreamPluginGeneralSettingsFunctionalityModuleResolver
 {
     /**
@@ -107,8 +114,8 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends UpstreamPluginGen
                     ? null
                     : array_merge(
                         [
-                            AdvancedModeOptions::DO_NOT_ENABLE_ADVANCED_MODE => \__('Do not enable the Advanced Mode', 'gatographql'),
-                            AdvancedModeOptions::ENABLE_ADVANCED_MODE => \__('Enable the Advanced Mode', 'gatographql'),
+                            AdvancedModeOptions::DO_NOT_ENABLE_ADVANCED_MODE => __('Do not enable the Advanced Mode', 'gatographql'),
+                            AdvancedModeOptions::ENABLE_ADVANCED_MODE => __('Enable the Advanced Mode', 'gatographql'),
                         ],
                         $generalTabAdvancedModeOptionName !== null ? [
                             AdvancedModeOptions::ENABLE_ADVANCED_MODE_AND_DISABLE_AUTOMATIC_CONFIG_UPDATES => $generalTabAdvancedModeOptionName,
@@ -120,7 +127,7 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends UpstreamPluginGen
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Enable the Advanced Mode?', 'gatographql'),
+                    Properties::TITLE => __('Enable the Advanced Mode?', 'gatographql'),
                     Properties::DESCRIPTION => $this->getGeneralTabAdvancedModeOptionDescription(),
                     Properties::TYPE => $useBooleanForAdvancedModeOption ? Properties::TYPE_BOOL : Properties::TYPE_STRING,
                     Properties::POSSIBLE_VALUES => $possibleValues,
@@ -147,11 +154,11 @@ class PluginGeneralSettingsFunctionalityModuleResolver extends UpstreamPluginGen
      */
     protected function getGeneralTabAdvancedModeLockUpdatesOptionName(): ?string
     {
-        return \__('Enable the Advanced Mode and Disable Automatic Config Updates', 'gatographql');
+        return __('Enable the Advanced Mode and Disable Automatic Config Updates', 'gatographql');
     }
 
     protected function getGeneralTabAdvancedModeOptionDescription(): string
     {
-        return \__('Adapt the behavior of the plugin using the Advanced Mode', 'gatographql');
+        return __('Adapt the behavior of the plugin using the Advanced Mode', 'gatographql');
     }
 }

@@ -12,6 +12,8 @@ use PoP\GraphQLParser\ModuleConfiguration as GraphQLParserModuleConfiguration;
 use PoP\GraphQLParser\Spec\Parser\Ast\OperationInterface;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function count;
+
 /**
  * Provide the per-operation iteration list to the engine for Multiple
  * Query Execution. The component-model engine doesn't know about GraphQL

@@ -10,6 +10,8 @@ use PoPCMSSchema\Categories\TypeResolvers\ObjectType\AbstractCategoryObjectTypeR
 use PoPCMSSchema\PostCategories\RelationalTypeDataLoaders\ObjectType\PostCategoryObjectTypeDataLoader;
 use PoPCMSSchema\PostCategories\TypeAPIs\PostCategoryTypeAPIInterface;
 
+use function sprintf;
+
 class PostCategoryObjectTypeResolver extends AbstractCategoryObjectTypeResolver
 {
     private ?PostCategoryObjectTypeDataLoader $postCategoryObjectTypeDataLoader = null;

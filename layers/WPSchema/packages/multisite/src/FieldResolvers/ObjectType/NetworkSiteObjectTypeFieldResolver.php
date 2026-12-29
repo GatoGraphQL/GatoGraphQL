@@ -18,6 +18,7 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use WP_Site;
 
 use function get_option;
+use function explode;
 
 class NetworkSiteObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {

@@ -15,6 +15,11 @@ use PoP\Root\Services\AbstractBasicService;
 use WP_Error;
 
 use function wp_remote_post;
+use function array_merge_recursive;
+use function json_decode;
+use function is_array;
+use function sprintf;
+use function in_array;
 
 abstract class AbstractMarketplaceProviderCommercialExtensionActivationService extends AbstractBasicService implements MarketplaceProviderCommercialExtensionActivationServiceInterface
 {

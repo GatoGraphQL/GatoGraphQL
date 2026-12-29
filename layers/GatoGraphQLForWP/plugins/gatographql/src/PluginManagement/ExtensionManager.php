@@ -21,11 +21,24 @@ use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use GatoGraphQL\GatoGraphQL\SettingsCategoryResolvers\SettingsCategoryResolver;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\AdminHelpers;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseProductHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\PluginVersionHelpers;
 use GatoGraphQL\GatoGraphQL\StaticHelpers\SettingsHelpers;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
 use function plugin_basename;
+use function sprintf;
+use function __;
+use function get_class;
+use function array_merge;
+use function dirname;
+use function in_array;
+use function add_action;
+use function printf;
+use function array_map;
+use function strcasecmp;
+use function strcmp;
+use function uksort;
 
 class ExtensionManager extends AbstractPluginManager
 {
@@ -79,7 +92,7 @@ class ExtensionManager extends AbstractPluginManager
         if (!isset($this->extensionClassInstances[$extensionClass])) {
             throw new ExtensionNotRegisteredException(
                 sprintf(
-                    \__('The extension with class \'%s\' has not been registered yet', 'gatographql'),
+                    __('The extension with class \'%s\' has not been registered yet', 'gatographql'),
                     $extensionClass
                 )
             );
@@ -438,7 +451,14 @@ class ExtensionManager extends AbstractPluginManager
         /**
          * Make sure the activated plugin is the corresponding one to the license.
          */
-        if ($extensionCommercialExtensionActivatedLicenseObjectProperties->productName !== $extensionProductName) {
+        if (
+            !LicenseProductHelpers::doesLicenseBelongToExtension(
+                $extensionCommercialExtensionActivatedLicenseObjectProperties->productName,
+                $extensionCommercialExtensionActivatedLicenseObjectProperties->productID,
+                $extensionProductName,
+                $extensionData->marketplaceProductIDs,
+            )
+        ) {
             $this->showAdminWarningNotice(
                 $extensionName,
                 'unmatching',
@@ -459,7 +479,7 @@ class ExtensionManager extends AbstractPluginManager
         string $extensionName,
         ?string $messagePlaceholderCode = null,
     ): void {
-        \add_action('admin_notices', function () use ($extensionName, $messagePlaceholderCode) {
+        add_action('admin_notices', function () use ($extensionName, $messagePlaceholderCode) {
             /**
              * If "admin_notices" is invoked before the plugin is initialized
              * (eg: when activating WooCommerce for first time, so it goes to
@@ -550,16 +570,31 @@ class ExtensionManager extends AbstractPluginManager
     }
 
     /**
+     * The main plugin goes first, when it has a license of its own, and
+     * the extensions follow sorted by their product name, as the list
+     * shows that name.
+     *
      * @return array<string,string> Extension Slug => Extension Product Name
      */
     public function getCommercialExtensionSlugProductNames(): array
     {
         if ($this->commercialExtensionSlugProductNames === null) {
-            $this->commercialExtensionSlugProductNames = array_map(
+            $commercialExtensionSlugProductNames = array_map(
                 fn (ActiveLicenseCommercialExtensionData $extensionData) => $extensionData->productName,
                 $this->getAllLicenseCommercialExtensionSlugDataEntries(),
             );
-            ksort($this->commercialExtensionSlugProductNames);
+            $mainPluginSlug = PluginApp::getMainPluginManager()->getPlugin()->getPluginSlug();
+            uksort(
+                $commercialExtensionSlugProductNames,
+                function (string $slug, string $otherSlug) use ($commercialExtensionSlugProductNames, $mainPluginSlug): int {
+                    if ($slug === $mainPluginSlug || $otherSlug === $mainPluginSlug) {
+                        return ($otherSlug === $mainPluginSlug) <=> ($slug === $mainPluginSlug);
+                    }
+                    return strcasecmp($commercialExtensionSlugProductNames[$slug], $commercialExtensionSlugProductNames[$otherSlug])
+                        ?: strcmp($slug, $otherSlug);
+                }
+            );
+            $this->commercialExtensionSlugProductNames = $commercialExtensionSlugProductNames;
         }
         return $this->commercialExtensionSlugProductNames;
     }

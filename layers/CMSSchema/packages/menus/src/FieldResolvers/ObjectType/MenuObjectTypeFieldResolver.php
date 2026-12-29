@@ -22,6 +22,17 @@ use PoP\Engine\TypeResolvers\ScalarType\JSONObjectScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use stdClass;
 
+use function json_decode;
+use function json_encode;
+use function array_map;
+use function array_reverse;
+use function array_filter;
+use function array_intersect_key;
+use function array_flip;
+use function array_diff_key;
+use function is_array;
+use function count;
+
 class MenuObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?MenuItemRuntimeRegistryInterface $menuItemRuntimeRegistry = null;

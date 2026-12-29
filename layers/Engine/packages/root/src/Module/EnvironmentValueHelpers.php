@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace PoP\Root\Module;
 
+use function in_array;
+use function strtolower;
+use function array_map;
+use function trim;
+use function explode;
+
 /**
  * Helpers to convert environment values
  */

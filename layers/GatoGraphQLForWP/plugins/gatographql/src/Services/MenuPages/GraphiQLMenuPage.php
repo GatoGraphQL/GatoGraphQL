@@ -11,6 +11,25 @@ use GraphQLByPoP\GraphQLClientsForWP\Module as GraphQLClientsForWPModule;
 use GraphQLByPoP\GraphQLClientsForWP\ModuleConfiguration as GraphQLClientsForWPModuleConfiguration;
 use PoP\Root\App;
 
+use function wp_create_nonce;
+use function json_decode;
+use function file_get_contents;
+use function array_values;
+use function array_intersect_key;
+use function array_flip;
+use function array_keys;
+use function preg_match;
+use function rtrim;
+use function str_starts_with;
+use function str_contains;
+use function wp_enqueue_style;
+use function wp_enqueue_script;
+use function wp_add_inline_script;
+use function esc_js;
+use function wp_localize_script;
+use function array_merge;
+use function __;
+
 /**
  * GraphiQL page
  */
@@ -90,7 +109,7 @@ class GraphiQLMenuPage extends AbstractPluginMenuPage
     {
         // Common settings to both clients (with/out Explorer)
         $scriptSettings = array(
-            'nonce' => \wp_create_nonce('wp_rest'),
+            'nonce' => wp_create_nonce('wp_rest'),
             'response' => $this->getResponse(),
         );
 
@@ -123,14 +142,14 @@ class GraphiQLMenuPage extends AbstractPluginMenuPage
         foreach ($entrypoints as $assetPath) {
             $url = $buildBaseURL . (str_starts_with($assetPath, '/') ? $assetPath : '/' . $assetPath);
             if (str_contains($assetPath, '.css')) {
-                \wp_enqueue_style(
+                wp_enqueue_style(
                     'gatographql-graphiql-app-css',
                     $url,
                     array(),
                     $mainPluginVersion
                 );
             } else {
-                \wp_enqueue_script(
+                wp_enqueue_script(
                     'gatographql-graphiql-app',
                     $url,
                     array(),
@@ -139,9 +158,9 @@ class GraphiQLMenuPage extends AbstractPluginMenuPage
                 );
                 // So chunk URLs resolve to the build folder (fixes 404s when plugin URL varies).
                 // Set __webpack_public_path__ before the bundle runs so the runtime uses it (not script dir).
-                \wp_add_inline_script(
+                wp_add_inline_script(
                     'gatographql-graphiql-app',
-                    'window.graphqlclientsforwpGraphiQLBuildURL="' . \esc_js($buildBaseURL) . '";'
+                    'window.graphqlclientsforwpGraphiQLBuildURL="' . esc_js($buildBaseURL) . '";'
                     . 'var __webpack_public_path__=window.graphqlclientsforwpGraphiQLBuildURL;',
                     'before'
                 );
@@ -152,7 +171,7 @@ class GraphiQLMenuPage extends AbstractPluginMenuPage
         $graphQLClientsForWPModuleConfiguration = App::getModule(GraphQLClientsForWPModule::class)->getConfiguration();
 
         // Localize to the main script (last JS enqueued)
-        \wp_localize_script(
+        wp_localize_script(
             'gatographql-graphiql-app',
             'graphQLByPoPGraphiQLSettings',
             array_merge(
@@ -182,7 +201,7 @@ class GraphiQLMenuPage extends AbstractPluginMenuPage
 
     protected function getResponse(): string
     {
-        return \__('Click the "Execute Query" button, or press Ctrl+Enter (Command+Enter in Mac)', 'gatographql');
+        return __('Click the "Execute Query" button, or press Ctrl+Enter (Command+Enter in Mac)', 'gatographql');
     }
 
     protected function getDefaultQuery(): string

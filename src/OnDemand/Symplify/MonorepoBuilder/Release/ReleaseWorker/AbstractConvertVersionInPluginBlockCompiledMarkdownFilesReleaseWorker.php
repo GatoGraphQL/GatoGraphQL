@@ -16,6 +16,9 @@ use Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function array_map;
+use function dirname;
+
 abstract class AbstractConvertVersionInPluginBlockCompiledMarkdownFilesReleaseWorker implements ReleaseWorkerInterface
 {
     /** @var string[]|null */

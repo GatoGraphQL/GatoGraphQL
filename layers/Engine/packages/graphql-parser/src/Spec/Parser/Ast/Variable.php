@@ -20,6 +20,9 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\StandaloneServiceTrait;
 
+use function sprintf;
+use function implode;
+
 class Variable extends AbstractAst implements WithValueInterface
 {
     use StandaloneServiceTrait;

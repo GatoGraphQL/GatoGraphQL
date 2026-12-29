@@ -8,6 +8,9 @@ use PoP\ComponentModel\Component\Component;
 use PoP\Root\Exception\ShouldNotHappenException;
 use PoP\Root\Services\AbstractBasicService;
 
+use function in_array;
+use function sprintf;
+
 class ComponentProcessorManager extends AbstractBasicService implements ComponentProcessorManagerInterface
 {
     /**

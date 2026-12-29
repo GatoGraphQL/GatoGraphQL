@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\Dictionaries;
 
+use function array_key_exists;
+
 /**
  * Store objects in memory, under the class of the object.
  *

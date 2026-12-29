@@ -14,6 +14,8 @@ use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 
+use function getcwd;
+
 final class MergePhpstanCommand extends AbstractSymplifyCommand
 {
     protected string|int $level;

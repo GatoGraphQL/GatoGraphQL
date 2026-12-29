@@ -12,6 +12,8 @@ use function check_ajax_referer;
 use function nocache_headers;
 use function wp_cache_delete;
 use function wp_send_json_success;
+use function function_exists;
+use function header;
 
 abstract class AbstractAjaxRequestHandler extends AbstractAutomaticallyInstantiatedService implements AjaxRequestHandlerInterface
 {

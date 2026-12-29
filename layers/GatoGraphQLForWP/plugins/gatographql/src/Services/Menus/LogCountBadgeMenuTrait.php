@@ -11,6 +11,12 @@ use GatoGraphQL\GatoGraphQL\Settings\LogEntryCounterSettingsManagerInterface;
 use PoP\Root\App;
 use PoPSchema\Logger\Enums\LoggerSeverity;
 
+use function array_map;
+use function array_keys;
+use function array_filter;
+use function strtolower;
+use function count;
+
 trait LogCountBadgeMenuTrait
 {
     private ?LogEntryCounterSettingsManagerInterface $logEntryCounterSettingsManager = null;

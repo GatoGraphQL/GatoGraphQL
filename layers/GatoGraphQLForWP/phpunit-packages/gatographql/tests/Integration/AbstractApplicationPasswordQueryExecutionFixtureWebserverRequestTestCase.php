@@ -9,6 +9,9 @@ use PHPUnitForGatoGraphQL\WebserverRequests\Environment;
 use PHPUnitForGatoGraphQL\WebserverRequests\WordPressAuthenticateUserByApplicationPasswordWebserverRequestTestCaseTrait;
 use RuntimeException;
 
+use function json_decode;
+use function sprintf;
+
 abstract class AbstractApplicationPasswordQueryExecutionFixtureWebserverRequestTestCase extends AbstractFixtureEndpointWebserverRequestTestCase implements ApplicationPasswordUsersInterface
 {
     use WordPressAuthenticateUserByApplicationPasswordWebserverRequestTestCaseTrait;

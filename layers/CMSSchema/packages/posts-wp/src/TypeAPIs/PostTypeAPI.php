@@ -10,6 +10,7 @@ use PoPCMSSchema\Posts\TypeAPIs\PostTypeAPIInterface;
 use WP_Post;
 
 use function get_post;
+use function array_merge;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

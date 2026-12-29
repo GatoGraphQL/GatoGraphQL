@@ -8,6 +8,9 @@ use Symplify\ComposerJsonManipulator\FileSystem\JsonFileManager;
 use Symplify\ComposerJsonManipulator\ValueObject\ComposerJsonSection;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function array_keys;
+use function in_array;
+
 final class CustomDependencyUpdater
 {
     public function __construct(private JsonFileManager $jsonFileManager)

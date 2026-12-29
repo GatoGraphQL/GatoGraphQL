@@ -495,3 +495,50 @@
     background: var(--gato-warning);
     vertical-align: middle;
 }
+
+/* Permissions tab */
+.gato-permissions {
+    max-width: 860px;
+    padding-top: 16px;
+}
+.gato-permissions__intro {
+    margin: 0 0 16px;
+}
+.gato-permissions__holders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.gato-permissions__holders[hidden],
+.gato-permissions__holder[hidden] {
+    display: none;
+}
+.gato-permissions__holders > .button[aria-pressed="true"] {
+    background: #1d2327;
+    border-color: #1d2327;
+    color: #fff;
+}
+.gato-permissions__count {
+    margin-inline-start: 8px;
+    opacity: 0.7;
+}
+.gato-permissions__holder {
+    margin-bottom: 16px;
+}
+.gato-permissions__add-user {
+    border-top: 1px solid #dcdcde;
+    margin-top: 8px;
+    padding-top: 20px;
+}
+.gato-permissions__add-user > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.gato-permissions__holder .gato-card__title {
+    margin: 0;
+}
+.gato-permissions__add-user > input[type="text"] {
+    margin-bottom: 8px;
+}

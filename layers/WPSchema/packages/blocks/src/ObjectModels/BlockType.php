@@ -7,6 +7,9 @@ namespace PoPWPSchema\Blocks\ObjectModels;
 use PoP\ComponentModel\ObjectModels\AbstractTransientObject;
 use WP_Block_Type;
 
+use function is_callable;
+use function is_array;
+
 /**
  * Wraps a WP_Block_Type instance from `WP_Block_Type_Registry`,
  * exposing its registered properties to the GraphQL schema.

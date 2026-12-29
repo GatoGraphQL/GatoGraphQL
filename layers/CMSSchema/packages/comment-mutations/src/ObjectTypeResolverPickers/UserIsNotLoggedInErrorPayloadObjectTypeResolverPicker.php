@@ -13,6 +13,8 @@ use PoPCMSSchema\UserStateMutations\ObjectTypeResolverPickers\AbstractUserIsNotL
 use PoP\ComponentModel\App;
 use PoP\ComponentModel\TypeResolvers\UnionType\UnionTypeResolverInterface;
 
+use function array_merge;
+
 class UserIsNotLoggedInErrorPayloadObjectTypeResolverPicker extends AbstractUserIsNotLoggedInErrorPayloadObjectTypeResolverPicker
 {
     /**

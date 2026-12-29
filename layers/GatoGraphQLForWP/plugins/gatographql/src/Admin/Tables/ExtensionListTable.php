@@ -11,6 +11,15 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions\BundleExtensionModuleReso
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions\ExtensionModuleResolverInterface;
 use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 
+use function count;
+use function sprintf;
+use function __;
+use function in_array;
+use function array_merge;
+use function strpos;
+use function substr_replace;
+use function strlen;
+
 /**
  * Extension Table implementation, which retrieves the Extensions
  * data pre-defined via ModuleResolvers
@@ -144,7 +153,7 @@ class ExtensionListTable extends AbstractExtensionListTable
                 <span class="gatographql-extension-bundle-action-label" style="display: none;">%s</span>
             ',
             $extensionActionLabel,
-            $displayGatoGraphQLPROBundleOnExtensionsPage && !$displayGatoGraphQLPROFeatureBundlesOnExtensionsPage ? \__('Active (via PRO)', 'gatographql') : \__('Active (via Bundle)', 'gatographql')
+            $displayGatoGraphQLPROBundleOnExtensionsPage && !$displayGatoGraphQLPROFeatureBundlesOnExtensionsPage ? __('Active (via PRO)', 'gatographql') : __('Active (via Bundle)', 'gatographql')
         );
     }
 

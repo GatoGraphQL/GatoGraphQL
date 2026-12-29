@@ -7,6 +7,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\MenuPages;
 use GatoGraphQL\GatoGraphQL\Admin\Tables\ItemListTableInterface;
 use GatoGraphQL\GatoGraphQL\Admin\Tables\ModuleListTable;
 
+use function __;
+
 /**
  * Module menu page
  */
@@ -33,7 +35,7 @@ class ModulesMenuPage extends AbstractItemListTableMenuPage
 
     protected function getScreenOptionLabel(): string
     {
-        return \__('Modules', 'gatographql');
+        return __('Modules', 'gatographql');
     }
 
     /**

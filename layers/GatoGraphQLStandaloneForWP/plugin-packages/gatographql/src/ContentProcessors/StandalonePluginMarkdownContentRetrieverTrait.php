@@ -8,6 +8,8 @@ use GatoGraphQLStandalone\GatoGraphQL\PluginSkeleton\StandalonePluginTrait;
 use GatoGraphQLStandalone\GatoGraphQL\StandalonePluginStaticHelpers;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\PluginMarkdownContentRetrieverTrait;
 
+use function str_replace;
+
 trait StandalonePluginMarkdownContentRetrieverTrait
 {
     use PluginMarkdownContentRetrieverTrait {

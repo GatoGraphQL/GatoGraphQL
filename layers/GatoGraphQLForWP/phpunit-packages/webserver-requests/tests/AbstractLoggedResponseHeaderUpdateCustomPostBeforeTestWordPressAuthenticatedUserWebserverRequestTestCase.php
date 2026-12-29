@@ -9,6 +9,9 @@ use PHPUnitForGatoGraphQL\GatoGraphQL\Integration\FixtureEndpointWebserverReques
 use PHPUnitForGatoGraphQL\WebserverRequests\Constants\CustomHeaders;
 use Psr\Http\Message\ResponseInterface;
 
+use function str_starts_with;
+use function str_ends_with;
+
 abstract class AbstractLoggedResponseHeaderUpdateCustomPostBeforeTestWordPressAuthenticatedUserWebserverRequestTestCase extends AbstractUpdateCustomPostBeforeTestWordPressAuthenticatedUserWebserverRequestTestCase
 {
     use FixtureTestCaseTrait;

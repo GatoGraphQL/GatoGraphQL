@@ -12,6 +12,9 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\AbstractObjectTypeResolver;
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function base64_encode;
+use function sprintf;
+
 class IdentifiableObjectObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?IdentifiableObjectInterfaceTypeFieldResolver $identifiableObjectInterfaceTypeFieldResolver = null;

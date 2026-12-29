@@ -10,6 +10,8 @@ use PoP\ComponentModel\TypeResolvers\EnumType\HookNames;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoPWPSchema\Meta\Constants\MetaOrderBy;
 
+use function array_merge;
+
 abstract class AbstractMetaOrderByEnumTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

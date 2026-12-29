@@ -8,6 +8,8 @@ use PoP\ComponentModel\Dictionaries\ObjectDictionaryInterface;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use PoP\Root\Services\StandaloneServiceTrait;
 
+use function get_called_class;
+
 /**
  * A Transient Object is automatically added to the Object Dictionary
  * under the class of the object.

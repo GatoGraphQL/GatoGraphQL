@@ -7,6 +7,8 @@ namespace PoP\Root\Container\CompilerPasses;
 use PoP\Root\Container\ContainerBuilderWrapperInterface;
 use PoP\Root\Container\ServiceInstantiatorInterface;
 
+use function is_a;
+
 abstract class AbstractInstantiateServiceCompilerPass extends AbstractCompilerPass
 {
     use AutoconfigurableServicesCompilerPassTrait;

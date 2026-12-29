@@ -20,6 +20,11 @@ use PoPAPI\API\Module;
 use PoPAPI\API\ModuleConfiguration;
 use PoPAPI\API\ObjectModels\GraphQLQueryParsingPayload;
 
+use function hash;
+use function is_string;
+use function unserialize;
+use function serialize;
+
 class GraphQLParserHelperService extends AbstractBasicService implements GraphQLParserHelperServiceInterface
 {
     private ?PersistentCacheInterface $persistentCache = null;

@@ -10,6 +10,9 @@ use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginManagementFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\PluginEnvironment;
 
+use function getenv;
+use function strtolower;
+
 class BehaviorHelpers
 {
     private static ?bool $areRestrictiveDefaultsEnabled = null;

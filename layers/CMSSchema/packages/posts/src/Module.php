@@ -14,6 +14,10 @@ use PoP\Root\Exception\ComponentNotExistsException;
 use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ModuleInterface;
 
+use function dirname;
+use function class_exists;
+use function in_array;
+
 class Module extends AbstractModule
 {
     protected function requiresSatisfyingModule(): bool

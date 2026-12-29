@@ -15,6 +15,9 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\AbstractBasicService;
 
+use function explode;
+use function count;
+
 class VersioningService extends AbstractBasicService implements VersioningServiceInterface
 {
     /**

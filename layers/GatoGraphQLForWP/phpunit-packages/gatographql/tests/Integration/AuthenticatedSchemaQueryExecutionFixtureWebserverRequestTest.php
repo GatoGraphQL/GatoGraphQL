@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Integration;
 use PHPUnitForGatoGraphQL\WebserverRequests\Environment as WebserverRequestsEnvironment;
 use PHPUnitForGatoGraphQL\WebserverRequests\WordPressAuthenticatedUserWebserverRequestTestCaseTrait;
 
+use function str_replace;
+
 /**
  * Fetching schema data that only an administrator may read: the value of
  * protected options and protected user meta keys (e.g. `wp_capabilities`).

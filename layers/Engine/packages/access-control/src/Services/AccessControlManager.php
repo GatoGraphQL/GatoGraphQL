@@ -6,6 +6,8 @@ namespace PoP\AccessControl\Services;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_merge;
+
 class AccessControlManager extends AbstractBasicService implements AccessControlManagerInterface
 {
     /**

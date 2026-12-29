@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\Blocks;
 
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\MetaSchemaTypeModuleResolver;
 
+use function __;
+
 class SchemaConfigSchemaCommentMetaBlock extends AbstractSchemaConfigSchemaMetaBlock
 {
     use MainPluginBlockTrait;
@@ -28,7 +30,7 @@ class SchemaConfigSchemaCommentMetaBlock extends AbstractSchemaConfigSchemaMetaB
 
     protected function getBlockTitle(): string
     {
-        return \__('Comment Meta', 'gatographql');
+        return __('Comment Meta', 'gatographql');
     }
 
     /**

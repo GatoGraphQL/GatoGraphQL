@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\ModuleResolvers\Extensions\BundleExtensionModuleReso
 use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_diff;
+
 class BundleExtensionAggregator extends AbstractBasicService
 {
     private ?ModuleRegistryInterface $moduleRegistry = null;

@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 use GraphQLByPoP\GraphQLServer\Unit\FixtureTestCaseTrait;
 use RuntimeException;
 
+use function sprintf;
+
 abstract class AbstractPersistedQueryFixtureWebserverRequestTestCase extends AbstractEndpointWebserverRequestTestCase
 {
     use FixtureTestCaseTrait;

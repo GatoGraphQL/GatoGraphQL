@@ -6,6 +6,8 @@ namespace PoPCMSSchema\UserRoles\TypeAPIs;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function in_array;
+
 abstract class AbstractUserRoleTypeAPI extends AbstractBasicService implements UserRoleTypeAPIInterface
 {
     public function getTheUserRole(string|int|object $userObjectOrID): ?string

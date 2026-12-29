@@ -12,6 +12,8 @@ use PoPCMSSchema\SchemaCommons\FilterInputs\ExcludeParentIDsFilterInput;
 use PoPCMSSchema\SchemaCommons\FilterInputs\ParentIDFilterInput;
 use PoPCMSSchema\SchemaCommons\FilterInputs\ParentIDsFilterInput;
 
+use function array_merge;
+
 abstract class AbstractWithParentCustomPostsFilterInputObjectTypeResolver extends AbstractCustomPostsFilterInputObjectTypeResolver implements WithParentCustomPostsFilterInputObjectTypeResolverInterface
 {
     private ?ParentIDFilterInput $parentIDFilterInput = null;

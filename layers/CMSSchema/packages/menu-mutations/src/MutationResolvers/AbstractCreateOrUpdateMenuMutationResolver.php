@@ -157,6 +157,24 @@ abstract class AbstractCreateOrUpdateMenuMutationResolver extends AbstractMutati
     }
 
     /**
+     * Allow components to write additional data, reporting their
+     * errors in the feedback store, so that the payload still
+     * returns the ID of the entity
+     */
+    protected function triggerExecuteCreateOrUpdateHook(
+        string|int $menuID,
+        FieldDataAccessorInterface $fieldDataAccessor,
+        ObjectTypeFieldResolutionFeedbackStore $objectTypeFieldResolutionFeedbackStore,
+    ): void {
+        App::doAction(
+            MenuCRUDHookNames::EXECUTE_CREATE_OR_UPDATE_MENU_ITEM,
+            $menuID,
+            $fieldDataAccessor,
+            $objectTypeFieldResolutionFeedbackStore,
+        );
+    }
+
+    /**
      * @return array<string,mixed>
      */
     protected function getMenuData(FieldDataAccessorInterface $fieldDataAccessor): array

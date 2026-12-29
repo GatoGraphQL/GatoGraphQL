@@ -8,6 +8,9 @@ use GatoGraphQLStandalone\GatoGraphQL\ContentProcessors\StandalonePluginMarkdown
 use GatoGraphQL\GatoGraphQL\PluginApp;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\AboutMenuPage as UpstreamAboutMenuPage;
 
+use function array_merge;
+use function sprintf;
+
 class AboutMenuPage extends UpstreamAboutMenuPage
 {
     use StandalonePluginMarkdownContentRetrieverTrait;

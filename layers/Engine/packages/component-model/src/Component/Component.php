@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\Component;
 
+use function sprintf;
+use function json_encode;
+use function serialize;
+
 final class Component
 {
     /**

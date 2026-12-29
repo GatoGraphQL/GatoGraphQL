@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use PoP\ComponentModel\Module;
+use PoP\ComponentModel\Environment;
 
 abstract class AbstractReturnNoDataOnRequestErrorsFixtureQueryExecutionGraphQLServerTestCase extends AbstractEnabledDisabledFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -21,8 +23,8 @@ abstract class AbstractReturnNoDataOnRequestErrorsFixtureQueryExecutionGraphQLSe
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoP\ComponentModel\Module::class => [
-                    \PoP\ComponentModel\Environment::RETURN_NO_DATA_ON_REQUEST_ERRORS => static::isEnabled(),
+                Module::class => [
+                    Environment::RETURN_NO_DATA_ON_REQUEST_ERRORS => static::isEnabled(),
                 ],
             ]
         ];

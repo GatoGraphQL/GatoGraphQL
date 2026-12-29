@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Marketplace;
 
+use GatoGraphQL\GatoGraphQL\StaticHelpers\LicenseProductHelpers;
 use GatoGraphQL\GatoGraphQL\Container\ContainerManagerInterface;
 use GatoGraphQL\GatoGraphQL\Facades\Settings\OptionNamespacerFacade;
 use GatoGraphQL\GatoGraphQL\Facades\UserSettingsManagerFacade;
@@ -27,6 +28,11 @@ use function add_action;
 use function add_settings_error;
 use function get_option;
 use function update_option;
+use function sprintf;
+use function printf;
+use function esc_html;
+use function function_exists;
+use function trim;
 
 class LicenseValidationService extends AbstractBasicService implements LicenseValidationServiceInterface
 {
@@ -196,6 +202,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -262,6 +269,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -323,6 +331,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
                     $commercialExtensionActivatedLicenseObjectProperties,
                     $successMessage,
                     $formSettingName,
+                    $extensionData->marketplaceProductIDs ?? [],
                 );
             }
         }
@@ -394,7 +403,7 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
         add_action('admin_notices', function () use ($errorMessage) {
             printf(
                 '<div class="notice notice-error"><p>%s</p></div>',
-                \esc_html($errorMessage)
+                esc_html($errorMessage)
             );
         });
 
@@ -465,12 +474,16 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
         return $commercialExtensionActivatedLicenseEntries;
     }
 
+    /**
+     * @param array<string,string|int> $extensionMarketplaceProductIDs Key: marketplaceVersion, value: ID
+     */
     protected function showAdminMessagesOnLicenseOperationSuccess(
         string $extensionSlug,
         string $extensionName,
         CommercialExtensionActivatedLicenseObjectProperties $commercialExtensionActivatedLicenseObjectProperties,
         string $successMessage,
         string $formSettingName,
+        array $extensionMarketplaceProductIDs = [],
     ): void {
         /**
          * Make sure this method is invoked only when
@@ -488,7 +501,14 @@ class LicenseValidationService extends AbstractBasicService implements LicenseVa
             'success'
         );
 
-        if ($commercialExtensionActivatedLicenseObjectProperties->productName === $extensionName) {
+        if (
+            LicenseProductHelpers::doesLicenseBelongToExtension(
+                $commercialExtensionActivatedLicenseObjectProperties->productName,
+                $commercialExtensionActivatedLicenseObjectProperties->productID,
+                $extensionName,
+                $extensionMarketplaceProductIDs,
+            )
+        ) {
             return;
         }
 

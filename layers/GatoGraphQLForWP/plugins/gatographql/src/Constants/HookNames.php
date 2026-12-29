@@ -27,4 +27,20 @@ class HookNames
      * its title: list<array{title:string,modules:string[]}>
      */
     public final const SETTINGS_NAV_GROUPS = __CLASS__ . ':settings-nav-groups';
+
+    /**
+     * The capability needed to see and change a setting. The params are
+     * the module, and the option (or `null` for the texts in its section)
+     */
+    public final const SETTING_CAPABILITY = __CLASS__ . ':setting-capability';
+
+    /**
+     * The capability needed to see and download the logs
+     */
+    public final const LOGS_CAPABILITY = __CLASS__ . ':logs-capability';
+
+    /**
+     * The capability needed to delete the logs
+     */
+    public final const DELETE_LOGS_CAPABILITY = __CLASS__ . ':delete-logs-capability';
 }

@@ -9,6 +9,10 @@ use PoP\Root\Helpers\ClassHelpers;
 use PoP\Root\Module\ModuleInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 
+use function in_array;
+use function get_called_class;
+use function class_exists;
+
 abstract class AbstractModule implements ModuleInterface
 {
     use InitializeContainerServicesInModuleTrait;
@@ -326,7 +330,7 @@ abstract class AbstractModule implements ModuleInterface
      */
     protected function getModuleConfigurationClass(): ?string
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         $moduleConfigurationClass = $classNamespace . '\\' . $this->getModuleConfigurationClassname();
         if (!class_exists($moduleConfigurationClass)) {
             return null;
@@ -356,7 +360,7 @@ abstract class AbstractModule implements ModuleInterface
      */
     protected function getModuleInfoClass(): ?string
     {
-        $classNamespace = ClassHelpers::getClassPSR4Namespace(\get_called_class());
+        $classNamespace = ClassHelpers::getClassPSR4Namespace(get_called_class());
         $moduleInfoClass = $classNamespace . '\\ModuleInfo';
         if (!class_exists($moduleInfoClass)) {
             return null;

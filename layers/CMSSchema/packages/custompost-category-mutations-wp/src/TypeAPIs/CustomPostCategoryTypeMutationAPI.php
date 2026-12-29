@@ -6,6 +6,9 @@ namespace PoPCMSSchema\CustomPostCategoryMutationsWP\TypeAPIs;
 
 use PoPCMSSchema\CustomPostCategoryMutations\TypeAPIs\CustomPostCategoryTypeMutationAPIInterface;
 
+use function wp_set_post_terms;
+use function wp_set_object_terms;
+
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
  */
@@ -20,7 +23,7 @@ class CustomPostCategoryTypeMutationAPI implements CustomPostCategoryTypeMutatio
         array $categoryIDs,
         bool $append = false,
     ): void {
-        \wp_set_post_terms((int)$customPostID, $categoryIDs, $taxonomyName, $append);
+        wp_set_post_terms((int)$customPostID, $categoryIDs, $taxonomyName, $append);
     }
 
     /**
@@ -44,6 +47,6 @@ class CustomPostCategoryTypeMutationAPI implements CustomPostCategoryTypeMutatio
          * To use this method, make sure that categories with the provided slugs exist!
          * Otherwise, it will create them as terms.
          */
-        \wp_set_object_terms((int)$customPostID, $categorySlugs, $taxonomyName, $append);
+        wp_set_object_terms((int)$customPostID, $categorySlugs, $taxonomyName, $append);
     }
 }

@@ -7,6 +7,7 @@ namespace PoPCMSSchema\UserRolesWP\RelationalTypeDataLoaders\ObjectType;
 use PoP\ComponentModel\RelationalTypeDataLoaders\ObjectType\AbstractObjectTypeDataLoader;
 
 use function get_role;
+use function array_map;
 
 class UserRoleObjectTypeDataLoader extends AbstractObjectTypeDataLoader
 {

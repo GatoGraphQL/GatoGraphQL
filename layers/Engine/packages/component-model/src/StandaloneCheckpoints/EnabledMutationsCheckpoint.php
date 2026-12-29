@@ -18,6 +18,9 @@ use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_values;
+use function array_filter;
+
 class EnabledMutationsCheckpoint extends AbstractStandaloneCheckpoint
 {
     public function __construct(

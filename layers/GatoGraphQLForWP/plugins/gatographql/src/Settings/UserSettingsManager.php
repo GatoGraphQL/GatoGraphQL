@@ -9,6 +9,8 @@ use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFac
 
 use function get_option;
 use function update_option;
+use function is_array;
+use function array_merge;
 
 class UserSettingsManager extends AbstractSettingsManager implements UserSettingsManagerInterface
 {

@@ -9,6 +9,19 @@ use PoP\GraphQLParser\Exception\Parser\SyntaxErrorParserException;
 use PoP\GraphQLParser\FeedbackItemProviders\GraphQLParserErrorFeedbackItemProvider;
 use PoP\Root\Services\StandaloneServiceTrait;
 
+use function strlen;
+use function substr;
+use function ord;
+use function str_contains;
+use function sprintf;
+use function strpos;
+use function strcspn;
+use function preg_match;
+use function ltrim;
+use function hexdec;
+use function min;
+use function chr;
+
 class Tokenizer
 {
     use StandaloneServiceTrait;

@@ -6,6 +6,8 @@ namespace PoP\PoP\OnDemand\Symplify\MonorepoBuilder\Release\ReleaseWorker;
 
 use PharIo\Version\Version;
 
+use function preg_quote;
+
 /**
  * Remove "-dev" from the plugin version
  */

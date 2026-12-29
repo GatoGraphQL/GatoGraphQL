@@ -7,6 +7,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Controllers;
 use GatoGraphQL\GatoGraphQL\Facades\Registries\ModuleRegistryFacade;
 use WP_Error;
 
+use function sprintf;
+
 trait WithModuleParamRESTControllerTrait
 {
     /**

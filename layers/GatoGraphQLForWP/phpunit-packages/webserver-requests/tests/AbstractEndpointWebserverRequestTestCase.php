@@ -10,6 +10,13 @@ use PoP\ComponentModel\Misc\GeneralUtils;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
+use function in_array;
+use function sprintf;
+use function json_encode;
+use function array_merge;
+use function getenv;
+use function is_array;
+
 abstract class AbstractEndpointWebserverRequestTestCase extends AbstractWebserverRequestTestCase
 {
     public const RESPONSE_COMPARISON_EQUALS = 0;

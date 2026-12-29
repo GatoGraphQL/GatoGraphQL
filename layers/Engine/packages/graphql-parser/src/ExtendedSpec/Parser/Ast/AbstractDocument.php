@@ -33,6 +33,17 @@ use PoP\Root\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 use stdClass;
 
+use function array_filter;
+use function array_merge;
+use function array_intersect_key;
+use function key;
+use function is_array;
+use function in_array;
+use function is_string;
+use function json_encode;
+use function array_shift;
+use function array_map;
+
 abstract class AbstractDocument extends UpstreamDocument
 {
     /**

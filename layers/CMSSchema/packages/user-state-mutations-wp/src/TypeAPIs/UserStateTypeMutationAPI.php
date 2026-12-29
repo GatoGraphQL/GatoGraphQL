@@ -14,6 +14,7 @@ use WP_Error;
 use function wp_logout;
 use function wp_set_current_user;
 use function wp_signon;
+use function sprintf;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

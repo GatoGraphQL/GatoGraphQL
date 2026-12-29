@@ -8,7 +8,8 @@ declare(strict_types=1);
  * Translation is "assisted via Claude Code": this only ever sends the strings
  * that are still UNTRANSLATED (DRY — already-translated strings, including ones
  * carried over from the translation memory / a previous run, are never re-sent).
- * Input/output is JSON so quoting, placeholders and HTML survive intact.
+ * Input/output is JSON, its shape fixed by a JSON Schema (`claude -p
+ * --json-schema`), so quoting, placeholders and HTML survive intact.
  *
  * Usage:
  *   php translate-po.php <po-file> [--locale=xx_XX] [--batch=40] [--limit=N] [--model=sonnet]
@@ -91,8 +92,11 @@ function localeToLanguageName(string $locale): string
 
 /**
  * Call `claude -p` headlessly, piping the prompt via stdin, returning stdout.
+ * The output is text, unless `$cliArgs` asks for another format.
+ *
+ * @param string[] $cliArgs
  */
-function callClaude(string $prompt, string $model, int $maxAttempts = 4): string
+function callClaude(string $prompt, string $model, array $cliArgs = ['--output-format', 'text'], int $maxAttempts = 4): string
 {
     $lastError = 'unknown error';
     for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
@@ -101,7 +105,11 @@ function callClaude(string $prompt, string $model, int $maxAttempts = 4): string
             1 => ['pipe', 'w'],
             2 => ['pipe', 'w'],
         ];
-        $cmd = sprintf('claude -p --model %s --output-format text', escapeshellarg($model));
+        $cmd = sprintf(
+            'claude -p --model %s %s',
+            escapeshellarg($model),
+            implode(' ', array_map('escapeshellarg', $cliArgs))
+        );
         $process = proc_open($cmd, $descriptors, $pipes);
         if (!is_resource($process)) {
             $lastError = 'failed to start claude';
@@ -124,19 +132,62 @@ function callClaude(string $prompt, string $model, int $maxAttempts = 4): string
     throw new RuntimeException("claude failed after {$maxAttempts} attempts: {$lastError}");
 }
 
-/** Extract the first top-level JSON object from arbitrary model output. */
-function extractJsonObject(string $text): ?array
+/**
+ * Call `claude -p` with a JSON Schema, so that its answer is valid JSON of
+ * that shape (no escaping to get wrong, no prose or code fences around it),
+ * and return it decoded, or null if it could not be obtained.
+ *
+ * @param array<string,mixed> $jsonSchema
+ * @return array<string,mixed>|null
+ */
+function callClaudeForJson(string $prompt, string $model, array $jsonSchema): ?array
 {
-    $text = trim($text);
-    // strip code fences if present
-    $text = preg_replace('/^```(?:json)?\s*|\s*```$/m', '', $text);
-    $start = strpos($text, '{');
-    $end = strrpos($text, '}');
-    if ($start === false || $end === false || $end < $start) {
+    $envelope = json_decode(
+        callClaude($prompt, $model, [
+            '--output-format', 'json',
+            '--json-schema', json_encode($jsonSchema, JSON_UNESCAPED_SLASHES),
+        ]),
+        true
+    );
+    if (!is_array($envelope) || ($envelope['is_error'] ?? true) !== false) {
         return null;
     }
-    $decoded = json_decode(substr($text, $start, $end - $start + 1), true);
-    return is_array($decoded) ? $decoded : null;
+    $structuredOutput = $envelope['structured_output'] ?? null;
+    return is_array($structuredOutput) ? $structuredOutput : null;
+}
+
+/**
+ * The schema of the answer: an object with one property per key, each one a
+ * translation, or (for plural entries) a list of exactly `$nplurals` of them.
+ *
+ * @param array<int|string> $keys
+ * @return array<string,mixed>
+ */
+function buildTranslationsJsonSchema(array $keys, ?int $nplurals = null): array
+{
+    $valueSchema = $nplurals === null
+        ? ['type' => 'string', 'minLength' => 1]
+        : [
+            'type' => 'array',
+            'items' => ['type' => 'string', 'minLength' => 1],
+            'minItems' => $nplurals,
+            'maxItems' => $nplurals,
+        ];
+    /**
+     * PHP turns the numeric keys into integers, which the schema can't take
+     * as property names
+     */
+    $keys = array_map('strval', $keys);
+    $properties = [];
+    foreach ($keys as $key) {
+        $properties[$key] = $valueSchema;
+    }
+    return [
+        'type' => 'object',
+        'properties' => (object) $properties,
+        'required' => $keys,
+        'additionalProperties' => false,
+    ];
 }
 
 function buildPrompt(array $batch, string $language, string $locale): string
@@ -147,10 +198,9 @@ function buildPrompt(array $batch, string $language, string $locale): string
 
         Translate the VALUES of the JSON object below from English to {$language}. The keys are numeric ids — keep them exactly as-is.
 
-        Return ONLY a JSON object with the same keys and the translated values. No commentary, no markdown, no code fences.
+        Answer with a JSON object with the same keys and the translated values.
 
         Rules:
-        - Return STRICTLY valid JSON (RFC 8259): escape every double quote inside a value as \\", and write newlines as \\n — never a raw line break inside a value.
         - Preserve every placeholder verbatim: %s, %d, %1\$s, %2\$s, etc.
         - Preserve HTML tags and entities (<code>…</code>, <a href="…">, &amp;, etc.) and any Markdown.
         - Do NOT translate the contents of <code>…</code>, code identifiers, GraphQL keywords, field/type names, or URLs.
@@ -169,9 +219,9 @@ function buildPluralPrompt(array $batch, string $language, string $locale, int $
 
         Each entry below has an English "singular" and "plural" form. Translate them into {$language}, producing exactly {$nplurals} plural form(s) per entry, in the order this locale's gettext Plural-Forms expects.
 
-        Return ONLY a JSON object with the same numeric keys, each mapping to an array of {$nplurals} translated string(s). No commentary, no markdown, no code fences.
+        Answer with a JSON object with the same numeric keys, each mapping to an array of {$nplurals} translated string(s).
 
-        Rules: return STRICTLY valid JSON (escape every double quote inside a value as \\", newlines as \\n); preserve every placeholder verbatim (%s, %d, %1\$s, ...), HTML tags/entities, the contents of <code>…</code>, and leading/trailing whitespace.
+        Rules: preserve every placeholder verbatim (%s, %d, %1\$s, ...), HTML tags/entities, the contents of <code>…</code>, and leading/trailing whitespace.
 
         {$input}
         PROMPT;
@@ -224,7 +274,11 @@ function translateChunk(array $chunk, string $language, string $locale, string $
 
     $result = null;
     try {
-        $result = extractJsonObject(callClaude(buildPrompt($batch, $language, $locale), $model));
+        $result = callClaudeForJson(
+            buildPrompt($batch, $language, $locale),
+            $model,
+            buildTranslationsJsonSchema(array_keys($batch))
+        );
     } catch (\RuntimeException $e) {
         fwrite(STDERR, "  ! claude error: {$e->getMessage()}\n");
     }
@@ -383,15 +437,18 @@ if ($limit === 0) {
         $result = null;
         for ($attempt = 1; $attempt <= 2 && $result === null; $attempt++) {
             try {
-                $response = callClaude(buildPluralPrompt($batch, $language, $locale, $nplurals), $model);
+                $result = callClaudeForJson(
+                    buildPluralPrompt($batch, $language, $locale, $nplurals),
+                    $model,
+                    buildTranslationsJsonSchema(array_keys($batch), $nplurals)
+                );
             } catch (\RuntimeException $e) {
                 fwrite(STDERR, "  ! plural batch {$chunkIndex}: {$e->getMessage()}\n");
                 break;
             }
-            $result = extractJsonObject($response);
         }
         if ($result === null) {
-            fwrite(STDERR, "  ! plural batch {$chunkIndex}: could not parse Claude output; left for next run\n");
+            fwrite(STDERR, "  ! plural batch {$chunkIndex}: Claude gave no translations; left for next run\n");
             continue;
         }
         foreach ($chunk as $i => $translation) {

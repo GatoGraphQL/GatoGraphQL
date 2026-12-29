@@ -8,6 +8,17 @@ use PoPWPSchema\Blocks\ObjectModels\BlockType;
 use WP_Block_Type;
 use WP_Block_Type_Registry;
 
+use function array_intersect_key;
+use function array_flip;
+use function array_diff_key;
+use function array_filter;
+use function stripos;
+use function is_array;
+use function array_key_exists;
+use function is_callable;
+use function array_values;
+use function array_map;
+
 class BlockTypeTypeAPI implements BlockTypeTypeAPIInterface
 {
     public function getBlockType(string $name): ?BlockType

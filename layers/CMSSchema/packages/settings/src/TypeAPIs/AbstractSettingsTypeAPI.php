@@ -12,6 +12,8 @@ use PoPCMSSchema\Settings\ModuleConfiguration;
 use PoPCMSSchema\Settings\Exception\OptionNotAllowedException;
 use PoPSchema\SchemaCommons\Services\AllowOrDenySettingsServiceInterface;
 
+use function sprintf;
+
 abstract class AbstractSettingsTypeAPI extends AbstractBasicService implements SettingsTypeAPIInterface
 {
     private ?AllowOrDenySettingsServiceInterface $allowOrDenySettingsService = null;

@@ -6,6 +6,8 @@ namespace GatoGraphQLStandalone\GatoGraphQL\Overrides\Upstream\ModuleResolvers;
 
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\PluginManagementFunctionalityModuleResolver as UpstreamPluginManagementFunctionalityModuleResolver;
 
+use function __;
+
 class PluginManagementFunctionalityModuleResolver extends UpstreamPluginManagementFunctionalityModuleResolver
 {
     public function isPredefinedEnabledOrDisabled(string $module): ?bool
@@ -31,13 +33,13 @@ class PluginManagementFunctionalityModuleResolver extends UpstreamPluginManageme
     public function getName(string $module): string
     {
         return match ($module) {
-            self::ACTIVATE_EXTENSIONS => \__('Activate', 'gatographql'),
+            self::ACTIVATE_EXTENSIONS => __('Activate', 'gatographql'),
             default => parent::getName($module),
         };
     }
 
     protected function getActivateExtensionLicensesTitle(): string
     {
-        return \__('Activate licenses', 'gatographql');
+        return __('Activate licenses', 'gatographql');
     }
 }

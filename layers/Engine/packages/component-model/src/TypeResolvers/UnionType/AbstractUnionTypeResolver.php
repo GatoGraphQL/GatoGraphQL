@@ -26,6 +26,21 @@ use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_map;
+use function is_array;
+use function get_class;
+use function array_keys;
+use function is_null;
+use function get_called_class;
+use function array_reverse;
+use function array_multisort;
+use function array_merge;
+use function get_parent_class;
+use function array_filter;
+use function in_array;
+use function sprintf;
+use function implode;
+
 abstract class AbstractUnionTypeResolver extends AbstractRelationalTypeResolver implements UnionTypeResolverInterface
 {
     /**

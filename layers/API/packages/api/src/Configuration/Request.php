@@ -8,6 +8,9 @@ use PoP\Root\App;
 use PoPAPI\API\Constants\Params;
 use PoPAPI\API\Environment;
 
+use function in_array;
+use function strtolower;
+
 class Request
 {
     public static function mustNamespaceTypes(): ?bool

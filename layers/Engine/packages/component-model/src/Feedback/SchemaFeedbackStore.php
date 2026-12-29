@@ -7,6 +7,9 @@ namespace PoP\ComponentModel\Feedback;
 use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function array_merge;
+use function count;
+
 class SchemaFeedbackStore
 {
     /** @var SchemaFeedbackInterface[] */

@@ -9,6 +9,8 @@ use PoP\ComponentModel\Engine\EngineHookNames;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function array_merge;
+
 class CacheControlHeadersHookSet extends AbstractHookSet
 {
     private ?CacheControlEngineInterface $cacheControlEngine = null;

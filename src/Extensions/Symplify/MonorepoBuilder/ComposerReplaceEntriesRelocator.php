@@ -8,6 +8,11 @@ use Symplify\ComposerJsonManipulator\FileSystem\JsonFileManager;
 use Symplify\ComposerJsonManipulator\ValueObject\ComposerJsonSection;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function array_keys;
+use function in_array;
+use function array_merge;
+use function array_filter;
+
 final class ComposerReplaceEntriesRelocator
 {
     public function __construct(private JsonFileManager $jsonFileManager)

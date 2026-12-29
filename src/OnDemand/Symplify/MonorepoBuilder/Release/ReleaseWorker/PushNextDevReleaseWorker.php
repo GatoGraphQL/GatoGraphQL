@@ -11,6 +11,8 @@ use Symplify\MonorepoBuilder\Release\Process\ProcessRunner;
 use Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 
+use function sprintf;
+
 /**
  * Same as Symplify's worker, but using the custom VersionUtils,
  * which can also open the next "major" version.

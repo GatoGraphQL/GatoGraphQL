@@ -12,6 +12,16 @@
     <rule ref="Generic.PHP.DisallowRequestSuperglobal"/>
     <rule ref="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
     <rule ref="SlevomatCodingStandard.Arrays.DisallowImplicitArrayCreation"/>
+    <!-- Import every function and class with a `use` statement: no `\foo()` and no `\Foo\Bar`, and no bare `foo()` without its `use function` import. Bare global constants (`PHP_EOL`) stay fine. A fully-qualified name stays only where two imports would collide (eg: several `Module` classes). Docblocks are not checked: Slevomat 7.2 crashes on them with the installed phpdoc-parser. -->
+    <rule ref="SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly">
+        <properties>
+            <property name="allowFallbackGlobalFunctions" value="false"/>
+            <property name="allowFallbackGlobalConstants" value="true"/>
+            <property name="allowFullyQualifiedNameForCollidingClasses" value="true"/>
+            <property name="allowFullyQualifiedNameForCollidingFunctions" value="true"/>
+            <property name="allowFullyQualifiedNameForCollidingConstants" value="true"/>
+        </properties>
+    </rule>
     <rule ref="SlevomatCodingStandard.Namespaces.UnusedUses">
         <properties>
             <property name="searchAnnotations" value="true"/>

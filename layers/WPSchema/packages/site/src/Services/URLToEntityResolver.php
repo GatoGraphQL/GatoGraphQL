@@ -72,6 +72,7 @@ use function trim;
 use function url_to_postid;
 use function wp_get_attachment_metadata;
 use function wp_get_upload_dir;
+use function is_int;
 
 class URLToEntityResolver extends AbstractBasicService implements URLToEntityResolverInterface
 {

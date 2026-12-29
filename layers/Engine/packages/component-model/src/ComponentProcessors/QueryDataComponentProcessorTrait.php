@@ -15,6 +15,10 @@ use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 
+use function array_filter;
+use function array_merge;
+use function in_array;
+
 trait QueryDataComponentProcessorTrait
 {
     use FilterDataComponentProcessorTrait;

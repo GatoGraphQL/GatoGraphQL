@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentParserInterface;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use GatoGraphQL\GatoGraphQL\Plugin;
 
+use function __;
+
 class CachingFunctionalityModuleResolver extends AbstractFunctionalityModuleResolver
 {
     use ModuleResolverTrait;
@@ -61,7 +63,7 @@ class CachingFunctionalityModuleResolver extends AbstractFunctionalityModuleReso
     public function getName(string $module): string
     {
         return match ($module) {
-            self::CACHING => \__('Caching', 'gatographql'),
+            self::CACHING => __('Caching', 'gatographql'),
             default => $module,
         };
     }
@@ -69,7 +71,7 @@ class CachingFunctionalityModuleResolver extends AbstractFunctionalityModuleReso
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::CACHING => \__('Configure caching of expensive computations performed when executing a GraphQL query', 'gatographql'),
+            self::CACHING => __('Configure caching of expensive computations performed when executing a GraphQL query', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -98,9 +100,9 @@ class CachingFunctionalityModuleResolver extends AbstractFunctionalityModuleReso
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Cache parsed GraphQL queries', 'gatographql'),
-                Properties::DESCRIPTION => \__('Store parsed queries on disk, to reuse them across requests.', 'gatographql'),
-                Properties::HELP => \__('This speeds up persisted queries a lot: parsing a large one takes seconds, and gives the same result on every request.<br/><br/>It does nothing for ad-hoc queries, which change each time.', 'gatographql'),
+                Properties::TITLE => __('Cache parsed GraphQL queries', 'gatographql'),
+                Properties::DESCRIPTION => __('Store parsed queries on disk, to reuse them across requests.', 'gatographql'),
+                Properties::HELP => __('This speeds up persisted queries a lot: parsing a large one takes seconds, and gives the same result on every request.<br/><br/>It does nothing for ad-hoc queries, which change each time.', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_BOOL,
             ];
         }

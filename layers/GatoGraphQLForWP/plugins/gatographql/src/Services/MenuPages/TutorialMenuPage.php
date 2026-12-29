@@ -15,6 +15,13 @@ use GatoGraphQL\GatoGraphQL\PluginStaticModuleConfiguration;
 use GatoGraphQL\GatoGraphQL\Services\Aggregators\BundleExtensionAggregator;
 use GatoGraphQL\GatoGraphQL\Services\DataProviders\TutorialLessonDataProvider;
 
+use function str_replace;
+use function get_site_url;
+use function sprintf;
+use function count;
+use function __;
+use function implode;
+
 class TutorialMenuPage extends AbstractVerticalTabDocsMenuPage
 {
     use NoDocsFolderPluginMarkdownContentRetrieverTrait;
@@ -97,7 +104,7 @@ class TutorialMenuPage extends AbstractVerticalTabDocsMenuPage
      */
     protected function getMarkdownContentOptions(): array
     {
-        $siteURL = str_replace(['https://', 'http://'], '', \get_site_url());
+        $siteURL = str_replace(['https://', 'http://'], '', get_site_url());
         return [
             ...parent::getMarkdownContentOptions(),
             ContentParserOptions::REPLACEMENTS => [
@@ -131,13 +138,13 @@ class TutorialMenuPage extends AbstractVerticalTabDocsMenuPage
             $messageBundleExtensionPlaceholder = sprintf(
                 '<hr/><em>%s</em>',
                 count($entryExtensionModules) === 1
-                    ? \__('(It is included in %s)', 'gatographql')
-                    : \__('(They are all included in %s)', 'gatographql')
+                    ? __('(It is included in %s)', 'gatographql')
+                    : __('(They are all included in %s)', 'gatographql')
             );
             $messageBundleExtensionContent = sprintf(
                 $messageBundleExtensionPlaceholder,
                 implode(
-                    \__(', ', 'gatographql'),
+                    __(', ', 'gatographql'),
                     $bundleExtensionHTMLItems
                 )
             );
@@ -148,8 +155,8 @@ class TutorialMenuPage extends AbstractVerticalTabDocsMenuPage
         }
 
         $messageHTML = sprintf(
-            \__('<strong>🔗 %s</strong>: %s', 'gatographql'),
-            \__('Extensions referenced in this tutorial lesson', 'gatographql'),
+            __('<strong>🔗 %s</strong>: %s', 'gatographql'),
+            __('Extensions referenced in this tutorial lesson', 'gatographql'),
             $this->getCollapsible(
                 sprintf(
                     '%s%s',
@@ -184,7 +191,7 @@ class TutorialMenuPage extends AbstractVerticalTabDocsMenuPage
             /** @var ExtensionModuleResolverInterface */
             $extensionModuleResolver = $this->getModuleRegistry()->getModuleResolver($entryExtensionModule);
             $extensionHTMLItems[] = sprintf(
-                \__('<strong><a href="%s" target="%s">%s%s</a></strong>', 'gatographql'),
+                __('<strong><a href="%s" target="%s">%s%s</a></strong>', 'gatographql'),
                 $extensionModuleResolver->getWebsiteURL($entryExtensionModule),
                 '_blank',
                 $extensionModuleResolver->getName($entryExtensionModule),

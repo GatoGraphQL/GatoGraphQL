@@ -13,6 +13,9 @@ use function array_diff_key;
 use function array_flip;
 use function http_build_query;
 use function wp_unslash;
+use function sprintf;
+use function implode;
+use function rawurlencode;
 
 class ExecuteBulkActionHelper implements ExecuteBulkActionHelperInterface
 {

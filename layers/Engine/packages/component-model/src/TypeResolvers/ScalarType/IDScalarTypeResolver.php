@@ -14,6 +14,8 @@ use stdClass;
 
 use function is_int;
 use function is_string;
+use function is_float;
+use function is_bool;
 
 /**
  * GraphQL Built-in Scalar

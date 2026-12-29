@@ -13,6 +13,13 @@ use PoP\Root\Facades\Registries\AppStateProviderRegistryFacade;
 use PoP\Root\Facades\Translation\TranslationAPIFacade;
 use PoP\Root\Translation\TranslationAPIInterface;
 
+use function array_merge;
+use function array_key_exists;
+use function sprintf;
+use function is_array;
+use function get_class;
+use function implode;
+
 /**
  * Keep a reference to the global, shared state by the App
  */
@@ -184,7 +191,7 @@ class AppStateManager implements AppStateManagerInterface
     {
         if (!array_key_exists($key, $this->state)) {
             throw new AppStateNotExistsException(
-                \sprintf(
+                sprintf(
                     $this->getTranslationAPI()->__('There is no application state under key \'%s\'', 'gatographql'),
                     $key
                 )
@@ -231,7 +238,7 @@ class AppStateManager implements AppStateManagerInterface
     protected function throwAppStateNotExistsException(array $path): void
     {
         throw new AppStateNotExistsException(
-            \sprintf(
+            sprintf(
                 $this->getTranslationAPI()->__('There is no application state under path \'%s\'', 'gatographql'),
                 implode(
                     $this->getTranslationAPI()->__(',', 'gatographql'),

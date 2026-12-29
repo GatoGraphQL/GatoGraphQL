@@ -4,13 +4,27 @@ declare(strict_types=1);
 
 namespace PoP\Root\Container;
 
-use Exception;
 use InvalidArgumentException;
 use PoP\Root\Environment;
 use RuntimeException;
 use Symfony\Component\Config\ConfigCache;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Dumper\PhpDumper;
+use Throwable;
+
+use function sys_get_temp_dir;
+use function preg_match;
+use function sprintf;
+use function is_dir;
+use function mkdir;
+use function str_replace;
+use function strlen;
+use function set_time_limit;
+use function dirname;
+use function file_exists;
+use function chmod;
+
+use const DIRECTORY_SEPARATOR;
 
 trait ContainerBuilderFactoryTrait
 {
@@ -48,7 +62,7 @@ trait ContainerBuilderFactoryTrait
              * @see https://github.com/symfony/cache/blob/master/Traits/FilesystemCommonTrait.php
              */
             if (!$directory) {
-                $directory = sys_get_temp_dir() . \DIRECTORY_SEPARATOR . 'pop' . \DIRECTORY_SEPARATOR . 'container-cache';
+                $directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pop' . DIRECTORY_SEPARATOR . 'container-cache';
             }
             if ($namespace) {
                 if (preg_match('#[^-+_.A-Za-z0-9]#', $namespace, $match)) {
@@ -62,7 +76,7 @@ trait ContainerBuilderFactoryTrait
                     }
                     $cacheSetupSuccess = false;
                 }
-                $directory .= \DIRECTORY_SEPARATOR . $namespace;
+                $directory .= DIRECTORY_SEPARATOR . $namespace;
             }
             if ($cacheSetupSuccess && !is_dir($directory)) {
                 if (@mkdir($directory, 0777, true) === false) {
@@ -75,14 +89,14 @@ trait ContainerBuilderFactoryTrait
                     $cacheSetupSuccess = false;
                 }
             }
-            $directory .= \DIRECTORY_SEPARATOR;
+            $directory .= DIRECTORY_SEPARATOR;
             // Since we have 2 containers, store each under its namespace and classname
             $containerNamespace = $this->getContainerNamespace();
             $containerClassName = $this->getContainerClassName();
-            $directory .= str_replace('\\', '_', $containerNamespace) . \DIRECTORY_SEPARATOR;
-            $directory .= $containerClassName . \DIRECTORY_SEPARATOR;
+            $directory .= str_replace('\\', '_', $containerNamespace) . DIRECTORY_SEPARATOR;
+            $directory .= $containerClassName . DIRECTORY_SEPARATOR;
             // On Windows the whole path is limited to 258 chars
-            if ($cacheSetupSuccess && '\\' === \DIRECTORY_SEPARATOR && \strlen($directory) > 234) {
+            if ($cacheSetupSuccess && '\\' === DIRECTORY_SEPARATOR && strlen($directory) > 234) {
                 if ($throwExceptionIfCacheSetupError) {
                     throw new InvalidArgumentException(
                         sprintf(
@@ -117,20 +131,24 @@ trait ContainerBuilderFactoryTrait
         /**
          * If for some reason the cached file was malformed,
          * and the class cannot be instantiated, this will
-         * throw an Exception. Let it explode for DEV, but
-         * catch it for PROD and fallback to non-cached method.
+         * throw an Exception or an Error. Let it explode for
+         * DEV, but catch it for PROD and build the container
+         * again, which also replaces the malformed file.
+         *
+         * Use `include_once` because another process may purge
+         * the cache after checking that the file exists, and
+         * the fatal error by `require_once` can't be caught.
          */
         try {
-            require_once $this->cacheFile;
+            @include_once $this->cacheFile;
             /** @var class-string<ContainerBuilder> */
             $containerFullyQuantifiedClass = "\\{$containerNamespace}\\{$containerClassName}";
             $this->instance = new $containerFullyQuantifiedClass();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             if (Environment::isApplicationEnvironmentDev()) {
                 throw $e;
             }
-            // Delete the cache file, and instantiate container as normal
-            @unlink($this->cacheFile);
+            $this->cached = false;
             $this->instance = new ContainerBuilder();
         }
     }
@@ -193,7 +211,7 @@ trait ContainerBuilderFactoryTrait
          *
          * @see https://github.com/GatoGraphQL/GatoGraphQL/issues/2631
          */
-        \set_time_limit(0); // 0 = no limits
+        set_time_limit(0); // 0 = no limits
 
         // Compile the container.
         $containerBuilder->compile();
@@ -213,23 +231,31 @@ trait ContainerBuilderFactoryTrait
             }
         }
 
-        // Save the container to disk
         $dumper = new PhpDumper($containerBuilder);
-        @file_put_contents(
-            $this->cacheFile,
-            $dumper->dump(
-                [
-                    'class' => $this->getContainerClassName(),
-                    // Save under own namespace to avoid conflicts
-                    'namespace' => $this->getContainerNamespace(),
-                    /**
-                     * Extend from own Container since it must implement ContainerInterface.
-                     * It must start with "\", or PhpDumper will also prepend "PoPContainer\\"
-                     */
-                    'base_class' => '\\' . Container::class,
-                ]
-            )
+        /** @var string */
+        $containerCode = $dumper->dump(
+            [
+                'class' => $this->getContainerClassName(),
+                // Save under own namespace to avoid conflicts
+                'namespace' => $this->getContainerNamespace(),
+                /**
+                 * Extend from own Container since it must implement ContainerInterface.
+                 * It must start with "\", or PhpDumper will also prepend "PoPContainer\\"
+                 */
+                'base_class' => '\\' . Container::class,
+            ]
         );
+
+        /**
+         * Save the container to disk. ConfigCache writes a temporary
+         * file and then renames it, so that a concurrent request never
+         * loads a file that is still being written.
+         */
+        try {
+            (new ConfigCache($this->cacheFile, false))->write($containerCode);
+        } catch (RuntimeException) {
+            return;
+        }
 
         // Change the permissions so it can be modified by external processes (eg: deployment)
         @chmod($this->cacheFile, 0777);

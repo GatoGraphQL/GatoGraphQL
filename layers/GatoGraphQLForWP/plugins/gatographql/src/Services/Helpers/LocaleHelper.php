@@ -10,6 +10,12 @@ use function explode;
 use function get_user_locale;
 use function in_array;
 use function preg_replace;
+use function basename;
+use function dirname;
+use function glob;
+use function substr;
+use function strlen;
+use function array_values;
 
 class LocaleHelper
 {

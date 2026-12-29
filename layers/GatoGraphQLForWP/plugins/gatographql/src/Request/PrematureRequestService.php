@@ -10,6 +10,9 @@ use PoPAPI\APIEndpoints\EndpointUtils;
 use PoP\Root\Routing\RoutingHelperServiceInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function str_starts_with;
+use function array_map;
+
 /**
  * Use:
  *

@@ -10,6 +10,8 @@ use PoP\ComponentModel\Schema\SchemaDefinitionServiceInterface;
 use PoP\ComponentModel\Schema\SchemaNamespacingServiceInterface;
 use PoP\Root\Services\AbstractBasicService;
 
+use function get_called_class;
+
 abstract class AbstractTypeResolver extends AbstractBasicService implements TypeResolverInterface
 {
     /**

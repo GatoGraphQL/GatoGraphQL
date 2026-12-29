@@ -257,6 +257,24 @@ abstract class AbstractCreateOrUpdateMediaItemMutationResolver extends AbstractM
     }
 
     /**
+     * Allow components to write additional data, reporting their
+     * errors in the feedback store, so that the payload still
+     * returns the ID of the entity
+     */
+    protected function triggerExecuteCreateOrUpdateHook(
+        string|int $mediaItemID,
+        FieldDataAccessorInterface $fieldDataAccessor,
+        ObjectTypeFieldResolutionFeedbackStore $objectTypeFieldResolutionFeedbackStore,
+    ): void {
+        App::doAction(
+            MediaCRUDHookNames::EXECUTE_CREATE_OR_UPDATE_MEDIA_ITEM,
+            $mediaItemID,
+            $fieldDataAccessor,
+            $objectTypeFieldResolutionFeedbackStore,
+        );
+    }
+
+    /**
      * @return array<string,mixed>
      */
     protected function getMediaItemData(FieldDataAccessorInterface $fieldDataAccessor): array

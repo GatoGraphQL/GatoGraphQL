@@ -10,6 +10,10 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function in_array;
+use function dirname;
+use function sprintf;
+
 final class PackageEntriesJsonProvider
 {
     /**

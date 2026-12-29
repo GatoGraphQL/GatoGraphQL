@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PoP\PoP\Config\Rector\Downgrade\Configurators;
 
+use function defined;
+use function define;
+
 abstract class AbstractMainPluginDowngradeContainerConfigurationService extends AbstractPluginDowngradeContainerConfigurationService
 {
     public function configureContainer(): void

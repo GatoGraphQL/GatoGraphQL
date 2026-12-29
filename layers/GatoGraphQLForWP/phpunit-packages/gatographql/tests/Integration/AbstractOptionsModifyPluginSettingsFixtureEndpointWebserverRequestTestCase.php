@@ -12,6 +12,12 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Constants\Params;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\RESTAPI\Response\ResponseKeys;
 use PoPSchema\SchemaCommons\Enums\Behaviors;
 
+use function array_values;
+use function array_filter;
+use function count;
+use function sprintf;
+use function json_encode;
+
 /**
  * The `optionNames`/`options` fields require both the "entries" and the
  * "behavior" settings to be configured to produce a deterministic response

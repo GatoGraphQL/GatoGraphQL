@@ -6,6 +6,10 @@ namespace PoP\ComponentModel\ComponentProcessors;
 
 use PoP\ComponentModel\Component\Component;
 
+use function json_encode;
+use function array_filter;
+use function array_values;
+
 trait FilterDataComponentProcessorTrait
 {
     abstract protected function getComponentProcessorManager(): ComponentProcessorManagerInterface;

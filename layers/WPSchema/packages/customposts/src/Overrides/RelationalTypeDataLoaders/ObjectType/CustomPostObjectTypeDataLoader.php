@@ -7,6 +7,8 @@ namespace PoPWPSchema\CustomPosts\Overrides\RelationalTypeDataLoaders\ObjectType
 use PoPCMSSchema\CustomPosts\RelationalTypeDataLoaders\ObjectType\CustomPostObjectTypeDataLoader as UpstreamCustomPostObjectTypeDataLoader;
 use PoPWPSchema\CustomPosts\Enums\NonEnumerableCustomPostStatus;
 
+use function array_merge;
+
 class CustomPostObjectTypeDataLoader extends UpstreamCustomPostObjectTypeDataLoader
 {
     /**

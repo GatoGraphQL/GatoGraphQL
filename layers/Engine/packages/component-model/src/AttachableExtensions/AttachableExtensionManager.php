@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\AttachableExtensions;
 
 use PoP\ComponentModel\Constants\ConfigurationValues;
 
+use function array_merge;
+
 class AttachableExtensionManager implements AttachableExtensionManagerInterface
 {
     /**

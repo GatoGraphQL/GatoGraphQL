@@ -73,10 +73,13 @@ class FileListTable extends WP_List_Table
      */
     protected function get_bulk_actions(): array
     {
-        return array(
+        $actions = array(
             'export' => esc_html__('Download', 'gatographql'),
-            'delete' => esc_html__('Delete permanently', 'gatographql'),
         );
+        if ($this->page_controller->canDeleteLogFiles()) {
+            $actions['delete'] = esc_html__('Delete permanently', 'gatographql');
+        }
+        return $actions;
     }
 
     /**

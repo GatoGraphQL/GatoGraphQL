@@ -14,6 +14,9 @@ use Symplify\MonorepoBuilder\Validator\SourcesPresenceValidator;
 use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 
+use function explode;
+use function sprintf;
+
 final class TransferComposerReplaceEntriesFromPluginsToBundleCommand extends AbstractSymplifyCommand
 {
     /**

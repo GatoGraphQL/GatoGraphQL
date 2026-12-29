@@ -22,6 +22,8 @@ use function get_comment;
 use function get_comments_number;
 use function get_comments;
 use function post_type_supports;
+use function is_array;
+use function is_object;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

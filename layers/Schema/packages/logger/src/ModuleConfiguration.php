@@ -8,6 +8,10 @@ use PoPSchema\Logger\Enums\LoggerSeverity;
 use PoP\Root\Module\AbstractModuleConfiguration;
 use PoP\Root\Module\EnvironmentValueHelpers;
 
+use function array_values;
+use function array_filter;
+use function array_map;
+
 class ModuleConfiguration extends AbstractModuleConfiguration
 {
     public function getLogsDir(): ?string

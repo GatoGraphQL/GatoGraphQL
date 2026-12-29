@@ -10,6 +10,9 @@ use PHPUnitForGatoGraphQL\GatoGraphQLTesting\Constants\CustomHeaders;
 use PHPUnitForGatoGraphQL\WebserverRequests\Environment;
 use Psr\Http\Message\ResponseInterface;
 
+use function array_merge;
+use function str_starts_with;
+
 trait WordPressAuthenticatedUserWebserverRequestTestCaseTrait
 {
     protected static string $wpRESTNonce = '';

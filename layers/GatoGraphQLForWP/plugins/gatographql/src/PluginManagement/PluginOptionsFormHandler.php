@@ -9,14 +9,18 @@ use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFac
 use GatoGraphQL\GatoGraphQL\PluginSkeleton\PluginLifecycleHooks;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use GatoGraphQL\GatoGraphQL\Settings\SettingsNormalizerInterface;
+use GatoGraphQL\GatoGraphQL\StaticHelpers\OptionsScreenHelpers;
 use PoPAPI\APIEndpoints\EndpointUtils;
 use PoP\Root\App;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 
+use function current_user_can;
 use function did_action;
+use function function_exists;
 use function in_array;
 use function is_array;
+use function trim;
 
 /**
  * Helper class with functions to set the configuration in PoP components.
@@ -139,11 +143,6 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         string $module,
         string $option,
     ): mixed {
-        global $pagenow;
-        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
-            return $value;
-        }
-
         if (!$this->checkIsExpectedSubmittedForm($module, $option)) {
             return $value;
         }
@@ -151,14 +150,34 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         return $this->doOverrideValueFromForm($value, $module, $option);
     }
 
+    protected function checkIsExpectedSubmittedForm(string $module, string $option): bool
+    {
+        global $pagenow;
+        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
+            return false;
+        }
+        /**
+         * Whoever can't manage the site's options may submit a value
+         * they are not allowed to change, so use the stored one
+         */
+        if (!function_exists('wp_get_current_user') || !current_user_can('manage_options')) {
+            return false;
+        }
+        $moduleResolver = SystemModuleRegistryFacade::getInstance()->getModuleResolver($module);
+        return $this->isSavingSettingsCategoryForm($moduleResolver->getSettingsCategory($module));
+    }
+
     /**
      * The form is posted to options.php to save a single tab, or
      * to admin-post.php to save the changes of several tabs at once
      */
-    protected function checkIsExpectedSubmittedForm(string $module, string $option): bool
+    public function isSavingSettingsCategoryForm(string $settingsCategory): bool
     {
         global $pagenow;
-        $optionsFormName = $this->getSettingsCategoryOptionsFormName($module);
+        if ($pagenow !== 'options.php' && $pagenow !== 'admin-post.php') {
+            return false;
+        }
+        $optionsFormName = SystemSettingsCategoryRegistryFacade::getInstance()->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);
         if ($pagenow === 'admin-post.php') {
             $saveAll = App::request(SettingsMenuPage::SAVE_ALL);
             $tabs = is_array($saveAll) ? ($saveAll[SettingsMenuPage::SAVE_ALL_TABS] ?? []) : [];
@@ -168,15 +187,13 @@ class PluginOptionsFormHandler implements PluginOptionsFormHandlerInterface
         return $formOrigin === $optionsFormName;
     }
 
-    protected function getSettingsCategoryOptionsFormName(string $module): string
+    /**
+     * options.php stores the options by their "option_page", so the
+     * input "form-origin" can be missing, or name another form
+     */
+    public function isStoringSettingsFromForm(string $settingsCategory): bool
     {
-        $moduleRegistry = SystemModuleRegistryFacade::getInstance();
-        $settingsCategoryRegistry = SystemSettingsCategoryRegistryFacade::getInstance();
-
-        $moduleResolver = $moduleRegistry->getModuleResolver($module);
-        $settingsCategory = $moduleResolver->getSettingsCategory($module);
-
-        return $settingsCategoryRegistry->getSettingsCategoryResolver($settingsCategory)->getOptionsFormName($settingsCategory);
+        return OptionsScreenHelpers::isOptionsScreen() || $this->isSavingSettingsCategoryForm($settingsCategory);
     }
 
     protected function doOverrideValueFromForm(

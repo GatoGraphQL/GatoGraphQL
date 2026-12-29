@@ -7,6 +7,12 @@ namespace GatoGraphQLStandalone\GatoGraphQL\PluginSkeleton;
 use GatoGraphQLStandalone\GatoGraphQL\Constants\AdvancedModeOptions;
 use GatoGraphQLStandalone\GatoGraphQL\Overrides\Upstream\ModuleResolvers\PluginGeneralSettingsFunctionalityModuleResolver;
 use GatoGraphQL\GatoGraphQL\PluginInitializationConfiguration;
+use GatoGraphQLStandalone\GatoGraphQL\Module;
+use GatoGraphQLStandalone\GatoGraphQL\Environment;
+
+use function array_merge;
+use function is_string;
+use function is_bool;
 
 abstract class AbstractStandalonePluginInitializationConfiguration extends PluginInitializationConfiguration
 {
@@ -22,16 +28,16 @@ abstract class AbstractStandalonePluginInitializationConfiguration extends Plugi
             [
                 // Use the "Advanced Mode"
                 [
-                    'class' => \GatoGraphQLStandalone\GatoGraphQL\Module::class,
-                    'envVariable' => \GatoGraphQLStandalone\GatoGraphQL\Environment::ENABLE_ADVANCED_MODE,
+                    'class' => Module::class,
+                    'envVariable' => Environment::ENABLE_ADVANCED_MODE,
                     'module' => PluginGeneralSettingsFunctionalityModuleResolver::GENERAL,
                     'option' => PluginGeneralSettingsFunctionalityModuleResolver::OPTION_USE_ADVANCED_MODE,
                     // Depending on `useBooleanForAdvancedModeOption`, the value can be either a string or a boolean
                     'callback' => fn ($value) => (is_string($value) && $value !== AdvancedModeOptions::DO_NOT_ENABLE_ADVANCED_MODE) || (is_bool($value) && $value),
                 ],
                 [
-                    'class' => \GatoGraphQLStandalone\GatoGraphQL\Module::class,
-                    'envVariable' => \GatoGraphQLStandalone\GatoGraphQL\Environment::DISABLE_AUTOMATIC_CONFIG_UPDATES,
+                    'class' => Module::class,
+                    'envVariable' => Environment::DISABLE_AUTOMATIC_CONFIG_UPDATES,
                     'module' => PluginGeneralSettingsFunctionalityModuleResolver::GENERAL,
                     'option' => PluginGeneralSettingsFunctionalityModuleResolver::OPTION_USE_ADVANCED_MODE,
                     // Depending on `useBooleanForAdvancedModeOption`, the value can be either a string or a boolean

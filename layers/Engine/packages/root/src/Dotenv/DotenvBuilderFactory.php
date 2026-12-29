@@ -7,6 +7,9 @@ namespace PoP\Root\Dotenv;
 use PoP\Root\App;
 use Symfony\Component\Dotenv\Dotenv;
 
+use function getenv;
+use function file_exists;
+
 class DotenvBuilderFactory
 {
     /**

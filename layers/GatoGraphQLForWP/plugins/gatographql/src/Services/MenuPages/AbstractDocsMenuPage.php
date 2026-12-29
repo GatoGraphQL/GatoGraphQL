@@ -9,6 +9,9 @@ use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentParserInterface;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentRetrieverTrait;
 
+use function esc_attr;
+use function implode;
+
 /**
  * Docs menu page
  */
@@ -53,7 +56,7 @@ abstract class AbstractDocsMenuPage extends AbstractPluginMenuPage
         $content_safe = $content_safe ?? $this->getContentToPrint();
         ?>
         <div
-            class="<?php echo \esc_attr(implode(' ', $this->getDivClassNames())) ?>"
+            class="<?php echo esc_attr(implode(' ', $this->getDivClassNames())) ?>"
         >
             <?php echo $content_safe ?>
         </div>

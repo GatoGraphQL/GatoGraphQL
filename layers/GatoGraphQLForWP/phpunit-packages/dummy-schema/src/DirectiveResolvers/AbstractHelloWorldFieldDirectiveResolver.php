@@ -13,6 +13,8 @@ use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function sprintf;
+
 abstract class AbstractHelloWorldFieldDirectiveResolver extends AbstractGlobalFieldDirectiveResolver
 {
     public function getDirectiveName(): string

@@ -22,6 +22,8 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\IDScalarTypeResolver;
 use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function array_keys;
+
 class MenuItemObjectTypeFieldResolver extends AbstractObjectTypeFieldResolver
 {
     private ?MenuItemRuntimeRegistryInterface $menuItemRuntimeRegistry = null;

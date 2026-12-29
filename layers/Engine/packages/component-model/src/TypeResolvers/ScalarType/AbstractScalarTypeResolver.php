@@ -14,6 +14,12 @@ use PoP\ComponentModel\TypeResolvers\AbstractTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function is_object;
+use function array_map;
+use function is_array;
+use function filter_var;
+use function is_string;
+
 abstract class AbstractScalarTypeResolver extends AbstractTypeResolver implements ScalarTypeResolverInterface
 {
     private ?ObjectSerializationManagerInterface $objectSerializationManager = null;
@@ -111,7 +117,7 @@ abstract class AbstractScalarTypeResolver extends AbstractTypeResolver implement
         int $filter,
         array|int $options = [],
     ): void {
-        $valid = \filter_var($inputValue, $filter, $options);
+        $valid = filter_var($inputValue, $filter, $options);
         if ($valid !== false) {
             return;
         }

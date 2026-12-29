@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\ObjectTypeResolverPickers;
 
 use PoP\ComponentModel\Dictionaries\ObjectDictionaryInterface;
 
+use function is_a;
+
 abstract class AbstractTransientObjectObjectTypeResolverPicker extends AbstractObjectTypeResolverPicker
 {
     private ?ObjectDictionaryInterface $objectDictionary = null;

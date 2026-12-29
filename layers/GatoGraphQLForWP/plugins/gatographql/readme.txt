@@ -82,6 +82,8 @@ The available premium extensions are:
 
 [WooCommerce](https://gatographql.com/extensions/woocommerce): Integration with WooCommerce, to fetch and mutate product data.
 
+[WPML](https://gatographql.com/extensions/wpml): Integration with the WPML plugin, adding fields and filters to select the language when fetching data on a multilingual site, and mutations to translate it.
+
 == Built with Gato GraphQL ==
 
 All the plugins by [Gato Plugins](https://gatoplugins.com) use Gato GraphQL under the hook.
@@ -246,6 +248,19 @@ The JavaScript source code for the blocks is under [layers/GatoGraphQLForWP/plug
 16. The Tutorial section explains how to achieve many objectives, exploring all the elements from the GraphQL schema
 
 == Changelog ==
+
+= 22.0.0 =
+* Added - The Extensions page lists the new WPML extension, which adds fields, filters and mutations to query and translate the content of a multilingual site run by WPML, and the new WPML bundle (#3488)
+* Improved - A license key now belongs to an extension by the product's ID in the Gato Store, not by its name, so renaming a product in the store, or an extension, keeps its license valid (#3492)
+* Improved - The license settings list the main plugin first, and then the extensions sorted by the name they show, instead of by their slug (#3494)
+* Fixed - Commercial plugins ask the Gato Store for their latest version every time WordPress checks for plugin updates (including when you click <strong>Check again</strong>), so WordPress offers a new release right away, instead of up to a day later (#3485)
+* Fixed - After an update through WP-CLI (such as <code>wp plugin update</code> or <code>wp plugin install --force</code>), or one that WordPress runs in the background, the plugin and its extensions install the setup data of the new version (such as the persisted queries that an extension ships) on the next request, instead of waiting for someone to open wp-admin (#3486)
+* Fixed - An entry in an allowlist or denylist (such as the option names of <strong>Settings</strong>, or the meta keys of <strong>Custom Post Meta</strong>) written as a regex that PHP can't read, such as <code>/^_edit_[/</code>, no longer makes PHP log a warning every time the plugin checks it; the entry still matches nothing (#3490)
+* Fixed - Field <code>Menu.locations</code> no longer fails when a multilingual plugin (such as WPML) gives a menu location no menu in the current language; it lists the locations that hold the menu, as before (#3493)
+* Fixed - WordPress no longer logs a notice that the hook <code>media_buttons_context</code> is deprecated on the screens with the classic editor, when <code>WP_DEBUG</code> is on (#3495)
+* Fixed - Saving the Settings no longer deletes the stored values that the screen doesn't show, such as the ones of an extension you deactivated, or its license key: they are back when you activate it again (#3496)
+* Fixed - A request no longer fails when it loads the plugin's cached service container while another request is still writing it, such as right after clearing the cache; and if that file is ever damaged, the plugin builds it again (#3497)
+* Fixed - The bulk actions to enable and disable modules, on the Modules page, now verify that the user can manage the site's options and that the request comes from that page (#3499)
 
 = 21.1.0 =
 * Improved - Tested up to WordPress 7.2 (#3476)

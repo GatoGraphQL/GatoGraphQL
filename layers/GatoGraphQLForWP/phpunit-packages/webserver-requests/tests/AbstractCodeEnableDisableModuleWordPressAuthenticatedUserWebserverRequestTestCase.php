@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function sprintf;
+
 /**
  * Test that enabling/disabling a module works well.
  */

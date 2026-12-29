@@ -11,6 +11,8 @@ use PoP\ComponentModel\RelationalTypeDataLoaders\ObjectType\AbstractUseObjectDic
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function sprintf;
+
 class SchemaObjectTypeDataLoader extends AbstractUseObjectDictionaryObjectTypeDataLoader
 {
     private ?SchemaObjectTypeResolver $schemaObjectTypeResolver = null;

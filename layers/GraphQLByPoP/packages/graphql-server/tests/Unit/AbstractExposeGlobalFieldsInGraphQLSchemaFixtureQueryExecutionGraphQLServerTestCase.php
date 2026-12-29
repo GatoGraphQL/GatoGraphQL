@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace GraphQLByPoP\GraphQLServer\Unit;
 
 use PoP\Root\Module\ModuleInterface;
+use GraphQLByPoP\GraphQLServer\Module;
+use GraphQLByPoP\GraphQLServer\Environment;
 
 abstract class AbstractExposeGlobalFieldsInGraphQLSchemaFixtureQueryExecutionGraphQLServerTestCase extends AbstractEnabledDisabledFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -21,8 +23,8 @@ abstract class AbstractExposeGlobalFieldsInGraphQLSchemaFixtureQueryExecutionGra
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \GraphQLByPoP\GraphQLServer\Module::class => [
-                    \GraphQLByPoP\GraphQLServer\Environment::EXPOSE_GLOBAL_FIELDS_IN_GRAPHQL_SCHEMA => static::isEnabled(),
+                Module::class => [
+                    Environment::EXPOSE_GLOBAL_FIELDS_IN_GRAPHQL_SCHEMA => static::isEnabled(),
                 ],
             ]
         ];

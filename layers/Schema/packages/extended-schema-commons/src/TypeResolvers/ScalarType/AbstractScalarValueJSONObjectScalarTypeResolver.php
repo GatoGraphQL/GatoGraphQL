@@ -9,6 +9,9 @@ use PoP\Engine\TypeResolvers\ScalarType\AbstractJSONObjectScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function is_array;
+use function is_object;
+
 /**
  * GraphQL Custom Scalar representing a JSON Object on the client-side,
  * handled via an stdClass object on the server-side

@@ -32,6 +32,14 @@ use PoP\Root\StateManagers\AppStateManagerInterface;
 use SplObjectStorage;
 use WeakMap;
 
+use function usort;
+use function array_merge;
+use function sprintf;
+use function spl_object_id;
+use function array_filter;
+use function array_map;
+use function implode;
+
 abstract class AbstractRelationalFieldQueryDataComponentProcessor extends AbstractQueryDataComponentProcessor
 {
     protected const COMPONENT_ATTS_FIELD_IDS = 'fieldIDs';

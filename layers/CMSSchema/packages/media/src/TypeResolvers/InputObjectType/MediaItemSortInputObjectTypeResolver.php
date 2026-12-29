@@ -9,6 +9,8 @@ use PoPCMSSchema\Media\Constants\MediaItemOrderBy;
 use PoPCMSSchema\Media\TypeResolvers\EnumType\MediaItemOrderByEnumTypeResolver;
 use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\SortInputObjectTypeResolver;
 
+use function array_merge;
+
 class MediaItemSortInputObjectTypeResolver extends SortInputObjectTypeResolver
 {
     private ?MediaItemOrderByEnumTypeResolver $customPostSortByEnumTypeResolver = null;

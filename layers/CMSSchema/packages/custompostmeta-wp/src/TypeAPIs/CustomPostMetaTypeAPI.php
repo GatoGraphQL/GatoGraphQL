@@ -11,6 +11,11 @@ use WP_Post;
 use function current_user_can;
 use function get_post_meta;
 use function is_protected_meta;
+use function is_object;
+use function is_array;
+use function array_map;
+use function maybe_unserialize;
+use function array_keys;
 
 class CustomPostMetaTypeAPI extends AbstractCustomPostMetaTypeAPI
 {
@@ -56,7 +61,7 @@ class CustomPostMetaTypeAPI extends AbstractCustomPostMetaTypeAPI
 
         // This function does not differentiate between a stored empty value,
         // and a non-existing key! So if empty, treat it as non-existent and return null
-        $value = \get_post_meta($customPostID, $key, $single);
+        $value = get_post_meta($customPostID, $key, $single);
         if (($single && $value === '') || (!$single && $value === [])) {
             return null;
         }
@@ -95,7 +100,7 @@ class CustomPostMetaTypeAPI extends AbstractCustomPostMetaTypeAPI
              */
             function (array $items): array {
                 return array_map(
-                    \maybe_unserialize(...),
+                    maybe_unserialize(...),
                     $items
                 );
             },

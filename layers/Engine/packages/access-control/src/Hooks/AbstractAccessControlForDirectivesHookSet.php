@@ -11,6 +11,8 @@ use PoP\ComponentModel\TypeResolvers\HookHelpers;
 use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 use PoP\Root\Hooks\AbstractAfterAppBootHookSet;
 
+use function array_map;
+
 abstract class AbstractAccessControlForDirectivesHookSet extends AbstractAfterAppBootHookSet
 {
     private ?AccessControlManagerInterface $accessControlManager = null;

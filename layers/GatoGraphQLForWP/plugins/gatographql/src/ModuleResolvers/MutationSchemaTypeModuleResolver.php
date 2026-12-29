@@ -8,6 +8,9 @@ use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentParserInterface;
 use GatoGraphQL\GatoGraphQL\ModuleSettings\Properties;
 use GatoGraphQL\GatoGraphQL\Plugin;
 
+use function __;
+use function sprintf;
+
 class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
 {
     use ModuleResolverTrait {
@@ -385,36 +388,36 @@ class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
     public function getName(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_USER_STATE_MUTATIONS => \__('User State Mutations', 'gatographql'),
-            self::SCHEMA_USER_MUTATIONS => \__('User Mutations', 'gatographql'),
-            self::SCHEMA_META_MUTATIONS => \__('Meta Mutations', 'gatographql'),
-            self::SCHEMA_USER_META_MUTATIONS => \__('User Meta Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_MUTATIONS => \__('Custom Post Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_META_MUTATIONS => \__('Custom Post Meta Mutations', 'gatographql'),
-            self::SCHEMA_PAGE_MUTATIONS => \__('Page Mutations', 'gatographql'),
-            self::SCHEMA_POST_MUTATIONS => \__('Post Mutations', 'gatographql'),
-            self::SCHEMA_POST_META_MUTATIONS => \__('Post Meta Mutations', 'gatographql'),
-            self::SCHEMA_PAGE_META_MUTATIONS => \__('Page Meta Mutations', 'gatographql'),
-            self::SCHEMA_MEDIA_MUTATIONS => \__('Media Mutations', 'gatographql'),
-            self::SCHEMA_MENU_MUTATIONS => \__('Menu Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOSTMEDIA_MUTATIONS => \__('Custom Post Media Mutations', 'gatographql'),
-            self::SCHEMA_PAGEMEDIA_MUTATIONS => \__('Page Media Mutations', 'gatographql'),
-            self::SCHEMA_POSTMEDIA_MUTATIONS => \__('Post Media Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_USER_MUTATIONS => \__('Custom Post User Mutations', 'gatographql'),
-            self::SCHEMA_TAG_MUTATIONS => \__('Tag Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_TAG_MUTATIONS => \__('Custom Post Tag Mutations', 'gatographql'),
-            self::SCHEMA_POST_TAG_MUTATIONS => \__('Post Tag Mutations', 'gatographql'),
-            self::SCHEMA_CATEGORY_MUTATIONS => \__('Category Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_CATEGORY_MUTATIONS => \__('Custom Post Category Mutations', 'gatographql'),
-            self::SCHEMA_POST_CATEGORY_MUTATIONS => \__('Post Category Mutations', 'gatographql'),
-            self::SCHEMA_CATEGORY_META_MUTATIONS => \__('Category Meta Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_CATEGORY_META_MUTATIONS => \__('Custom Post Category Meta Mutations', 'gatographql'),
-            self::SCHEMA_POST_CATEGORY_META_MUTATIONS => \__('Post Category Meta Mutations', 'gatographql'),
-            self::SCHEMA_TAG_META_MUTATIONS => \__('Tag Meta Mutations', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_TAG_META_MUTATIONS => \__('Custom Post Tag Meta Mutations', 'gatographql'),
-            self::SCHEMA_POST_TAG_META_MUTATIONS => \__('Post Tag Meta Mutations', 'gatographql'),
-            self::SCHEMA_COMMENT_MUTATIONS => \__('Comment Mutations', 'gatographql'),
-            self::SCHEMA_COMMENT_META_MUTATIONS => \__('Comment Meta Mutations', 'gatographql'),
+            self::SCHEMA_USER_STATE_MUTATIONS => __('User State Mutations', 'gatographql'),
+            self::SCHEMA_USER_MUTATIONS => __('User Mutations', 'gatographql'),
+            self::SCHEMA_META_MUTATIONS => __('Meta Mutations', 'gatographql'),
+            self::SCHEMA_USER_META_MUTATIONS => __('User Meta Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_MUTATIONS => __('Custom Post Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_META_MUTATIONS => __('Custom Post Meta Mutations', 'gatographql'),
+            self::SCHEMA_PAGE_MUTATIONS => __('Page Mutations', 'gatographql'),
+            self::SCHEMA_POST_MUTATIONS => __('Post Mutations', 'gatographql'),
+            self::SCHEMA_POST_META_MUTATIONS => __('Post Meta Mutations', 'gatographql'),
+            self::SCHEMA_PAGE_META_MUTATIONS => __('Page Meta Mutations', 'gatographql'),
+            self::SCHEMA_MEDIA_MUTATIONS => __('Media Mutations', 'gatographql'),
+            self::SCHEMA_MENU_MUTATIONS => __('Menu Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOSTMEDIA_MUTATIONS => __('Custom Post Media Mutations', 'gatographql'),
+            self::SCHEMA_PAGEMEDIA_MUTATIONS => __('Page Media Mutations', 'gatographql'),
+            self::SCHEMA_POSTMEDIA_MUTATIONS => __('Post Media Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_USER_MUTATIONS => __('Custom Post User Mutations', 'gatographql'),
+            self::SCHEMA_TAG_MUTATIONS => __('Tag Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_TAG_MUTATIONS => __('Custom Post Tag Mutations', 'gatographql'),
+            self::SCHEMA_POST_TAG_MUTATIONS => __('Post Tag Mutations', 'gatographql'),
+            self::SCHEMA_CATEGORY_MUTATIONS => __('Category Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_CATEGORY_MUTATIONS => __('Custom Post Category Mutations', 'gatographql'),
+            self::SCHEMA_POST_CATEGORY_MUTATIONS => __('Post Category Mutations', 'gatographql'),
+            self::SCHEMA_CATEGORY_META_MUTATIONS => __('Category Meta Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_CATEGORY_META_MUTATIONS => __('Custom Post Category Meta Mutations', 'gatographql'),
+            self::SCHEMA_POST_CATEGORY_META_MUTATIONS => __('Post Category Meta Mutations', 'gatographql'),
+            self::SCHEMA_TAG_META_MUTATIONS => __('Tag Meta Mutations', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_TAG_META_MUTATIONS => __('Custom Post Tag Meta Mutations', 'gatographql'),
+            self::SCHEMA_POST_TAG_META_MUTATIONS => __('Post Tag Meta Mutations', 'gatographql'),
+            self::SCHEMA_COMMENT_MUTATIONS => __('Comment Mutations', 'gatographql'),
+            self::SCHEMA_COMMENT_META_MUTATIONS => __('Comment Meta Mutations', 'gatographql'),
             default => $module,
         };
     }
@@ -422,36 +425,36 @@ class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_USER_STATE_MUTATIONS => \__('Have the user log-in, and be able to perform mutations', 'gatographql'),
-            self::SCHEMA_USER_MUTATIONS => \__('Create, update and delete users', 'gatographql'),
-            self::SCHEMA_META_MUTATIONS => \__('Mutate meta', 'gatographql'),
-            self::SCHEMA_USER_META_MUTATIONS => \__('Mutate user meta', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_MUTATIONS => \__('Base functionality to mutate custom posts', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_META_MUTATIONS => \__('Mutate custom post meta', 'gatographql'),
-            self::SCHEMA_PAGE_MUTATIONS => \__('Execute mutations on pages', 'gatographql'),
-            self::SCHEMA_POST_MUTATIONS => \__('Execute mutations on posts', 'gatographql'),
-            self::SCHEMA_POST_META_MUTATIONS => \__('Mutate post meta', 'gatographql'),
-            self::SCHEMA_PAGE_META_MUTATIONS => \__('Mutate page meta', 'gatographql'),
-            self::SCHEMA_MEDIA_MUTATIONS => \__('Execute mutations concerning media items', 'gatographql'),
-            self::SCHEMA_MENU_MUTATIONS => \__('Execute mutations concerning menus', 'gatographql'),
-            self::SCHEMA_CUSTOMPOSTMEDIA_MUTATIONS => \__('Execute mutations concerning media items on custom posts', 'gatographql'),
-            self::SCHEMA_PAGEMEDIA_MUTATIONS => \__('Execute mutations concerning media items on pages', 'gatographql'),
-            self::SCHEMA_POSTMEDIA_MUTATIONS => \__('Execute mutations concerning media items on posts', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_USER_MUTATIONS => \__('Input user data when creating/updating custom posts', 'gatographql'),
-            self::SCHEMA_TAG_MUTATIONS => \__('Add tags', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_TAG_MUTATIONS => \__('Add tags to custom posts', 'gatographql'),
-            self::SCHEMA_POST_TAG_MUTATIONS => \__('Add tags to posts', 'gatographql'),
-            self::SCHEMA_CATEGORY_MUTATIONS => \__('Add categories', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_CATEGORY_MUTATIONS => \__('Add categories to custom posts', 'gatographql'),
-            self::SCHEMA_POST_CATEGORY_MUTATIONS => \__('Add categories to posts', 'gatographql'),
-            self::SCHEMA_CATEGORY_META_MUTATIONS => \__('Mutate category meta', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_CATEGORY_META_MUTATIONS => \__('Mutate category meta on custom posts', 'gatographql'),
-            self::SCHEMA_POST_CATEGORY_META_MUTATIONS => \__('Mutate category meta on posts', 'gatographql'),
-            self::SCHEMA_TAG_META_MUTATIONS => \__('Add tag meta', 'gatographql'),
-            self::SCHEMA_CUSTOMPOST_TAG_META_MUTATIONS => \__('Add tag meta on custom posts', 'gatographql'),
-            self::SCHEMA_POST_TAG_META_MUTATIONS => \__('Add tag meta on posts', 'gatographql'),
-            self::SCHEMA_COMMENT_MUTATIONS => \__('Create comments', 'gatographql'),
-            self::SCHEMA_COMMENT_META_MUTATIONS => \__('Mutate comment meta', 'gatographql'),
+            self::SCHEMA_USER_STATE_MUTATIONS => __('Have the user log-in, and be able to perform mutations', 'gatographql'),
+            self::SCHEMA_USER_MUTATIONS => __('Create, update and delete users', 'gatographql'),
+            self::SCHEMA_META_MUTATIONS => __('Mutate meta', 'gatographql'),
+            self::SCHEMA_USER_META_MUTATIONS => __('Mutate user meta', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_MUTATIONS => __('Base functionality to mutate custom posts', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_META_MUTATIONS => __('Mutate custom post meta', 'gatographql'),
+            self::SCHEMA_PAGE_MUTATIONS => __('Execute mutations on pages', 'gatographql'),
+            self::SCHEMA_POST_MUTATIONS => __('Execute mutations on posts', 'gatographql'),
+            self::SCHEMA_POST_META_MUTATIONS => __('Mutate post meta', 'gatographql'),
+            self::SCHEMA_PAGE_META_MUTATIONS => __('Mutate page meta', 'gatographql'),
+            self::SCHEMA_MEDIA_MUTATIONS => __('Execute mutations concerning media items', 'gatographql'),
+            self::SCHEMA_MENU_MUTATIONS => __('Execute mutations concerning menus', 'gatographql'),
+            self::SCHEMA_CUSTOMPOSTMEDIA_MUTATIONS => __('Execute mutations concerning media items on custom posts', 'gatographql'),
+            self::SCHEMA_PAGEMEDIA_MUTATIONS => __('Execute mutations concerning media items on pages', 'gatographql'),
+            self::SCHEMA_POSTMEDIA_MUTATIONS => __('Execute mutations concerning media items on posts', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_USER_MUTATIONS => __('Input user data when creating/updating custom posts', 'gatographql'),
+            self::SCHEMA_TAG_MUTATIONS => __('Add tags', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_TAG_MUTATIONS => __('Add tags to custom posts', 'gatographql'),
+            self::SCHEMA_POST_TAG_MUTATIONS => __('Add tags to posts', 'gatographql'),
+            self::SCHEMA_CATEGORY_MUTATIONS => __('Add categories', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_CATEGORY_MUTATIONS => __('Add categories to custom posts', 'gatographql'),
+            self::SCHEMA_POST_CATEGORY_MUTATIONS => __('Add categories to posts', 'gatographql'),
+            self::SCHEMA_CATEGORY_META_MUTATIONS => __('Mutate category meta', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_CATEGORY_META_MUTATIONS => __('Mutate category meta on custom posts', 'gatographql'),
+            self::SCHEMA_POST_CATEGORY_META_MUTATIONS => __('Mutate category meta on posts', 'gatographql'),
+            self::SCHEMA_TAG_META_MUTATIONS => __('Add tag meta', 'gatographql'),
+            self::SCHEMA_CUSTOMPOST_TAG_META_MUTATIONS => __('Add tag meta on custom posts', 'gatographql'),
+            self::SCHEMA_POST_TAG_META_MUTATIONS => __('Add tag meta on posts', 'gatographql'),
+            self::SCHEMA_COMMENT_MUTATIONS => __('Create comments', 'gatographql'),
+            self::SCHEMA_COMMENT_META_MUTATIONS => __('Mutate comment meta', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -519,8 +522,8 @@ class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
     public function getSettings(string $module): array
     {
         $moduleSettings = parent::getSettings($module);
-        $sensitiveDataTitlePlaceholder = \__('Treat the %s as “sensitive” data', 'gatographql');
-        $sensitiveDataDescPlaceholder = \__('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
+        $sensitiveDataTitlePlaceholder = __('Treat the %s as “sensitive” data', 'gatographql');
+        $sensitiveDataDescPlaceholder = __('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
         if ($module === self::SCHEMA_CUSTOMPOST_USER_MUTATIONS) {
             $option = self::OPTION_TREAT_AUTHOR_INPUT_IN_CUSTOMPOST_MUTATION_AS_SENSITIVE_DATA;
             $moduleSettings[] = [
@@ -531,13 +534,13 @@ class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('<code>authorID</code> input', 'gatographql'),
+                    __('<code>authorID</code> input', 'gatographql'),
                 ),
                 Properties::DESCRIPTION => sprintf(
                     $sensitiveDataDescPlaceholder,
-                    \__('<code>authorID</code> input, to create and update custom posts', 'gatographql'),
+                    __('<code>authorID</code> input, to create and update custom posts', 'gatographql'),
                 ),
-                Properties::HELP => \__('To show it, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql'),
+                Properties::HELP => __('To show it, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_BOOL,
             ];
         } elseif ($module === self::SCHEMA_MEDIA_MUTATIONS) {
@@ -548,9 +551,9 @@ class MutationSchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Reject unsafe URLs', 'gatographql'),
-                Properties::DESCRIPTION => \__('Refuse to create media items from unsafe URLs.', 'gatographql'),
-                Properties::HELP => \__('Such as <code>https://testing-site.local</code>.', 'gatographql'),
+                Properties::TITLE => __('Reject unsafe URLs', 'gatographql'),
+                Properties::DESCRIPTION => __('Refuse to create media items from unsafe URLs.', 'gatographql'),
+                Properties::HELP => __('Such as <code>https://testing-site.local</code>.', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_BOOL,
                 Properties::SEARCH_KEYWORDS => [
                     'SSRF',

@@ -11,6 +11,8 @@ use PoPAPI\APIEndpointsForWP\EndpointHandlers\AbstractEndpointHandler;
 use PoPAPI\GraphQLAPI\Module as GraphQLAPIModule;
 use PoPAPI\GraphQLAPI\DataStructureFormatters\GraphQLDataStructureFormatter;
 
+use function class_exists;
+
 class GraphQLEndpointHandler extends AbstractEndpointHandler
 {
     private ?GraphQLDataStructureFormatter $graphQLDataStructureFormatter = null;

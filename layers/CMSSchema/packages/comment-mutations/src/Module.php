@@ -8,6 +8,9 @@ use PoP\Root\Module\ModuleInterface;
 use PoP\Root\Module\AbstractModule;
 use PoPCMSSchema\Users\Module as UsersModule;
 
+use function dirname;
+use function in_array;
+
 class Module extends AbstractModule
 {
     protected function requiresSatisfyingModule(): bool

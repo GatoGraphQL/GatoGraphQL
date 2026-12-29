@@ -16,7 +16,7 @@ final class MonorepoMetadata
      *
      * @gatographql-readonly-code
      */
-    final public const VERSION = '21.2.0-dev';
+    final public const VERSION = '22.0.0-dev';
     /**
      * This const will reflect the latest published tag in GitHub.
      *

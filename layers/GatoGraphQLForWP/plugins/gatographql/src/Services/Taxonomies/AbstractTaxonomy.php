@@ -12,6 +12,15 @@ use GatoGraphQL\GatoGraphQL\Services\Menus\MenuInterface;
 use GatoGraphQL\GatoGraphQL\Services\Menus\PluginMenu;
 use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 
+use function add_action;
+use function sprintf;
+use function __;
+use function array_merge;
+use function register_taxonomy;
+use function array_map;
+use function strtolower;
+use function str_replace;
+
 abstract class AbstractTaxonomy extends AbstractAutomaticallyInstantiatedService implements TaxonomyInterface
 {
     private ?PluginMenu $pluginMenu = null;
@@ -48,7 +57,7 @@ abstract class AbstractTaxonomy extends AbstractAutomaticallyInstantiatedService
             return;
         }
 
-        \add_action(
+        add_action(
             'init',
             $this->initTaxonomy(...),
         );
@@ -69,18 +78,18 @@ abstract class AbstractTaxonomy extends AbstractAutomaticallyInstantiatedService
             'name'                           => $names_uc,
             'singular_name'                  => $name_uc,
             'menu_name'                      => $names_uc,
-            'search_items'                   => \sprintf(\__('Search %s', 'gatographql'), $names_uc),
+            'search_items'                   => sprintf(__('Search %s', 'gatographql'), $names_uc),
             'all_items'                      => $names_uc,//\sprintf(\__('All %s', 'gatographql'), $names_uc),
-            'edit_item'                      => \sprintf(\__('Edit %s', 'gatographql'), $name_uc),
-            'update_item'                    => \sprintf(\__('Update %s', 'gatographql'), $name_uc),
-            'add_new_item'                   => \sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'new_item_name'                  => \sprintf(\__('Add New %s', 'gatographql'), $name_uc),
-            'view_item'                      => \sprintf(\__('View %s', 'gatographql'), $name_uc),
-            'popular_items'                  => \sprintf(\__('Popular %s', 'gatographql'), $names_lc),
-            'separate_items_with_commas'     => \sprintf(\__('Separate %s with commas', 'gatographql'), $names_lc),
-            'add_or_remove_items'            => \sprintf(\__('Add or remove %s', 'gatographql'), $name_lc),
-            'choose_from_most_used'          => \sprintf(\__('Choose from the most used %s', 'gatographql'), $names_lc),
-            'not_found'                      => \sprintf(\__('No %s found', 'gatographql'), $names_lc),
+            'edit_item'                      => sprintf(__('Edit %s', 'gatographql'), $name_uc),
+            'update_item'                    => sprintf(__('Update %s', 'gatographql'), $name_uc),
+            'add_new_item'                   => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'new_item_name'                  => sprintf(__('Add New %s', 'gatographql'), $name_uc),
+            'view_item'                      => sprintf(__('View %s', 'gatographql'), $name_uc),
+            'popular_items'                  => sprintf(__('Popular %s', 'gatographql'), $names_lc),
+            'separate_items_with_commas'     => sprintf(__('Separate %s with commas', 'gatographql'), $names_lc),
+            'add_or_remove_items'            => sprintf(__('Add or remove %s', 'gatographql'), $name_lc),
+            'choose_from_most_used'          => sprintf(__('Choose from the most used %s', 'gatographql'), $names_lc),
+            'not_found'                      => sprintf(__('No %s found', 'gatographql'), $names_lc),
         );
     }
 
@@ -127,7 +136,7 @@ abstract class AbstractTaxonomy extends AbstractAutomaticallyInstantiatedService
          *
          * @see https://codex.wordpress.org/Function_Reference/register_taxonomy#Parameters
          */
-        \register_taxonomy(
+        register_taxonomy(
             $this->getTaxonomy(),
             array_map(
                 fn (CustomPostTypeInterface $customPostTypeService) => $customPostTypeService->getCustomPostType(),

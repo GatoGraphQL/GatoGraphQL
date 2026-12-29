@@ -13,6 +13,13 @@ use GatoGraphQL\GatoGraphQL\Registries\ModuleRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\AbstractDocsMenuPage;
 use PoP\ComponentModel\Misc\GeneralUtils;
 
+use function array_map;
+use function in_array;
+use function sprintf;
+use function __;
+use function array_merge;
+use function str_replace;
+
 abstract class AbstractVerticalTabDocsMenuPage extends AbstractDocsMenuPage
 {
     use PluginMarkdownContentRetrieverTrait;
@@ -82,7 +89,7 @@ abstract class AbstractVerticalTabDocsMenuPage extends AbstractDocsMenuPage
             // Enumerate the entries
             $entryTitle = $this->enumerateEntries()
                 ? sprintf(
-                    \__('%s. %s', 'gatographql'),
+                    __('%s. %s', 'gatographql'),
                     $i + 1,
                     $entryTitle
                 )
@@ -137,7 +144,7 @@ abstract class AbstractVerticalTabDocsMenuPage extends AbstractDocsMenuPage
             ) ?? sprintf(
                 '<p>%s</p>',
                 sprintf(
-                    \__('Oops, there was a problem loading entry "%s"', 'gatographql'),
+                    __('Oops, there was a problem loading entry "%s"', 'gatographql'),
                     $entryTitle
                 )
             );
@@ -205,7 +212,7 @@ abstract class AbstractVerticalTabDocsMenuPage extends AbstractDocsMenuPage
     protected function getPageTitle(): string
     {
         return sprintf(
-            \__('%s — %s', 'gatographql'),
+            __('%s — %s', 'gatographql'),
             PluginApp::getMainPlugin()->getPluginName(),
             $this->getMenuPageTitle()
         );

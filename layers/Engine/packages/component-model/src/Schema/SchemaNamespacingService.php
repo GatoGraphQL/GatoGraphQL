@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\Schema;
 
 use PoP\Root\Helpers\ClassHelpers;
 
+use function str_replace;
+
 class SchemaNamespacingService implements SchemaNamespacingServiceInterface
 {
     /**

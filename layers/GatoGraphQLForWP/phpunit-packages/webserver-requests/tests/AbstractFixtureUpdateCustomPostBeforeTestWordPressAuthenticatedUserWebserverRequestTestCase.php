@@ -8,6 +8,8 @@ use GraphQLByPoP\GraphQLServer\Unit\FixtureQueryExecutionGraphQLServerTestCaseTr
 use GraphQLByPoP\GraphQLServer\Unit\FixtureTestCaseTrait;
 
 use function file_get_contents;
+use function file_exists;
+use function str_ends_with;
 
 abstract class AbstractFixtureUpdateCustomPostBeforeTestWordPressAuthenticatedUserWebserverRequestTestCase extends AbstractUpdateCustomPostBeforeTestWordPressAuthenticatedUserWebserverRequestTestCase
 {
@@ -64,11 +66,11 @@ abstract class AbstractFixtureUpdateCustomPostBeforeTestWordPressAuthenticatedUs
             $fileName = $graphQLQueryFileInfo->getFilenameWithoutExtension();
             $filePath = $graphQLQueryFileInfo->getPath();
             $updateEnabledGraphQLResponseFile = static::getGraphQLResponseFile($filePath, $fileName . ':enabled');
-            if (!\file_exists($updateEnabledGraphQLResponseFile)) {
+            if (!file_exists($updateEnabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($updateEnabledGraphQLResponseFile);
             }
             $updateDisabledGraphQLResponseFile = static::getGraphQLResponseFile($filePath, $fileName . ':disabled');
-            if (!\file_exists($updateDisabledGraphQLResponseFile)) {
+            if (!file_exists($updateDisabledGraphQLResponseFile)) {
                 static::throwFileNotExistsException($updateDisabledGraphQLResponseFile);
             }
 

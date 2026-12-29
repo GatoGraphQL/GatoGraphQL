@@ -9,6 +9,8 @@ use PoP\Root\Routing\AbstractRoutingManager;
 use PoP\Root\Routing\RequestNature;
 use WP_Query;
 
+use function array_filter;
+
 class WPQueryRoutingManager extends AbstractRoutingManager implements WPQueryRoutingManagerInterface
 {
     use RoutingManagerTrait;

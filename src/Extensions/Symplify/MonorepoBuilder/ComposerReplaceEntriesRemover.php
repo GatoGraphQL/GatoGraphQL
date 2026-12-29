@@ -8,6 +8,10 @@ use Symplify\ComposerJsonManipulator\FileSystem\JsonFileManager;
 use Symplify\ComposerJsonManipulator\ValueObject\ComposerJsonSection;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function array_values;
+use function array_filter;
+use function in_array;
+
 final class ComposerReplaceEntriesRemover
 {
     public function __construct(private JsonFileManager $jsonFileManager)

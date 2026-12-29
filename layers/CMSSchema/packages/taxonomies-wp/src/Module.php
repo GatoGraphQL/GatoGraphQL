@@ -7,6 +7,8 @@ namespace PoPCMSSchema\TaxonomiesWP;
 use PoP\Root\Module\ModuleInterface;
 use PoP\Root\Module\AbstractModule;
 
+use function dirname;
+
 class Module extends AbstractModule
 {
     /**

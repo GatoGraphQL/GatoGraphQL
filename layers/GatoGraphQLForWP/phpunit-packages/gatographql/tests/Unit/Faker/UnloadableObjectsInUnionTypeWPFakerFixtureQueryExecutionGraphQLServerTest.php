@@ -6,6 +6,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPWPSchema\Posts\Module;
 
 class UnloadableObjectsInUnionTypeWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +26,7 @@ class UnloadableObjectsInUnionTypeWPFakerFixtureQueryExecutionGraphQLServerTest 
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPWPSchema\Posts\Module::class,
+                Module::class,
                 \PoPCMSSchema\CustomPostMutationsWP\Module::class,
             ]
         ];

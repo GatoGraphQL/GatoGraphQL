@@ -8,6 +8,17 @@ use GatoGraphQL\GatoGraphQL\Constants\RequestParams;
 use GatoGraphQL\GatoGraphQL\ContentProcessors\ContentParserOptions;
 use PoP\Root\App;
 
+use function count;
+use function explode;
+use function str_starts_with;
+use function substr;
+use function sprintf;
+use function __;
+use function add_filter;
+use function sanitize_file_name;
+use function remove_filter;
+use function array_diff;
+
 /**
  * Open a document provided via ?doc=...
  */
@@ -49,17 +60,17 @@ trait DocMenuPageTrait
         if ($count > $relativePathDirLevels) {
             return sprintf(
                 '<p>%s</p>',
-                \__('Path is not reachable', 'gatographql')
+                __('Path is not reachable', 'gatographql')
             );
         }
 
         // Enable "/" in the filename
-        \add_filter(
+        add_filter(
             'sanitize_file_name_chars',
             $this->enableSpecialCharsForSanitization(...)
         );
-        $doc = \sanitize_file_name($filename);
-        \remove_filter(
+        $doc = sanitize_file_name($filename);
+        remove_filter(
             'sanitize_file_name_chars',
             $this->enableSpecialCharsForSanitization(...)
         );
@@ -70,7 +81,7 @@ trait DocMenuPageTrait
         ) ?? sprintf(
             '<p>%s</p>',
             sprintf(
-                \__('Page \'%s\' does not exist', 'gatographql'),
+                __('Page \'%s\' does not exist', 'gatographql'),
                 $doc
             )
         );

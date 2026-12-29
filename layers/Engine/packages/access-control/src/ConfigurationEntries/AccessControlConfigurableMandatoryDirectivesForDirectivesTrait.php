@@ -9,6 +9,8 @@ use PoP\AccessControl\Module;
 use PoP\AccessControl\ModuleConfiguration;
 use PoP\MandatoryDirectivesByConfiguration\ConfigurationEntries\ConfigurableMandatoryDirectivesForDirectivesTrait;
 
+use function array_filter;
+
 trait AccessControlConfigurableMandatoryDirectivesForDirectivesTrait
 {
     use ConfigurableMandatoryDirectivesForDirectivesTrait {

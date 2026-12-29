@@ -13,6 +13,8 @@ use PoP\ComponentModel\TypeResolvers\InputTypeResolverInterface;
 use PoP\ComponentModel\TypeResolvers\ScalarType\IDScalarTypeResolver;
 use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 
+use function array_merge;
+
 abstract class AbstractCreateOrUpdateMenuInputObjectTypeResolver extends AbstractInputObjectTypeResolver implements CreateMenuInputObjectTypeResolverInterface
 {
     private ?IDScalarTypeResolver $idScalarTypeResolver = null;

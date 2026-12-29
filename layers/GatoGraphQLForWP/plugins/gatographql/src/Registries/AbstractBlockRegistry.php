@@ -7,6 +7,9 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 use GatoGraphQL\GatoGraphQL\Services\Blocks\BlockInterface;
 use PoP\Root\Services\ActivableServiceInterface;
 
+use function array_values;
+use function array_filter;
+
 abstract class AbstractBlockRegistry implements BlockRegistryInterface
 {
     /**

@@ -12,6 +12,9 @@ use PoPCMSSchema\SchemaCommons\TypeResolvers\InputObjectType\DateQueryInputObjec
 use PoPWPSchema\SchemaCommons\TypeResolvers\EnumType\RelationEnumTypeResolver;
 use stdClass;
 
+use function array_merge;
+use function is_array;
+
 class DateQueryInputObjectTypeResolver extends UpstreamDateQueryInputObjectTypeResolver
 {
     private ?BooleanScalarTypeResolver $booleanScalarTypeResolver = null;

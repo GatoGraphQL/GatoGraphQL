@@ -13,6 +13,8 @@ use Symplify\MonorepoBuilder\Validator\SourcesPresenceValidator;
 use Symplify\PackageBuilder\Console\Command\AbstractSymplifyCommand;
 use Symplify\PackageBuilder\Console\Command\CommandNaming;
 
+use function explode;
+
 final class RemoveComposerReplaceEntriesCommand extends AbstractSymplifyCommand
 {
     /**

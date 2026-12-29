@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\Services\MenuPages;
 
 use GatoGraphQL\GatoGraphQL\Assets\EnqueuePluginAssetsTrait;
 
+use function in_array;
+
 /**
  * Menu page that uses tabpanels to organize its content
  */

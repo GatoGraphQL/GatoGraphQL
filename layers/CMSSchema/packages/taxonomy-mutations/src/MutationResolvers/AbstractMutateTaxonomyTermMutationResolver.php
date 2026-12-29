@@ -17,6 +17,8 @@ use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use PoP\Root\App;
 use stdClass;
 
+use function property_exists;
+
 abstract class AbstractMutateTaxonomyTermMutationResolver extends AbstractMutationResolver implements TaxonomyTermMutationResolverInterface
 {
     use MutateTaxonomyTermMutationResolverTrait;

@@ -9,6 +9,11 @@ use Symplify\MonorepoBuilder\Utils\VersionUtils as UpstreamVersionUtils;
 use Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 
+use function substr;
+use function strlen;
+use function str_replace;
+use function is_string;
+
 /**
  * @see \Symplify\MonorepoBuilder\Utils
  */

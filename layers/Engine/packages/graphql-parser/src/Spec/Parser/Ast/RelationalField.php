@@ -11,6 +11,10 @@ use PoP\GraphQLParser\Spec\Parser\Ast\FragmentBondInterface;
 use PoP\GraphQLParser\Spec\Parser\Location;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
+use function sprintf;
+use function implode;
+use function array_filter;
+
 class RelationalField extends AbstractField implements WithFieldsOrFragmentBondsInterface
 {
     use WithFieldsOrFragmentBondsTrait;

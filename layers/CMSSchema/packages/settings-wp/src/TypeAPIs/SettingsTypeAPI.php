@@ -7,6 +7,7 @@ namespace PoPCMSSchema\SettingsWP\TypeAPIs;
 use PoPCMSSchema\Settings\TypeAPIs\AbstractSettingsTypeAPI;
 
 use function current_user_can;
+use function get_option;
 
 class SettingsTypeAPI extends AbstractSettingsTypeAPI
 {
@@ -21,7 +22,7 @@ class SettingsTypeAPI extends AbstractSettingsTypeAPI
      */
     protected function doGetOption(string $name): mixed
     {
-        return \get_option($name, null);
+        return get_option($name, null);
     }
 
     /**

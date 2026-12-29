@@ -6,6 +6,10 @@ namespace PoP\PoP\Extensions\Symplify\MonorepoBuilder\Utils;
 
 use PoP\PoP\Monorepo\MonorepoMetadata;
 
+use function str_ends_with;
+use function substr;
+use function strlen;
+
 /**
  * MonorepoMetadata::VERSION can have "-dev" (in the source code
  * for development) or not (in the converted code for production).

@@ -20,6 +20,8 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use WP_User;
 
+use function get_user_locale;
+
 class UserObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolver
 {
     private ?DateFormatterInterface $dateFormatter = null;
@@ -138,7 +140,7 @@ class UserObjectTypeFieldResolver extends AbstractQueryableObjectTypeFieldResolv
             case 'nickname':
                 return $user->nickname;
             case 'locale':
-                return \get_user_locale($user);
+                return get_user_locale($user);
             case 'registeredDate':
                 return new DateTime($user->user_registered);
             case 'registeredDateStr':

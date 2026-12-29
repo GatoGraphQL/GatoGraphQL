@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\GraphQLEngine\Model;
 
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 
+use function in_array;
+
 /**
  * This class represents a Field, and all the fragment models that must be
  * satisfied in order to resolve the field.

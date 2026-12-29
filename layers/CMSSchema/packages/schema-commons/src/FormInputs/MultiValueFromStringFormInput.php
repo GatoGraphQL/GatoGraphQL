@@ -7,6 +7,10 @@ namespace PoPCMSSchema\SchemaCommons\FormInputs;
 use PoP\ComponentModel\FormInputs\FormInput;
 use PoP\ComponentModel\Tokens\Param;
 
+use function array_map;
+use function trim;
+use function explode;
+
 class MultiValueFromStringFormInput extends FormInput
 {
     private string $separator;

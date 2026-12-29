@@ -4,20 +4,23 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\GatoGraphQL\Services\SchemaConfigurationExecuters;
 
+use PoPCMSSchema\MediaMutations\Module;
+use PoPCMSSchema\MediaMutations\Environment;
+
 class SchemaMediaMutationsBlockSchemaConfigurationExecuter extends AbstractSchemaMutationsBlockSchemaConfigurationExecuter
 {
     public function getHookModuleClass(): string
     {
-        return \PoPCMSSchema\MediaMutations\Module::class;
+        return Module::class;
     }
 
     public function getHookUsePayloadableEnvironmentClass(): string
     {
-        return \PoPCMSSchema\MediaMutations\Environment::USE_PAYLOADABLE_MEDIA_MUTATIONS;
+        return Environment::USE_PAYLOADABLE_MEDIA_MUTATIONS;
     }
 
     public function getHookAddFieldsToQueryPayloadableEnvironmentClass(): string
     {
-        return \PoPCMSSchema\MediaMutations\Environment::ADD_FIELDS_TO_QUERY_PAYLOADABLE_MEDIA_MUTATIONS;
+        return Environment::ADD_FIELDS_TO_QUERY_PAYLOADABLE_MEDIA_MUTATIONS;
     }
 }

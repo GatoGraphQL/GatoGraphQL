@@ -8,6 +8,10 @@ use GatoGraphQL\GatoGraphQL\Services\Helpers\EditorHelpers;
 use GatoGraphQL\GatoGraphQL\Services\Helpers\LocaleHelper;
 use GatoGraphQL\GatoGraphQL\Services\Scripts\AbstractScript;
 
+use function array_merge;
+use function is_admin;
+use function in_array;
+
 /**
  * Base class for a Gutenberg script.
  * The JS/CSS assets for each block is contained in folder {pluginDir}/editor-scripts/{scriptName}, and follows
@@ -108,7 +112,7 @@ abstract class AbstractEditorScript extends AbstractScript
         /**
          * Maybe only load the script when creating/editing for some CPT only
          */
-        if (\is_admin()) {
+        if (is_admin()) {
             if ($customPostTypes = $this->getAllowedPostTypes()) {
                 if (!in_array($this->getEditorHelpers()->getEditingCustomPostType(), $customPostTypes)) {
                     return;

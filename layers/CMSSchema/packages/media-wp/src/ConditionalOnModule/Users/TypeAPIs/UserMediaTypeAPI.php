@@ -8,6 +8,7 @@ use PoPCMSSchema\Media\ConditionalOnModule\Users\TypeAPIs\UserMediaTypeAPIInterf
 use WP_Post;
 
 use function get_post;
+use function is_object;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

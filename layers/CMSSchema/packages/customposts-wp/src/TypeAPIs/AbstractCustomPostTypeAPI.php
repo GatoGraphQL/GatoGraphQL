@@ -25,6 +25,15 @@ use function get_posts;
 use function get_sample_permalink;
 use function get_the_excerpt;
 use function get_the_title;
+use function is_array;
+use function count;
+use function implode;
+use function array_values;
+use function array_unique;
+use function str_replace;
+use function is_object;
+use function apply_filters;
+use function trim;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS
@@ -509,7 +518,7 @@ abstract class AbstractCustomPostTypeAPI extends UpstreamAbstractCustomPostTypeA
         if ($rawContent === null) {
             return null;
         }
-        return \apply_filters('the_content', $rawContent);
+        return apply_filters('the_content', $rawContent);
     }
 
     public function getRawContent(string|int|object $customPostObjectOrID): ?string

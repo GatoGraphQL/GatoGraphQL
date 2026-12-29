@@ -8,6 +8,13 @@ use GraphQLByPoP\GraphQLServer\Unit\FixtureQueryExecutionGraphQLServerTestCaseTr
 
 use function file_exists;
 use function file_get_contents;
+use function substr;
+use function strlen;
+use function strpos;
+use function sprintf;
+use function is_numeric;
+
+use const DIRECTORY_SEPARATOR;
 
 trait FixtureEndpointWebserverRequestTestCaseTrait
 {
@@ -66,7 +73,7 @@ trait FixtureEndpointWebserverRequestTestCaseTrait
              * append it to the named dataset
              */
             $graphQLFilesSubfolder = substr($filePath, strlen($fixtureFolder) + 1);
-            $dataName = ($graphQLFilesSubfolder !== '' ? $graphQLFilesSubfolder . \DIRECTORY_SEPARATOR : '') . $fileName;
+            $dataName = ($graphQLFilesSubfolder !== '' ? $graphQLFilesSubfolder . DIRECTORY_SEPARATOR : '') . $fileName;
             $mainFixtureOperationName = static::getMainFixtureOperationName($dataName);
             $providerItems[$dataName] = [
                 'application/json',
@@ -85,7 +92,7 @@ trait FixtureEndpointWebserverRequestTestCaseTrait
              * produce a different response (eg: by not executing `setUp` and `tearDown`)
              */
             $graphQLResponseForOperationFileNameFileInfos = static::findFilesInDirectory(
-                $responseFixtureFolder . ($graphQLFilesSubfolder !== '' ? \DIRECTORY_SEPARATOR . $graphQLFilesSubfolder : ''),
+                $responseFixtureFolder . ($graphQLFilesSubfolder !== '' ? DIRECTORY_SEPARATOR . $graphQLFilesSubfolder : ''),
                 [$fileName . ':*.json'],
                 ['*.disabled.json', '*.var.json'],
             );
@@ -93,7 +100,7 @@ trait FixtureEndpointWebserverRequestTestCaseTrait
                 $operationFileName = $graphQLResponseForOperationFileInfo->getFilenameWithoutExtension();
                 $operationName = substr($operationFileName, strpos($operationFileName, ':') + 1);
                 $graphQLVariablesForOperationFile = static::getGraphQLVariablesFile($filePath, $fileName . ':' . $operationName);
-                if (\file_exists($graphQLVariablesForOperationFile)) {
+                if (file_exists($graphQLVariablesForOperationFile)) {
                     $graphQLVariablesForOperation = static::getGraphQLVariables($graphQLVariablesForOperationFile);
                 } else {
                     $graphQLVariablesForOperation = $variables;

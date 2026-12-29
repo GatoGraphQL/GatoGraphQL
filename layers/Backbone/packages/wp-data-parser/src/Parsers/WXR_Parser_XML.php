@@ -6,6 +6,24 @@ namespace PoPBackbone\WPDataParser\Parsers;
 
 use PoPBackbone\WPDataParser\Exception\ParserException;
 
+use function xml_parser_create;
+use function xml_parser_set_option;
+use function xml_set_object;
+use function xml_set_character_data_handler;
+use function xml_set_element_handler;
+use function xml_parse;
+use function file_get_contents;
+use function xml_get_current_line_number;
+use function xml_get_current_column_number;
+use function xml_get_error_code;
+use function xml_error_string;
+use function sprintf;
+use function xml_parser_free;
+use function in_array;
+use function substr;
+use function trim;
+use function array_push;
+
 /**
  * WXR Parser that makes use of the XML Parser PHP extension.
  *

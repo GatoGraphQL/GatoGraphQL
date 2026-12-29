@@ -6,6 +6,9 @@ namespace PoPCMSSchema\SchemaCommons\Overrides\TypeResolvers;
 
 use PoP\Root\Exception\ShouldNotHappenException;
 
+use function get_parent_class;
+use function get_called_class;
+
 trait OverridingTypeResolverTrait
 {
     protected function getClassToNamespace(): string

@@ -10,6 +10,10 @@ use PoP\AccessControl\ModuleConfiguration;
 use PoP\ComponentModel\DirectiveResolvers\FieldDirectiveResolverInterface;
 use PoP\ComponentModel\TypeResolvers\RelationalTypeResolverInterface;
 
+use function get_class;
+use function get_parent_class;
+use function in_array;
+
 trait AccessControlConfigurableMandatoryDirectivesForDirectivesHookSetTrait
 {
     public function maybeFilterDirectiveName(bool $include, RelationalTypeResolverInterface $relationalTypeResolver, FieldDirectiveResolverInterface $directiveResolver, string $directiveName): bool

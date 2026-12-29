@@ -33,6 +33,10 @@ use PoPWPSchema\Blocks\TypeResolvers\ObjectType\GeneralBlockObjectTypeResolver;
 use PoPWPSchema\Blocks\TypeResolvers\UnionType\BlockUnionTypeResolver;
 
 use function is_multisite;
+use function __;
+use function sprintf;
+use function in_array;
+use function implode;
 
 class SchemaTypeModuleResolver extends AbstractModuleResolver
 {
@@ -368,24 +372,24 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
     public function getName(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_POSTS => \__('Posts', 'gatographql'),
-            self::SCHEMA_BLOCKS => \__('Blocks', 'gatographql'),
-            self::SCHEMA_COMMENTS => \__('Comments', 'gatographql'),
-            self::SCHEMA_USERS => \__('Users', 'gatographql'),
-            self::SCHEMA_USER_ROLES => \__('User Roles', 'gatographql'),
-            self::SCHEMA_USER_AVATARS => \__('User Avatars', 'gatographql'),
-            self::SCHEMA_PAGES => \__('Pages', 'gatographql'),
-            self::SCHEMA_MEDIA => \__('Media', 'gatographql'),
-            self::SCHEMA_SITE => \__('Site', 'gatographql'),
-            self::SCHEMA_MULTISITE => \__('Multisite', 'gatographql'),
-            self::SCHEMA_PAGEBUILDER => \__('Page Builder', 'gatographql'),
-            self::SCHEMA_TAGS => \__('Tags', 'gatographql'),
-            self::SCHEMA_POST_TAGS => \__('Post Tags', 'gatographql'),
-            self::SCHEMA_CATEGORIES => \__('Categories', 'gatographql'),
-            self::SCHEMA_POST_CATEGORIES => \__('Post Categories', 'gatographql'),
-            self::SCHEMA_MENUS => \__('Menus', 'gatographql'),
-            self::SCHEMA_SETTINGS => \__('Settings', 'gatographql'),
-            self::SCHEMA_CUSTOMPOSTS => \__('Custom Posts', 'gatographql'),
+            self::SCHEMA_POSTS => __('Posts', 'gatographql'),
+            self::SCHEMA_BLOCKS => __('Blocks', 'gatographql'),
+            self::SCHEMA_COMMENTS => __('Comments', 'gatographql'),
+            self::SCHEMA_USERS => __('Users', 'gatographql'),
+            self::SCHEMA_USER_ROLES => __('User Roles', 'gatographql'),
+            self::SCHEMA_USER_AVATARS => __('User Avatars', 'gatographql'),
+            self::SCHEMA_PAGES => __('Pages', 'gatographql'),
+            self::SCHEMA_MEDIA => __('Media', 'gatographql'),
+            self::SCHEMA_SITE => __('Site', 'gatographql'),
+            self::SCHEMA_MULTISITE => __('Multisite', 'gatographql'),
+            self::SCHEMA_PAGEBUILDER => __('Page Builder', 'gatographql'),
+            self::SCHEMA_TAGS => __('Tags', 'gatographql'),
+            self::SCHEMA_POST_TAGS => __('Post Tags', 'gatographql'),
+            self::SCHEMA_CATEGORIES => __('Categories', 'gatographql'),
+            self::SCHEMA_POST_CATEGORIES => __('Post Categories', 'gatographql'),
+            self::SCHEMA_MENUS => __('Menus', 'gatographql'),
+            self::SCHEMA_SETTINGS => __('Settings', 'gatographql'),
+            self::SCHEMA_CUSTOMPOSTS => __('Custom Posts', 'gatographql'),
             default => $module,
         };
     }
@@ -394,63 +398,63 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
     {
         return match ($module) {
             self::SCHEMA_POSTS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('posts', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('posts', 'gatographql'),
                 $this->getPostObjectTypeResolver()->getTypeName()
             ),
-            self::SCHEMA_BLOCKS => \__('Retrieve the (Gutenberg) blocks contained in the custom post', 'gatographql'),
+            self::SCHEMA_BLOCKS => __('Retrieve the (Gutenberg) blocks contained in the custom post', 'gatographql'),
             self::SCHEMA_USERS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('users', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('users', 'gatographql'),
                 $this->getUserObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_USER_ROLES => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('user roles', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('user roles', 'gatographql'),
                 $this->getUserRoleObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_USER_AVATARS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('user avatars', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('user avatars', 'gatographql'),
                 $this->getUserAvatarObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_PAGES => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('pages', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('pages', 'gatographql'),
                 $this->getPageObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_MEDIA => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('media elements', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('media elements', 'gatographql'),
                 $this->getMediaObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_COMMENTS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('comments', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('comments', 'gatographql'),
                 $this->getCommentObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_POST_TAGS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('post tags', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('post tags', 'gatographql'),
                 $this->getPostTagObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_POST_CATEGORIES => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('post categories', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('post categories', 'gatographql'),
                 $this->getPostCategoryObjectTypeResolver()->getTypeName()
             ),
             self::SCHEMA_MENUS => sprintf(
-                \__('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
-                \__('menus', 'gatographql'),
+                __('Query %1$s, through type <code>%2$s</code> added to the schema', 'gatographql'),
+                __('menus', 'gatographql'),
                 $this->getMenuObjectTypeResolver()->getTypeName()
             ),
-            self::SCHEMA_SETTINGS => \__('Fetch settings from the site', 'gatographql'),
-            self::SCHEMA_CUSTOMPOSTS => \__('Base functionality for all custom posts', 'gatographql'),
-            self::SCHEMA_SITE => \__('Fetch site information', 'gatographql'),
-            self::SCHEMA_MULTISITE => \__('Fetch site information in a WordPress multisite network', 'gatographql'),
-            self::SCHEMA_PAGEBUILDER => \__('Fetch data from Page Builders installed on the site', 'gatographql'),
-            self::SCHEMA_TAGS => \__('Base functionality for all tags', 'gatographql'),
-            self::SCHEMA_CATEGORIES => \__('Base functionality for all categories', 'gatographql'),
+            self::SCHEMA_SETTINGS => __('Fetch settings from the site', 'gatographql'),
+            self::SCHEMA_CUSTOMPOSTS => __('Base functionality for all custom posts', 'gatographql'),
+            self::SCHEMA_SITE => __('Fetch site information', 'gatographql'),
+            self::SCHEMA_MULTISITE => __('Fetch site information in a WordPress multisite network', 'gatographql'),
+            self::SCHEMA_PAGEBUILDER => __('Fetch data from Page Builders installed on the site', 'gatographql'),
+            self::SCHEMA_TAGS => __('Base functionality for all tags', 'gatographql'),
+            self::SCHEMA_CATEGORIES => __('Base functionality for all categories', 'gatographql'),
             default => parent::getDescription($module),
         };
     }
@@ -698,17 +702,17 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
         // Common variables to set the limit on the schema types
         $limitArg = 'limit';
         $unlimitedValue = -1;
-        $defaultLimitMessagePlaceholder = \__('How many %s a query returns when it passes no <code>%s</code>.', 'gatographql');
-        $maxLimitMessagePlaceholder = \__('The most %s a query can return.', 'gatographql');
+        $defaultLimitMessagePlaceholder = __('How many %s a query returns when it passes no <code>%s</code>.', 'gatographql');
+        $maxLimitMessagePlaceholder = __('The most %s a query can return.', 'gatographql');
         $unlimitedHelp = sprintf(
-            \__('Use <code>%s</code> for no limit.', 'gatographql'),
+            __('Use <code>%s</code> for no limit.', 'gatographql'),
             $unlimitedValue
         );
-        $sensitiveDataTitlePlaceholder = \__('Treat %s as “sensitive” data', 'gatographql');
-        $sensitiveDataDescPlaceholder = \__('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
-        $sensitiveDataGroupDesc = \__('Only Schema Configurations that expose sensitive data show these fields.', 'gatographql');
-        $sensitiveDataHelp = \__('To show them, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql');
-        $taxonomyHelpPlaceholder = \__('The list shows the %1$s taxonomies of the queryable custom post types (those in "Included custom post types", under "Custom Posts"), with these types under <code>(CPT: ...)</code>.<br/><br/>Is a %1$s taxonomy missing? Then add all of its custom post types to that list.', 'gatographql');
+        $sensitiveDataTitlePlaceholder = __('Treat %s as “sensitive” data', 'gatographql');
+        $sensitiveDataDescPlaceholder = __('Only Schema Configurations that expose sensitive data show the %s.', 'gatographql');
+        $sensitiveDataGroupDesc = __('Only Schema Configurations that expose sensitive data show these fields.', 'gatographql');
+        $sensitiveDataHelp = __('To show them, enable option <code>Expose Sensitive Data in the Schema</code> in the Schema Configuration.', 'gatographql');
+        $taxonomyHelpPlaceholder = __('The list shows the %1$s taxonomies of the queryable custom post types (those in "Included custom post types", under "Custom Posts"), with these types under <code>(CPT: ...)</code>.<br/><br/>Is a %1$s taxonomy missing? Then add all of its custom post types to that list.', 'gatographql');
         $defaultValueDesc = $this->getDefaultValueDescription($this->getName($module));
         // Do the if one by one, so that the SELECT do not get evaluated unless needed
         if (
@@ -724,14 +728,14 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
             ])
         ) {
             $moduleEntities = [
-                self::SCHEMA_CUSTOMPOSTS => \__('custom posts', 'gatographql'),
-                self::SCHEMA_POSTS => \__('posts', 'gatographql'),
-                self::SCHEMA_USERS => \__('users', 'gatographql'),
-                self::SCHEMA_MEDIA => \__('media items', 'gatographql'),
-                self::SCHEMA_MENUS => \__('menus', 'gatographql'),
-                self::SCHEMA_TAGS => \__('tags', 'gatographql'),
-                self::SCHEMA_CATEGORIES => \__('categories', 'gatographql'),
-                self::SCHEMA_PAGES => \__('pages', 'gatographql'),
+                self::SCHEMA_CUSTOMPOSTS => __('custom posts', 'gatographql'),
+                self::SCHEMA_POSTS => __('posts', 'gatographql'),
+                self::SCHEMA_USERS => __('users', 'gatographql'),
+                self::SCHEMA_MEDIA => __('media items', 'gatographql'),
+                self::SCHEMA_MENUS => __('menus', 'gatographql'),
+                self::SCHEMA_TAGS => __('tags', 'gatographql'),
+                self::SCHEMA_CATEGORIES => __('categories', 'gatographql'),
+                self::SCHEMA_PAGES => __('pages', 'gatographql'),
             ];
             $entities = $moduleEntities[$module];
             $defaultLimitOption = ModuleSettingOptions::LIST_DEFAULT_LIMIT;
@@ -742,7 +746,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         'group-limits'
                     ),
-                    Properties::TITLE => \__('Limits', 'gatographql'),
+                    Properties::TITLE => __('Limits', 'gatographql'),
                     Properties::CONTROL => Properties::CONTROL_GROUP,
                     Properties::TYPE => Properties::TYPE_NULL,
                 ];
@@ -754,7 +758,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $defaultLimitOption
                 ),
                 Properties::TITLE => sprintf(
-                    \__('Default limit for %s', 'gatographql'),
+                    __('Default limit for %s', 'gatographql'),
                     $entities
                 ),
                 Properties::DESCRIPTION => sprintf(
@@ -773,7 +777,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $maxLimitOption
                 ),
                 Properties::TITLE => sprintf(
-                    \__('Max limit for %s', 'gatographql'),
+                    __('Max limit for %s', 'gatographql'),
                     $entities
                 ),
                 Properties::DESCRIPTION => sprintf(
@@ -797,7 +801,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         'group-types'
                     ),
-                    Properties::TITLE => \__('Custom post types', 'gatographql'),
+                    Properties::TITLE => __('Custom post types', 'gatographql'),
                     Properties::CONTROL => Properties::CONTROL_GROUP,
                     Properties::TYPE => Properties::TYPE_NULL,
                 ];
@@ -810,14 +814,14 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Included custom post types', 'gatographql'),
+                    Properties::TITLE => __('Included custom post types', 'gatographql'),
                     Properties::DESCRIPTION => sprintf(
                         '%s%s',
-                        \__('The custom post types that queries can fetch.', 'gatographql'),
+                        __('The custom post types that queries can fetch.', 'gatographql'),
                         $defaultValueDesc,
                     ),
                     Properties::HELP => sprintf(
-                        \__('Queries fetch them via <code>%s</code>. Each custom post type gets its own type in the schema when it has one (such as <code>%s</code> or <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
+                        __('Queries fetch them via <code>%s</code>. Each custom post type gets its own type in the schema when it has one (such as <code>%s</code> or <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
                         $this->getCustomPostUnionTypeResolver()->getTypeName(),
                         $this->getPostObjectTypeResolver()->getTypeName(),
                         $this->getPageObjectTypeResolver()->getTypeName(),
@@ -839,13 +843,13 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Use single type instead of union type', 'gatographql'),
+                    Properties::TITLE => __('Use single type instead of union type', 'gatographql'),
                     Properties::DESCRIPTION => sprintf(
-                        \__('When <code>%s</code> holds only one type, return that type instead.', 'gatographql'),
+                        __('When <code>%s</code> holds only one type, return that type instead.', 'gatographql'),
                         $this->getCustomPostUnionTypeResolver()->getTypeName(),
                     ),
                     Properties::HELP => sprintf(
-                        \__('For instance, with only <code>%s</code> in the union, fields return <code>%s</code> instead of <code>%s</code>.', 'gatographql'),
+                        __('For instance, with only <code>%s</code> in the union, fields return <code>%s</code> instead of <code>%s</code>.', 'gatographql'),
                         $this->getPostObjectTypeResolver()->getTypeName(),
                         $this->getPostObjectTypeResolver()->getTypeName(),
                         $this->getCustomPostUnionTypeResolver()->getTypeName(),
@@ -858,7 +862,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         'group-sensitive-data'
                     ),
-                    Properties::TITLE => \__('Sensitive data', 'gatographql'),
+                    Properties::TITLE => __('Sensitive data', 'gatographql'),
                     Properties::DESCRIPTION => $sensitiveDataGroupDesc,
                     Properties::CONTROL => Properties::CONTROL_GROUP,
                     Properties::TYPE => Properties::TYPE_NULL,
@@ -873,7 +877,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TITLE => sprintf(
                         $sensitiveDataTitlePlaceholder,
-                        \__('custom post status', 'gatographql'),
+                        __('custom post status', 'gatographql'),
                     ),
                     Properties::HELP => $sensitiveDataHelp,
                     Properties::TYPE => Properties::TYPE_BOOL,
@@ -888,9 +892,9 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TITLE => sprintf(
                         $sensitiveDataTitlePlaceholder,
-                        \__('custom post raw content', 'gatographql'),
+                        __('custom post raw content', 'gatographql'),
                     ),
-                    Properties::DESCRIPTION => \__('Fields <code>rawContent</code>, <code>rawTitle</code> and <code>rawExcerpt</code>.', 'gatographql'),
+                    Properties::DESCRIPTION => __('Fields <code>rawContent</code>, <code>rawTitle</code> and <code>rawExcerpt</code>.', 'gatographql'),
                     Properties::HELP => $sensitiveDataHelp,
                     Properties::TYPE => Properties::TYPE_BOOL,
                 ];
@@ -904,7 +908,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TITLE => sprintf(
                         $sensitiveDataTitlePlaceholder,
-                        \__('custom post edit link', 'gatographql'),
+                        __('custom post edit link', 'gatographql'),
                     ),
                     Properties::HELP => $sensitiveDataHelp,
                     Properties::TYPE => Properties::TYPE_BOOL,
@@ -919,11 +923,11 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TITLE => sprintf(
                         $sensitiveDataTitlePlaceholder,
-                        \__('user email', 'gatographql'),
+                        __('user email', 'gatographql'),
                     ),
                     Properties::DESCRIPTION => sprintf(
                         $sensitiveDataDescPlaceholder,
-                        \__('user email', 'gatographql'),
+                        __('user email', 'gatographql'),
                     ),
                     Properties::HELP => $sensitiveDataHelp,
                     Properties::TYPE => Properties::TYPE_BOOL,
@@ -953,23 +957,23 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Included tag taxonomies', 'gatographql'),
+                    Properties::TITLE => __('Included tag taxonomies', 'gatographql'),
                     Properties::DESCRIPTION => sprintf(
                         '%s%s',
-                        \__('The tag taxonomies that queries can fetch.', 'gatographql'),
+                        __('The tag taxonomies that queries can fetch.', 'gatographql'),
                         $defaultValueDesc,
                     ),
                     Properties::HELP => sprintf(
                         '%s<br/><br/>%s',
                         sprintf(
-                            \__('Queries fetch them via <code>%s</code>. Each tag taxonomy gets its own type in the schema when it has one (such as <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
+                            __('Queries fetch them via <code>%s</code>. Each tag taxonomy gets its own type in the schema when it has one (such as <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
                             $this->getTagUnionTypeResolver()->getTypeName(),
                             $this->getPostTagObjectTypeResolver()->getTypeName(),
                             $this->getGenericTagObjectTypeResolver()->getTypeName(),
                         ),
                         sprintf(
                             $taxonomyHelpPlaceholder,
-                            \__('tag', 'gatographql'),
+                            __('tag', 'gatographql'),
                         )
                     ),
                     Properties::TYPE => Properties::TYPE_ARRAY,
@@ -1002,23 +1006,23 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                         $module,
                         $option
                     ),
-                    Properties::TITLE => \__('Included category taxonomies', 'gatographql'),
+                    Properties::TITLE => __('Included category taxonomies', 'gatographql'),
                     Properties::DESCRIPTION => sprintf(
                         '%s%s',
-                        \__('The category taxonomies that queries can fetch.', 'gatographql'),
+                        __('The category taxonomies that queries can fetch.', 'gatographql'),
                         $defaultValueDesc,
                     ),
                     Properties::HELP => sprintf(
                         '%s<br/><br/>%s',
                         sprintf(
-                            \__('Queries fetch them via <code>%s</code>. Each category taxonomy gets its own type in the schema when it has one (such as <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
+                            __('Queries fetch them via <code>%s</code>. Each category taxonomy gets its own type in the schema when it has one (such as <code>%s</code>), or else <code>%s</code>.', 'gatographql'),
                             $this->getCategoryUnionTypeResolver()->getTypeName(),
                             $this->getPostCategoryObjectTypeResolver()->getTypeName(),
                             $this->getGenericCategoryObjectTypeResolver()->getTypeName(),
                         ),
                         sprintf(
                             $taxonomyHelpPlaceholder,
-                            \__('category', 'gatographql'),
+                            __('category', 'gatographql'),
                         )
                     ),
                     Properties::TYPE => Properties::TYPE_ARRAY,
@@ -1036,11 +1040,11 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     ),
                     Properties::TITLE => sprintf(
                         $sensitiveDataTitlePlaceholder,
-                        \__('menu item raw title', 'gatographql'),
+                        __('menu item raw title', 'gatographql'),
                     ),
                     Properties::DESCRIPTION => sprintf(
                         $sensitiveDataDescPlaceholder,
-                        \__('menu item raw title', 'gatographql'),
+                        __('menu item raw title', 'gatographql'),
                     ),
                     Properties::HELP => $sensitiveDataHelp,
                     Properties::TYPE => Properties::TYPE_BOOL,
@@ -1054,9 +1058,9 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Use single type instead of union type', 'gatographql'),
+                Properties::TITLE => __('Use single type instead of union type', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('When <code>%s</code> holds only <code>%s</code>, return that type instead.', 'gatographql'),
+                    __('When <code>%s</code> holds only <code>%s</code>, return that type instead.', 'gatographql'),
                     $this->getBlockUnionTypeResolver()->getTypeName(),
                     $this->getGeneralBlockObjectTypeResolver()->getTypeName(),
                 ),
@@ -1072,11 +1076,11 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('block type registry', 'gatographql'),
+                    __('block type registry', 'gatographql'),
                 ),
                 Properties::DESCRIPTION => sprintf(
                     $sensitiveDataDescPlaceholder,
-                    \__('block type registry', 'gatographql'),
+                    __('block type registry', 'gatographql'),
                 ),
                 Properties::HELP => $sensitiveDataHelp,
                 Properties::TYPE => Properties::TYPE_BOOL,
@@ -1087,7 +1091,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     'group-limits'
                 ),
-                Properties::TITLE => \__('Limits', 'gatographql'),
+                Properties::TITLE => __('Limits', 'gatographql'),
                 Properties::CONTROL => Properties::CONTROL_GROUP,
                 Properties::TYPE => Properties::TYPE_NULL,
             ];
@@ -1099,9 +1103,9 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Default limit for comments in the Root', 'gatographql'),
+                Properties::TITLE => __('Default limit for comments in the Root', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('How many comments <code>%s</code> returns when the query passes no <code>%s</code>.', 'gatographql'),
+                    __('How many comments <code>%s</code> returns when the query passes no <code>%s</code>.', 'gatographql'),
                     'Root.comments',
                     $limitArg
                 ),
@@ -1117,9 +1121,9 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Default limit for comments under a post or comment', 'gatographql'),
+                Properties::TITLE => __('Default limit for comments under a post or comment', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('How many comments <code>%s</code> and <code>%s</code> return when the query passes no <code>%s</code>.', 'gatographql'),
+                    __('How many comments <code>%s</code> and <code>%s</code> return when the query passes no <code>%s</code>.', 'gatographql'),
                     'Commentable.comments',
                     'Comment.responses',
                     $limitArg
@@ -1136,10 +1140,10 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Max limit for comments', 'gatographql'),
+                Properties::TITLE => __('Max limit for comments', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
                     $maxLimitMessagePlaceholder,
-                    \__('comments', 'gatographql')
+                    __('comments', 'gatographql')
                 ),
                 Properties::HELP => $unlimitedHelp,
                 Properties::TYPE => Properties::TYPE_INT,
@@ -1151,7 +1155,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     'group-sensitive-data'
                 ),
-                Properties::TITLE => \__('Sensitive data', 'gatographql'),
+                Properties::TITLE => __('Sensitive data', 'gatographql'),
                 Properties::DESCRIPTION => $sensitiveDataGroupDesc,
                 Properties::CONTROL => Properties::CONTROL_GROUP,
                 Properties::TYPE => Properties::TYPE_NULL,
@@ -1166,7 +1170,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('comment status', 'gatographql'),
+                    __('comment status', 'gatographql'),
                 ),
                 Properties::HELP => $sensitiveDataHelp,
                 Properties::TYPE => Properties::TYPE_BOOL,
@@ -1181,15 +1185,15 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('comment raw content', 'gatographql'),
+                    __('comment raw content', 'gatographql'),
                 ),
                 Properties::HELP => $sensitiveDataHelp,
                 Properties::TYPE => Properties::TYPE_BOOL,
             ];
         } elseif ($module === self::SCHEMA_SETTINGS) {
-            $entriesTitle = \__('Settings entries', 'gatographql');
-            $headsUpDesc = \__('An entry between <code>/</code> or <code>#</code> works as a regex (regular expression).', 'gatographql');
-            $entryDesc = \__('For instance, any of these entries matches option <code>"%1$s"</code>: %2$s', 'gatographql');
+            $entriesTitle = __('Settings entries', 'gatographql');
+            $headsUpDesc = __('An entry between <code>/</code> or <code>#</code> works as a regex (regular expression).', 'gatographql');
+            $entryDesc = __('For instance, any of these entries matches option <code>"%1$s"</code>: %2$s', 'gatographql');
             $ulPlaceholder = '<ul><li><code>%s</code></li></ul>';
             $option = ModuleSettingOptions::ENTRIES;
             $moduleSettings[] = [
@@ -1201,13 +1205,13 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 Properties::TITLE => $entriesTitle,
                 Properties::DESCRIPTION => sprintf(
                     '%s%s',
-                    \__('The options that queries can, or cannot, read.', 'gatographql'),
+                    __('The options that queries can, or cannot, read.', 'gatographql'),
                     $defaultValueDesc,
                 ),
                 Properties::HELP => sprintf(
                     '%s<br/><br/>%s<br/><br/>%s',
                     sprintf(
-                        \__('Fields <code>%s</code>, <code>%s</code>, <code>%s</code> and <code>%s</code> read them.', 'gatographql'),
+                        __('Fields <code>%s</code>, <code>%s</code>, <code>%s</code> and <code>%s</code> read them.', 'gatographql'),
                         'optionValue',
                         'optionValues',
                         'optionObjectValue',
@@ -1243,17 +1247,17 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Behavior', 'gatographql'),
+                Properties::TITLE => __('Behavior', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
                     '%s%s',
-                    \__('Whether queries can read only the entries, or all but them.', 'gatographql'),
+                    __('Whether queries can read only the entries, or all but them.', 'gatographql'),
                     $defaultValueDesc,
                 ),
-                Properties::HELP => \__('<ul><li>Allow access: queries can read the entries, and nothing else.</li><li>Deny access: queries can read everything except the entries.</li></ul>', 'gatographql'),
+                Properties::HELP => __('<ul><li>Allow access: queries can read the entries, and nothing else.</li><li>Deny access: queries can read everything except the entries.</li></ul>', 'gatographql'),
                 Properties::TYPE => Properties::TYPE_STRING,
                 Properties::POSSIBLE_VALUES => [
-                    Behaviors::ALLOW->value => \__('Allow access', 'gatographql'),
-                    Behaviors::DENY->value => \__('Deny access', 'gatographql'),
+                    Behaviors::ALLOW->value => __('Allow access', 'gatographql'),
+                    Behaviors::DENY->value => __('Deny access', 'gatographql'),
                 ],
             ];
         } elseif ($module === self::SCHEMA_USER_AVATARS) {
@@ -1264,14 +1268,14 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                     $module,
                     $option
                 ),
-                Properties::TITLE => \__('Default avatar size', 'gatographql'),
+                Properties::TITLE => __('Default avatar size', 'gatographql'),
                 Properties::DESCRIPTION => sprintf(
-                    \__('The avatar size when <code>%s.avatar</code> passes no <code>size</code>.', 'gatographql'),
+                    __('The avatar size when <code>%s.avatar</code> passes no <code>size</code>.', 'gatographql'),
                     $this->getUserObjectTypeResolver()->getTypeName()
                 ),
                 Properties::TYPE => Properties::TYPE_INT,
                 Properties::MIN_NUMBER => 1,
-                Properties::UNIT => \__('pixels', 'gatographql'),
+                Properties::UNIT => __('pixels', 'gatographql'),
             ];
         } elseif ($module === self::SCHEMA_USER_ROLES) {
             $option = self::OPTION_TREAT_USER_ROLE_AS_SENSITIVE_DATA;
@@ -1283,11 +1287,11 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('user roles', 'gatographql'),
+                    __('user roles', 'gatographql'),
                 ),
                 Properties::DESCRIPTION => sprintf(
                     $sensitiveDataDescPlaceholder,
-                    \__('user roles', 'gatographql'),
+                    __('user roles', 'gatographql'),
                 ),
                 Properties::HELP => $sensitiveDataHelp,
                 Properties::TYPE => Properties::TYPE_BOOL,
@@ -1302,11 +1306,11 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
                 ),
                 Properties::TITLE => sprintf(
                     $sensitiveDataTitlePlaceholder,
-                    \__('user capabilities', 'gatographql'),
+                    __('user capabilities', 'gatographql'),
                 ),
                 Properties::DESCRIPTION => sprintf(
                     $sensitiveDataDescPlaceholder,
-                    \__('user capabilities', 'gatographql'),
+                    __('user capabilities', 'gatographql'),
                 ),
                 Properties::HELP => $sensitiveDataHelp,
                 Properties::TYPE => Properties::TYPE_BOOL,

@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractEnableDisableWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPCMSSchema\CustomPosts\Module;
+use PoPCMSSchema\CustomPosts\Environment;
 
 abstract class AbstractEnableDisableSingleTypeInsteadOfCustomPostUnionTypeFixtureQueryExecutionGraphQLServerTestCase extends AbstractEnableDisableWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -22,8 +24,8 @@ abstract class AbstractEnableDisableSingleTypeInsteadOfCustomPostUnionTypeFixtur
         return [
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
-                \PoPCMSSchema\CustomPosts\Module::class => [
-                    \PoPCMSSchema\CustomPosts\Environment::USE_SINGLE_TYPE_INSTEAD_OF_CUSTOMPOST_UNION_TYPE => static::isEnabled(),
+                Module::class => [
+                    Environment::USE_SINGLE_TYPE_INSTEAD_OF_CUSTOMPOST_UNION_TYPE => static::isEnabled(),
                 ],
             ]
         ];

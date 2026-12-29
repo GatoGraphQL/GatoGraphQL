@@ -21,4 +21,16 @@ class FeedbackHelpers
             ]
         );
     }
+
+    public static function getInvalidRegexFeedbackItemResolution(string $regex, string $regexError): FeedbackItemResolution
+    {
+        return new FeedbackItemResolution(
+            ErrorFeedbackItemProvider::class,
+            ErrorFeedbackItemProvider::E2,
+            [
+                $regex,
+                $regexError,
+            ]
+        );
+    }
 }

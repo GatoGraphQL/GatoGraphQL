@@ -13,6 +13,7 @@ use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ModuleInterface;
 
 use function class_exists;
+use function dirname;
 
 class Module extends AbstractModule
 {

@@ -10,6 +10,8 @@ use PoP\Root\Container\ContainerBuilderWrapperInterface;
 use PoP\Root\Instances\InstanceManagerInterface;
 use PoP\Root\Services\BasicServiceInterface;
 
+use function is_a;
+
 class SetInstanceManagerOnBasicServiceCompilerPass extends AbstractCompilerPass
 {
     use AutoconfigurableServicesCompilerPassTrait;

@@ -12,6 +12,9 @@ use PoP\ComponentModel\TypeResolvers\ScalarType\StringScalarTypeResolver;
 use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use stdClass;
 
+use function trim;
+use function preg_match;
+
 /**
  * GraphQL Custom Scalar
  *

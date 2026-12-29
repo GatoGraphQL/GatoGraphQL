@@ -11,6 +11,8 @@ use PoP\GraphQLParser\FeedbackItemProviders\GraphQLExtendedSpecErrorFeedbackItem
 use PoP\Root\App;
 use PoP\Root\Feedback\FeedbackItemResolution;
 
+use function array_key_exists;
+
 class DocumentDynamicVariableValuePromise implements ValueResolutionPromiseInterface
 {
     use StandaloneServiceTrait;

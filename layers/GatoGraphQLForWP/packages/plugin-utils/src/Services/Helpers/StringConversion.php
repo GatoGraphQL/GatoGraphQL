@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\PluginUtils\Services\Helpers;
 
+use function str_replace;
+use function ucwords;
+use function lcfirst;
+
 class StringConversion
 {
     /**

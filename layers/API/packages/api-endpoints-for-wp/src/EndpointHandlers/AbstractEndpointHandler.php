@@ -7,6 +7,12 @@ namespace PoPAPI\APIEndpointsForWP\EndpointHandlers;
 use PoP\Root\App;
 use PoPAPI\APIEndpoints\AbstractEndpointHandler as UpstreamAbstractEndpointHandler;
 
+use function add_action;
+use function add_filter;
+use function constant;
+use function add_rewrite_endpoint;
+use function trim;
+
 abstract class AbstractEndpointHandler extends UpstreamAbstractEndpointHandler
 {
     /**
@@ -33,17 +39,17 @@ abstract class AbstractEndpointHandler extends UpstreamAbstractEndpointHandler
         /**
          * Register the endpoints
          */
-        \add_action(
+        add_action(
             'init',
             $this->addRewriteEndpoints(...)
         );
-        \add_filter(
+        add_filter(
             'query_vars',
             $this->addQueryVar(...),
             10,
             1
         );
-        \add_action(
+        add_action(
             'parse_request',
             $this->parseRequest(...)
         );
@@ -106,7 +112,7 @@ abstract class AbstractEndpointHandler extends UpstreamAbstractEndpointHandler
         /** @var string */
         $endpoint = $this->endpoint;
         // The endpoint passed to `add_rewrite_endpoint` cannot have "/" on either end, or it doesn't work
-        \add_rewrite_endpoint(trim($endpoint, '/'), $this->getRewriteMask());
+        add_rewrite_endpoint(trim($endpoint, '/'), $this->getRewriteMask());
     }
 
     /**

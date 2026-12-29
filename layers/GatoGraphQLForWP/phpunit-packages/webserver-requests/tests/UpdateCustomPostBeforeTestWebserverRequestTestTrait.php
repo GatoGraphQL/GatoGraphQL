@@ -8,6 +8,9 @@ use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
 use PHPUnitForGatoGraphQL\GatoGraphQLTesting\ExecuteRESTWebserverRequestTestCaseTrait;
 
+use function array_merge;
+use function json_decode;
+
 /**
  * @see https://developer.wordpress.org/rest-api/reference/posts/#arguments
  */

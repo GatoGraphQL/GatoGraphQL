@@ -10,6 +10,14 @@ use PoPSchema\Logger\Enums\LoggerSeverity;
 use function delete_option;
 use function get_option;
 use function update_option;
+use function is_array;
+use function array_sum;
+use function strtolower;
+use function array_values;
+use function array_filter;
+use function in_array;
+use function array_merge;
+use function array_change_key_case;
 
 class LogEntryCounterSettingsManager implements LogEntryCounterSettingsManagerInterface
 {

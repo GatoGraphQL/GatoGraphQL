@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\FilterInputs;
 
+use function is_numeric;
+
 abstract class AbstractArrayValuesToQueryFilterInput extends AbstractFilterInput
 {
     /**

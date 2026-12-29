@@ -9,6 +9,7 @@ use GatoGraphQL\GatoGraphQL\RESTAPI\Registries\RESTControllerRegistryInterface;
 use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 
 use function add_action;
+use function class_exists;
 
 /**
  * On `rest_api_init`, registers the WordPress REST routes for every

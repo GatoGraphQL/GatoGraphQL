@@ -10,6 +10,12 @@ use GatoGraphQL\GatoGraphQL\PluginSkeleton\PluginOptions;
 use function get_option;
 use function update_option;
 use function wp_cache_delete;
+use function is_array;
+use function is_scalar;
+use function array_values;
+use function array_unique;
+use function array_merge;
+use function sort;
 
 /**
  * The single entry recording what the plugin has installed on the site.

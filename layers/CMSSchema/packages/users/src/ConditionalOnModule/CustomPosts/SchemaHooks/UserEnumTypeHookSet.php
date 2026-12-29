@@ -11,6 +11,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Users\TypeResolvers\EnumType\UserOrderByEnumTypeResolver;
 use PoPCMSSchema\Users\ConditionalOnModule\CustomPosts\Constants\UserOrderBy;
 
+use function array_merge;
+
 class UserEnumTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

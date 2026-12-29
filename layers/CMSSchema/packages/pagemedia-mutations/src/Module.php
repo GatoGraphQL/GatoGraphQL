@@ -10,6 +10,10 @@ use PoP\Root\Exception\ComponentNotExistsException;
 use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ModuleInterface;
 
+use function class_exists;
+use function dirname;
+use function in_array;
+
 class Module extends AbstractModule
 {
     /**

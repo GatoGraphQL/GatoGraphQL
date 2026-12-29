@@ -12,6 +12,8 @@ use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 
+use function is_a;
+
 abstract class AbstractRemoveFieldsFromObjectTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

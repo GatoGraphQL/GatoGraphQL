@@ -8,6 +8,8 @@ use PoP\Root\App;
 use PoP\EngineWP\Module;
 use PoP\EngineWP\ModuleInfo;
 
+use function add_filter;
+
 class TemplateHelpers implements TemplateHelpersInterface
 {
     public function getGenerateDataAndPrepareAndSendResponseTemplateFile(): string
@@ -40,7 +42,7 @@ class TemplateHelpers implements TemplateHelpersInterface
      */
     public function sendResponseToClient(): void
     {
-        \add_filter(
+        add_filter(
             'template_include',
             fn (?string $template) => !App::isInitialized() || !App::isStateInitialized() ? $template : $this->getSendResponseTemplateFile(),
             PHP_INT_MAX // Execute last

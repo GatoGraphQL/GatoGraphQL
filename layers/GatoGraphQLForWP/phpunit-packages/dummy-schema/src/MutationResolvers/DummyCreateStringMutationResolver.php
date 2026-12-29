@@ -8,6 +8,8 @@ use PoP\ComponentModel\Feedback\ObjectTypeFieldResolutionFeedbackStore;
 use PoP\ComponentModel\MutationResolvers\AbstractMutationResolver;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 
+use function sprintf;
+
 class DummyCreateStringMutationResolver extends AbstractMutationResolver
 {
     protected int $counter = 0;

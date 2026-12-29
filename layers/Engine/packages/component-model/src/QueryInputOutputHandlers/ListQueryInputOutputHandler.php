@@ -6,6 +6,8 @@ namespace PoP\ComponentModel\QueryInputOutputHandlers;
 
 use PoP\ComponentModel\Constants\PaginationParams;
 
+use function intval;
+
 class ListQueryInputOutputHandler extends AbstractQueryInputOutputHandler
 {
     /**

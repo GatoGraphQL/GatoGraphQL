@@ -12,6 +12,13 @@ use PoPAPI\API\Schema\SchemaDefinition;
 use PoP\Root\App;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
+use function array_merge;
+use function in_array;
+use function array_values;
+use function array_filter;
+use function uasort;
+use function array_map;
+
 trait HasFieldsTypeTrait
 {
     /**

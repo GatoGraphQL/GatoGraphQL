@@ -11,6 +11,8 @@ use PoPCMSSchema\Menus\TypeResolvers\InputObjectType\RootMenusFilterInputObjectT
 use PoPWPSchema\Menus\FilterInputs\LocationsFilterInput;
 use PoPWPSchema\Menus\TypeResolvers\ScalarType\MenuLocationEnumStringScalarTypeResolver;
 
+use function array_merge;
+
 class RootMenusFilterInputObjectTypeResolver extends UpstreamRootMenusFilterInputObjectTypeResolver
 {
     private ?MenuLocationEnumStringScalarTypeResolver $menuLocationEnumStringScalarTypeResolver = null;

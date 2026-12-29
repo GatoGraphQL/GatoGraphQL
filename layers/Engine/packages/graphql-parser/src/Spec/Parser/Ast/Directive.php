@@ -6,6 +6,11 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function sprintf;
+use function implode;
+use function count;
+use function usort;
+
 class Directive extends AbstractAst implements WithNameInterface, WithArgumentsInterface
 {
     use WithArgumentsTrait;

@@ -9,6 +9,10 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\Package\CustomPackageProvider;
 use PoP\PoP\Extensions\Symplify\MonorepoBuilder\ValueObject\CustomPackage;
 use Symplify\MonorepoBuilder\FileSystem\ComposerJsonProvider;
 
+use function array_map;
+use function array_values;
+use function array_unique;
+
 final class LocalPackageOwnersProvider
 {
     public function __construct(

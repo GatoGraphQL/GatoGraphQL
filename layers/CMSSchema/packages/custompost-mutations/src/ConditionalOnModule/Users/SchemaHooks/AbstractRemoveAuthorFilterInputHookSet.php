@@ -9,6 +9,10 @@ use PoP\Root\App;
 use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Users\ConditionalOnModule\CustomPosts\SchemaHooks\FilterInputHookSet as UserCustomPostFilterInputHookSet;
 
+use function serialize;
+use function array_values;
+use function array_filter;
+
 abstract class AbstractRemoveAuthorFilterInputHookSet extends AbstractHookSet
 {
     private ?UserCustomPostFilterInputHookSet $userCustomPostFilterInputHookSet = null;

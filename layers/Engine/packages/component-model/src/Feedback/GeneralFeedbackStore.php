@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\Feedback;
 
+use function count;
+
 class GeneralFeedbackStore
 {
     /** @var GeneralFeedbackInterface[] */

@@ -6,6 +6,8 @@ namespace GatoGraphQL\GatoGraphQL\ContentProcessors;
 
 use GatoGraphQL\GatoGraphQL\PluginStaticHelpers;
 
+use function str_replace;
+
 trait ExtensionPluginMarkdownContentRetrieverTrait
 {
     use PluginMarkdownContentRetrieverTrait;

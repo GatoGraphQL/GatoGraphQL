@@ -6,6 +6,8 @@ namespace PoPSchema\HTTPRequests\HelperServices;
 
 use PoP\Root\Services\AbstractBasicService;
 
+use function implode;
+
 class HTTPRequestHelperService extends AbstractBasicService implements HTTPRequestHelperServiceInterface
 {
     /**

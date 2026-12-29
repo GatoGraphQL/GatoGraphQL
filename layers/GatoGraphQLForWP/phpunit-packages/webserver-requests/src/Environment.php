@@ -6,6 +6,7 @@ namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
 use function filter_var;
 use function getenv;
+use function explode;
 
 class Environment
 {

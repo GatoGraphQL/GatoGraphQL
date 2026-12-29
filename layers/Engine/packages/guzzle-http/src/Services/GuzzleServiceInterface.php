@@ -44,11 +44,12 @@ interface GuzzleServiceInterface
      * it brought back.
      *
      * @param RequestInput[] $requestInputs
+     * @param int|null $concurrency The most requests in flight at once, or `null` for all of them
      * @return array<ResponseInterface|Exception>
      *
      * @throws GuzzleHTTPRequestException
      */
-    public function sendAsyncHTTPRequestSettled(array $requestInputs): array;
+    public function sendAsyncHTTPRequestSettled(array $requestInputs, ?int $concurrency = null): array;
 
     /**
      * @param mixed[] $handlerContext

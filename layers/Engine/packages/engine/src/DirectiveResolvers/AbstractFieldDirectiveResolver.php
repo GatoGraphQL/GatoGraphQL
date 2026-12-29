@@ -10,6 +10,8 @@ use PoP\ComponentModel\Directives\FieldDirectiveBehaviors;
 use PoP\ComponentModel\TypeResolvers\ConcreteTypeResolverInterface;
 use PoP\Engine\TypeResolvers\ObjectType\SuperRootObjectTypeResolver;
 
+use function array_diff;
+
 /**
  * The GraphQL server resolves only FieldDirectiveResolvers
  * via the directive pipeline.

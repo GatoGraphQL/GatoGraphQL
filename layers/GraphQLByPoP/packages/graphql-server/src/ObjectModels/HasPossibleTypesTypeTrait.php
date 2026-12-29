@@ -8,6 +8,8 @@ use GraphQLByPoP\GraphQLServer\Schema\SchemaDefinitionHelpers;
 use PoPAPI\API\Schema\SchemaDefinition;
 use PoPAPI\API\Schema\TypeKinds;
 
+use function array_keys;
+
 trait HasPossibleTypesTypeTrait
 {
     /**

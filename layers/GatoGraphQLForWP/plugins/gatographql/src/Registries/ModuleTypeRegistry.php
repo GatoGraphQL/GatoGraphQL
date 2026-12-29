@@ -7,6 +7,9 @@ namespace GatoGraphQL\GatoGraphQL\Registries;
 use GatoGraphQL\GatoGraphQL\Exception\ModuleTypeNotExistsException;
 use GatoGraphQL\GatoGraphQL\Services\ModuleTypeResolvers\ModuleTypeResolverInterface;
 
+use function sprintf;
+use function __;
+
 class ModuleTypeRegistry implements ModuleTypeRegistryInterface
 {
     /**
@@ -28,7 +31,7 @@ class ModuleTypeRegistry implements ModuleTypeRegistryInterface
     {
         if (!isset($this->moduleTypeResolvers[$moduleType])) {
             throw new ModuleTypeNotExistsException(sprintf(
-                \__('Module type \'%s\' does not exist', 'gatographql'),
+                __('Module type \'%s\' does not exist', 'gatographql'),
                 $moduleType
             ));
         }

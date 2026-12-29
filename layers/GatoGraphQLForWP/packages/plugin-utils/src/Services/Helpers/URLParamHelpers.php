@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace GatoGraphQL\PluginUtils\Services\Helpers;
 
+use function strtr;
+use function rawurlencode;
+
 class URLParamHelpers
 {
     /**
@@ -17,6 +20,6 @@ class URLParamHelpers
     public function encodeURIComponent(string $str): string
     {
         $revert = array('%21' => '!', '%2A' => '*', '%27' => "'", '%28' => '(', '%29' => ')');
-        return \strtr(\rawurlencode($str), $revert);
+        return strtr(rawurlencode($str), $revert);
     }
 }

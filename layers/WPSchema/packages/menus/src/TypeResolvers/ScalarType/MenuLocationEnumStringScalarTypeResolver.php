@@ -6,6 +6,9 @@ namespace PoPWPSchema\Menus\TypeResolvers\ScalarType;
 
 use PoPSchema\SchemaCommons\TypeResolvers\ScalarType\AbstractEnumStringScalarTypeResolver;
 
+use function array_keys;
+use function get_registered_nav_menus;
+
 class MenuLocationEnumStringScalarTypeResolver extends AbstractEnumStringScalarTypeResolver
 {
     public function getTypeName(): string
@@ -23,6 +26,6 @@ class MenuLocationEnumStringScalarTypeResolver extends AbstractEnumStringScalarT
      */
     public function getPossibleValues(): array
     {
-        return array_keys(\get_registered_nav_menus());
+        return array_keys(get_registered_nav_menus());
     }
 }

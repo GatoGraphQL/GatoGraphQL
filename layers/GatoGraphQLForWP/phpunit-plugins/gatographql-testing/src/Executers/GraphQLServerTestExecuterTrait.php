@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting\Executers;
 
+use function add_filter;
+use function strpos;
+use function sprintf;
+use function substr;
+use function header;
+use function json_encode;
+
 trait GraphQLServerTestExecuterTrait
 {
     /**
@@ -17,7 +24,7 @@ trait GraphQLServerTestExecuterTrait
         /**
          * @see wp-includes/class-wp-fatal-error-handler.php
          */
-        \add_filter(
+        add_filter(
             'wp_php_error_message',
             /**
              * @param array<string,mixed> $error

@@ -6,6 +6,9 @@ namespace GatoGraphQL\GatoGraphQL\Security\UserAuthorizationSchemes;
 
 use WP_User;
 
+use function sprintf;
+use function __;
+
 abstract class AbstractByCapabilityUserAuthorizationScheme extends AbstractUserAuthorizationScheme
 {
     public function getName(): string
@@ -19,7 +22,7 @@ abstract class AbstractByCapabilityUserAuthorizationScheme extends AbstractUserA
     public function getDescription(): string
     {
         return sprintf(
-            \__('Users with capability: "%s"', 'gatographql'),
+            __('Users with capability: "%s"', 'gatographql'),
             $this->getSchemaEditorAccessCapability()
         );
     }

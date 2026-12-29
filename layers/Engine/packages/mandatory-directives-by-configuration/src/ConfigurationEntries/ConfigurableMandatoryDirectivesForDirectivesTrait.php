@@ -7,6 +7,11 @@ namespace PoP\MandatoryDirectivesByConfiguration\ConfigurationEntries;
 use PoP\ComponentModel\DirectiveResolvers\FieldDirectiveResolverInterface;
 use PoP\Root\Instances\InstanceManagerInterface;
 
+use function array_map;
+use function array_values;
+use function array_unique;
+use function array_filter;
+
 trait ConfigurableMandatoryDirectivesForDirectivesTrait
 {
     abstract protected function getInstanceManager(): InstanceManagerInterface;

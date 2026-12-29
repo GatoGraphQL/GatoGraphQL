@@ -12,6 +12,26 @@ use function is_multisite;
 use function restore_current_blog;
 use function switch_to_blog;
 use function wp_cache_flush;
+use function is_array;
+use function array_values;
+use function array_unique;
+use function is_string;
+use function preg_match;
+use function str_starts_with;
+use function array_map;
+use function strtolower;
+use function in_array;
+use function constant;
+use function is_dir;
+use function is_link;
+use function scandir;
+use function array_diff;
+use function rmdir;
+use function unlink;
+use function implode;
+use function array_fill;
+use function count;
+use function array_merge;
 
 /**
  * Remove everything the plugin has stored on the site, when the user has

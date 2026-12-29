@@ -8,6 +8,11 @@ use PoP\PoP\Extensions\Symplify\MonorepoBuilder\ValueObject\Option;
 use Symplify\PackageBuilder\Parameter\ParameterProvider;
 use Symplify\SymplifyKernel\Exception\ShouldNotHappenException;
 
+use function array_diff;
+use function array_keys;
+use function sprintf;
+use function implode;
+
 final class InstaWPConfigEntriesJsonProvider
 {
     /**

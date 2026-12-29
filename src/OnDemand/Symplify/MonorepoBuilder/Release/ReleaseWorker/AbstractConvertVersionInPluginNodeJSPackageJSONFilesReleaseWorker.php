@@ -13,6 +13,8 @@ use Symplify\MonorepoBuilder\Release\Contract\ReleaseWorker\ReleaseWorkerInterfa
 use Symplify\MonorepoBuilder\Utils\VersionUtils as UpstreamVersionUtils;
 use Symplify\SmartFileSystem\SmartFileInfo;
 
+use function dirname;
+
 abstract class AbstractConvertVersionInPluginNodeJSPackageJSONFilesReleaseWorker implements ReleaseWorkerInterface
 {
     /** @var SmartFileInfo[]|null */

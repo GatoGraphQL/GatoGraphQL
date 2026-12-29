@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\WebserverRequests;
 
+use function array_keys;
+
 /**
  * Update a post before/after executing the test.
  *

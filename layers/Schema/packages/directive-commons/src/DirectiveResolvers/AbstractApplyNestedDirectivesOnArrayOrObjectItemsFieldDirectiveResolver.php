@@ -38,6 +38,12 @@ use PoP\GraphQLParser\Spec\Parser\RuntimeLocation;
 use SplObjectStorage;
 use stdClass;
 
+use function array_merge;
+use function array_column;
+use function assert;
+use function count;
+use function is_array;
+
 abstract class AbstractApplyNestedDirectivesOnArrayOrObjectItemsFieldDirectiveResolver extends AbstractGlobalMetaFieldDirectiveResolver implements DynamicVariableDefinerFieldDirectiveResolverInterface
 {
     /**

@@ -7,6 +7,8 @@ namespace PoPCMSSchema\SchemaCommons\CMS;
 use PoP\ComponentModel\Misc\GeneralUtils;
 use PoP\Root\Services\AbstractBasicService;
 
+use function str_starts_with;
+
 class CMSHelperService extends AbstractBasicService implements CMSHelperServiceInterface
 {
     private ?CMSServiceInterface $cmsService = null;

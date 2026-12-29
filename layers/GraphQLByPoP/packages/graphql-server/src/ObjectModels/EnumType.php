@@ -6,6 +6,11 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoP\ComponentModel\Schema\SchemaDefinition;
 
+use function array_keys;
+use function array_merge;
+use function array_filter;
+use function array_map;
+
 class EnumType extends AbstractNamedType
 {
     /**

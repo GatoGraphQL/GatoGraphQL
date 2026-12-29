@@ -9,6 +9,15 @@ use GatoGraphQL\GatoGraphQL\Plugin;
 use GatoGraphQL\GatoGraphQL\Registries\CustomPostTypeRegistryInterface;
 use GatoGraphQL\GatoGraphQL\Services\CustomPostTypes\CustomPostTypeInterface;
 
+use function is_wp_version_compatible;
+use function defined;
+use function version_compare;
+use function constant;
+use function __;
+use function sprintf;
+use function array_values;
+use function array_filter;
+
 class UserInterfaceFunctionalityModuleResolver extends AbstractFunctionalityModuleResolver
 {
     use ModuleResolverTrait;
@@ -82,10 +91,10 @@ class UserInterfaceFunctionalityModuleResolver extends AbstractFunctionalityModu
                  * WordPress 5.5 or above, or Gutenberg 8.2 or above
                  */
                 return
-                    \is_wp_version_compatible('5.5') ||
+                    is_wp_version_compatible('5.5') ||
                     (
                         defined('GUTENBERG_VERSION') &&
-                        \version_compare(constant('GUTENBERG_VERSION'), '8.2', '>=')
+                        version_compare(constant('GUTENBERG_VERSION'), '8.2', '>=')
                     );
         }
         return parent::areRequirementsSatisfied($module);
@@ -106,9 +115,9 @@ class UserInterfaceFunctionalityModuleResolver extends AbstractFunctionalityModu
     public function getName(string $module): string
     {
         return match ($module) {
-            self::EXCERPT_AS_DESCRIPTION => \__('Excerpt as Description', 'gatographql'),
-            self::WELCOME_GUIDES => \__('Welcome Guides', 'gatographql'),
-            self::SCHEMA_CONFIGURATION_ADDITIONAL_DOCUMENTATION => \__('Additional Gato GraphQL Documentation', 'gatographql'),
+            self::EXCERPT_AS_DESCRIPTION => __('Excerpt as Description', 'gatographql'),
+            self::WELCOME_GUIDES => __('Welcome Guides', 'gatographql'),
+            self::SCHEMA_CONFIGURATION_ADDITIONAL_DOCUMENTATION => __('Additional Gato GraphQL Documentation', 'gatographql'),
             default => $module,
         };
     }
@@ -116,13 +125,13 @@ class UserInterfaceFunctionalityModuleResolver extends AbstractFunctionalityModu
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::EXCERPT_AS_DESCRIPTION => \__('Provide a description of the different entities (Custom Endpoints, Persisted Queries, and others) through their excerpt', 'gatographql'),
+            self::EXCERPT_AS_DESCRIPTION => __('Provide a description of the different entities (Custom Endpoints, Persisted Queries, and others) through their excerpt', 'gatographql'),
             self::WELCOME_GUIDES => sprintf(
-                \__('Display welcome guides which demonstrate how to use the plugin\'s different functionalities. <em>It requires WordPress version \'%s\' or above, or Gutenberg version \'%s\' or above</em>', 'gatographql'),
+                __('Display welcome guides which demonstrate how to use the plugin\'s different functionalities. <em>It requires WordPress version \'%s\' or above, or Gutenberg version \'%s\' or above</em>', 'gatographql'),
                 '5.5',
                 '8.2'
             ),
-            self::SCHEMA_CONFIGURATION_ADDITIONAL_DOCUMENTATION => \__('Documentation on using the Gato GraphQL', 'gatographql'),
+            self::SCHEMA_CONFIGURATION_ADDITIONAL_DOCUMENTATION => __('Documentation on using the Gato GraphQL', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

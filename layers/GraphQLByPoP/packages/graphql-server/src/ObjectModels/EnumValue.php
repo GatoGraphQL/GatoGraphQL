@@ -6,6 +6,8 @@ namespace GraphQLByPoP\GraphQLServer\ObjectModels;
 
 use PoP\ComponentModel\Schema\SchemaDefinition;
 
+use function array_merge;
+
 class EnumValue extends AbstractSchemaDefinitionReferenceObject
 {
     protected EnumValueExtensions $enumValueExtensions;

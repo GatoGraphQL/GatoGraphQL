@@ -19,6 +19,14 @@ use PoP\Root\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\StandaloneServiceTrait;
 use SplObjectStorage;
 
+use function implode;
+use function in_array;
+use function count;
+use function array_merge;
+use function array_values;
+use function array_unique;
+use function is_array;
+
 class Document implements DocumentInterface
 {
     use StandaloneServiceTrait;

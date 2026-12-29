@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\ComponentModel\Stores;
 
+use function get_class;
+
 class MutationResolutionStore implements MutationResolutionStoreInterface
 {
     /**

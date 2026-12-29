@@ -6,6 +6,8 @@ namespace PoPCMSSchema\SchemaCommons\FilterInputs;
 
 use PoP\ComponentModel\FilterInputs\AbstractValueToQueryFilterInput;
 
+use function is_array;
+
 class PathOrPathsFilterInput extends AbstractValueToQueryFilterInput
 {
     protected function getQueryArgKey(): string

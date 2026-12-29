@@ -8,6 +8,7 @@ use GatoGraphQL\GatoGraphQL\PluginApp;
 use WP_REST_Controller;
 
 use function register_rest_route;
+use function sprintf;
 
 /**
  * Base class to register WordPress REST routes, integrated with the

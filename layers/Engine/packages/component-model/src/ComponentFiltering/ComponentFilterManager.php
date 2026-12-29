@@ -14,6 +14,9 @@ use PoP\Root\Module as RootModule;
 use PoP\Root\ModuleConfiguration as RootModuleConfiguration;
 use PoP\Root\Services\AbstractBasicService;
 
+use function in_array;
+use function array_keys;
+
 class ComponentFilterManager extends AbstractBasicService implements ComponentFilterManagerInterface
 {
     protected ?string $selected_filter_name = null;

@@ -12,6 +12,10 @@ use PoP\Root\Services\AbstractAutomaticallyInstantiatedService;
 use WP_Block_Editor_Context;
 use WP_Post;
 
+use function is_wp_version_compatible;
+use function add_filter;
+use function in_array;
+
 abstract class AbstractBlockCategory extends AbstractAutomaticallyInstantiatedService implements BlockCategoryInterface
 {
     public function isServiceEnabled(): bool
@@ -51,15 +55,15 @@ abstract class AbstractBlockCategory extends AbstractAutomaticallyInstantiatedSe
          * would still work with WP 5.4. Hence, to make life easier
          * if that event happens, this code is kept.
          */
-        if (\is_wp_version_compatible('5.8')) {
-            \add_filter(
+        if (is_wp_version_compatible('5.8')) {
+            add_filter(
                 'block_categories_all',
                 $this->getBlockCategoriesViaBlockEditorContext(...),
                 10,
                 2
             );
         } else {
-            \add_filter(
+            add_filter(
                 'block_categories',
                 $this->getBlockCategories(...),
                 10,

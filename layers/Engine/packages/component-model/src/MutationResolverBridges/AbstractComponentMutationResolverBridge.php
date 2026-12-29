@@ -21,6 +21,8 @@ use PoP\GraphQLParser\ASTNodes\ASTNodesFactory;
 use PoP\Root\Exception\AbstractClientException;
 use PoP\Root\Services\AbstractBasicService;
 
+use function array_map;
+
 abstract class AbstractComponentMutationResolverBridge extends AbstractBasicService implements ComponentMutationResolverBridgeInterface
 {
     private ?ComponentProcessorManagerInterface $componentProcessorManager = null;

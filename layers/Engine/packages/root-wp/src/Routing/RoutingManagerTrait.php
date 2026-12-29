@@ -6,6 +6,9 @@ namespace PoP\RootWP\Routing;
 
 use WP_Query;
 
+use function array_intersect;
+use function array_keys;
+
 trait RoutingManagerTrait
 {
     private ?WP_Query $query = null;

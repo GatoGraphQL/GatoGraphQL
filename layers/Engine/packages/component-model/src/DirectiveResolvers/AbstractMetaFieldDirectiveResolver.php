@@ -21,6 +21,8 @@ use PoP\Root\App;
 use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use SplObjectStorage;
 
+use function array_merge;
+
 abstract class AbstractMetaFieldDirectiveResolver extends AbstractFieldDirectiveResolver implements MetaFieldDirectiveResolverInterface
 {
     /** @var SplObjectStorage<FieldDirectiveResolverInterface,FieldInterface[]> */

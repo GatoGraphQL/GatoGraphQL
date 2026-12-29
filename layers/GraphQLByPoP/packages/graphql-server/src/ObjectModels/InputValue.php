@@ -8,6 +8,8 @@ use GraphQLByPoP\GraphQLServer\Schema\GraphQLSchemaHelpers;
 use PoPAPI\API\Schema\SchemaDefinition;
 use PoPAPI\API\Schema\TypeKinds;
 
+use function array_merge;
+
 class InputValue extends AbstractSchemaDefinitionReferenceObject
 {
     use HasTypeSchemaDefinitionReferenceTrait;

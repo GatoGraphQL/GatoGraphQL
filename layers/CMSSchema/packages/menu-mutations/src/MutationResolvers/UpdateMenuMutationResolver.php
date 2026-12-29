@@ -93,6 +93,11 @@ class UpdateMenuMutationResolver extends AbstractCreateOrUpdateMenuMutationResol
 
         // Allow for additional operations
         $this->additionals($menuID, $fieldDataAccessor);
+        $this->triggerExecuteCreateOrUpdateHook(
+            $menuID,
+            $fieldDataAccessor,
+            $objectTypeFieldResolutionFeedbackStore,
+        );
 
         return $menuID;
     }

@@ -13,6 +13,9 @@ use PoP\Root\Facades\Instances\SystemInstanceManagerFacade;
 use PoP\Root\Module\ModuleInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 
+use function is_admin;
+use function dirname;
+
 class Module extends AbstractPluginModule
 {
     /**
@@ -111,7 +114,7 @@ class Module extends AbstractPluginModule
     {
         parent::initializeSystemContainerServices();
 
-        if (\is_admin()) {
+        if (is_admin()) {
             $this->initSystemServices(dirname(__DIR__), '/ConditionalOnContext/Admin');
         }
     }
@@ -135,7 +138,7 @@ class Module extends AbstractPluginModule
         /**
          * ObjectTypeFieldResolvers used to configure the services can also be accessed in the admin area
          */
-        if (\is_admin()) {
+        if (is_admin()) {
             $this->initServices(dirname(__DIR__), '/ConditionalOnContext/Admin');
 
             // The WordPress editor can access the full GraphQL schema,

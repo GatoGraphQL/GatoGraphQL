@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PoP\GraphQLParser\Spec\Parser;
 
+use function mb_strlen;
+
 class Token
 {
     public final const TYPE_END          = 'end';

@@ -8,6 +8,8 @@ use GatoGraphQL\GatoGraphQL\Constants\ModuleSettingOptions;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaConfigurationFunctionalityModuleResolver as UpstreamSchemaConfigurationFunctionalityModuleResolver;
 use GraphQLByPoP\GraphQLServer\Configuration\MutationSchemes;
 
+use function in_array;
+
 class SchemaConfigurationFunctionalityModuleResolver extends UpstreamSchemaConfigurationFunctionalityModuleResolver
 {
     public function isPredefinedEnabledOrDisabled(string $module): ?bool

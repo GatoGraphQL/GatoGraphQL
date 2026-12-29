@@ -10,6 +10,8 @@ use Symplify\MonorepoBuilder\DevMasterAliasUpdater;
 use Symplify\MonorepoBuilder\FileSystem\ComposerJsonProvider;
 use Symplify\MonorepoBuilder\Release\Contract\ReleaseWorker\ReleaseWorkerInterface;
 
+use function sprintf;
+
 final class UpdateCurrentBranchAliasReleaseWorker implements ReleaseWorkerInterface
 {
     public function __construct(

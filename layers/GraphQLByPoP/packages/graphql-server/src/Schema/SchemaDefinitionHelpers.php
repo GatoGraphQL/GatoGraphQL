@@ -7,6 +7,10 @@ namespace GraphQLByPoP\GraphQLServer\Schema;
 use GraphQLByPoP\GraphQLServer\Facades\Registries\SchemaDefinitionReferenceRegistryFacade;
 use GraphQLByPoP\GraphQLServer\ObjectModels\Field;
 
+use function implode;
+use function array_keys;
+use function array_merge;
+
 class SchemaDefinitionHelpers
 {
     public final const PATH_SEPARATOR = '.';

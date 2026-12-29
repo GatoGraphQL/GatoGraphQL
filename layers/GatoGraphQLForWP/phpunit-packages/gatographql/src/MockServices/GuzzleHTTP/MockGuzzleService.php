@@ -80,9 +80,9 @@ class MockGuzzleService implements MockGuzzleServiceInterface
      *
      * @throws GuzzleHTTPRequestException
      */
-    public function sendAsyncHTTPRequestSettled(array $requestInputs): array
+    public function sendAsyncHTTPRequestSettled(array $requestInputs, ?int $concurrency = null): array
     {
-        return $this->guzzleService->sendAsyncHTTPRequestSettled($requestInputs);
+        return $this->guzzleService->sendAsyncHTTPRequestSettled($requestInputs, $concurrency);
     }
 
     protected function createClient(): Client

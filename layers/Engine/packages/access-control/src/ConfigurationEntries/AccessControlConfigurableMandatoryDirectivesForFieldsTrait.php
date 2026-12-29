@@ -12,6 +12,11 @@ use PoP\ComponentModel\TypeResolvers\InterfaceType\InterfaceTypeResolverInterfac
 use PoP\ComponentModel\TypeResolvers\ObjectType\ObjectTypeResolverInterface;
 use PoP\MandatoryDirectivesByConfiguration\ConfigurationEntries\ConfigurableMandatoryDirectivesForFieldsTrait;
 
+use function get_class;
+use function array_map;
+use function array_filter;
+use function in_array;
+
 trait AccessControlConfigurableMandatoryDirectivesForFieldsTrait
 {
     use ConfigurableMandatoryDirectivesForFieldsTrait {

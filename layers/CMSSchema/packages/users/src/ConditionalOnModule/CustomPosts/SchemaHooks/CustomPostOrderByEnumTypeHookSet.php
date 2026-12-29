@@ -11,6 +11,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\CustomPosts\TypeResolvers\EnumType\CustomPostOrderByEnumTypeResolver;
 use PoPCMSSchema\Users\ConditionalOnModule\CustomPosts\Constants\CustomPostOrderBy;
 
+use function array_merge;
+
 class CustomPostOrderByEnumTypeHookSet extends AbstractHookSet
 {
     protected function init(): void

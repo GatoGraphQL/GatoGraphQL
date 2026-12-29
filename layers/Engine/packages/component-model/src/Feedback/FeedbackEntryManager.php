@@ -25,6 +25,10 @@ use PoP\ComponentModel\Feedback\FeedbackItemResolution;
 use PoP\Root\Services\AbstractBasicService;
 use SplObjectStorage;
 
+use function in_array;
+use function array_filter;
+use function array_merge;
+
 class FeedbackEntryManager extends AbstractBasicService implements FeedbackEntryManagerInterface
 {
     private ?DatabaseEntryManagerInterface $databaseEntryManager = null;

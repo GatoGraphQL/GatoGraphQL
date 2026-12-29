@@ -14,6 +14,8 @@ use PoP\Root\Hooks\AbstractHookSet;
 use PoPCMSSchema\Media\TypeResolvers\InputObjectType\MediaItemByOneofInputObjectTypeResolver;
 use PoPCMSSchema\SchemaCommons\FilterInputs\SlugFilterInput;
 
+use function array_merge;
+
 class InputObjectTypeHookSet extends AbstractHookSet
 {
     private ?StringScalarTypeResolver $stringScalarTypeResolver = null;

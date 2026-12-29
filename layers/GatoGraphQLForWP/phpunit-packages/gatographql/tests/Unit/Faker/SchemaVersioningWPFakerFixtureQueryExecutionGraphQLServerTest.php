@@ -6,6 +6,7 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PHPUnitForGatoGraphQL\DummySchema\Module;
 
 class SchemaVersioningWPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -22,7 +23,7 @@ class SchemaVersioningWPFakerFixtureQueryExecutionGraphQLServerTest extends Abst
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PHPUnitForGatoGraphQL\DummySchema\Module::class,
+                Module::class,
             ]
         ];
     }

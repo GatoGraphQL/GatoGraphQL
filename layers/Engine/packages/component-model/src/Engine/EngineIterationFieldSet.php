@@ -7,6 +7,8 @@ namespace PoP\ComponentModel\Engine;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function count;
+
 class EngineIterationFieldSet
 {
     /**

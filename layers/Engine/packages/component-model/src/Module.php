@@ -9,6 +9,8 @@ use PoP\ComponentModel\Facades\AttachableExtensions\AttachExtensionServiceFacade
 use PoP\Root\Module\AbstractModule;
 use PoP\Root\Module\ApplicationEvents;
 
+use function dirname;
+
 class Module extends AbstractModule
 {
     /**

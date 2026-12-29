@@ -33,6 +33,8 @@ use PoPCMSSchema\SchemaCommons\FilterInputs\SortFilterInput;
 use PoPCMSSchema\SchemaCommons\FormInputs\MultiValueFromStringFormInput;
 use PoPCMSSchema\SchemaCommons\FormInputs\OrderFormInput;
 
+use function sprintf;
+
 class CommonFilterInputComponentProcessor extends AbstractFilterInputComponentProcessor implements DataloadQueryArgsFilterInputComponentProcessorInterface
 {
     public final const COMPONENT_FILTERINPUT_SORT = 'filterinput-sort';

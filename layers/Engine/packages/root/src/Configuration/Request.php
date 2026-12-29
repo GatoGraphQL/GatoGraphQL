@@ -7,6 +7,9 @@ namespace PoP\Root\Configuration;
 use PoP\Root\App;
 use PoP\Root\Constants\Params;
 
+use function trim;
+use function strtolower;
+
 class Request
 {
     public static function getRoute(): ?string

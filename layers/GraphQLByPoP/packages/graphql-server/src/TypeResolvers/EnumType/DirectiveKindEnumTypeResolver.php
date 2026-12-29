@@ -12,6 +12,11 @@ use PoP\GraphQLParser\Spec\Parser\Ast\AstInterface;
 use PoP\Root\App;
 use stdClass;
 
+use function array_merge;
+use function is_string;
+use function strtolower;
+use function strtoupper;
+
 class DirectiveKindEnumTypeResolver extends AbstractIntrospectionEnumTypeResolver
 {
     public function getTypeName(): string

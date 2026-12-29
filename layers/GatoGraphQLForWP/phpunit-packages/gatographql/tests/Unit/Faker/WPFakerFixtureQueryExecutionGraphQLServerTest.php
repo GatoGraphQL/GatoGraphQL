@@ -6,6 +6,8 @@ namespace PHPUnitForGatoGraphQL\GatoGraphQL\Unit\Faker;
 
 use PHPUnitForGatoGraphQL\WPFakerSchema\Unit\AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase;
 use PoP\Root\Module\ModuleInterface;
+use PoPCMSSchema\PostCategoriesWP\Module;
+use PoPCMSSchema\CommentMutations\Environment;
 
 class WPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtureQueryExecutionGraphQLServerTestCase
 {
@@ -25,7 +27,7 @@ class WPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtu
         return [
             ...parent::getGraphQLServerModuleClasses(),
             ...[
-                \PoPCMSSchema\PostCategoriesWP\Module::class,
+                Module::class,
                 \PoPCMSSchema\PostTagsWP\Module::class,
                 \PoPWPSchema\Users\Module::class,
                 \PoPCMSSchema\UserRolesWP\Module::class,
@@ -48,7 +50,7 @@ class WPFakerFixtureQueryExecutionGraphQLServerTest extends AbstractWPFakerFixtu
             ...parent::getGraphQLServerModuleClassConfiguration(),
             ...[
                 \PoPCMSSchema\CommentMutations\Module::class => [
-                    \PoPCMSSchema\CommentMutations\Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
+                    Environment::MUST_USER_BE_LOGGED_IN_TO_ADD_COMMENT => false,
                 ],
                 \PoPCMSSchema\UserRoles\Module::class => [
                     \PoPCMSSchema\UserRoles\Environment::TREAT_USER_ROLE_AS_SENSITIVE_DATA => false,

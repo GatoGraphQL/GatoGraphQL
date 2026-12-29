@@ -9,6 +9,8 @@ use GatoGraphQL\GatoGraphQL\ContentProcessors\MarkdownContentParserInterface;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\AbstractModuleResolver;
 use GatoGraphQL\GatoGraphQL\ModuleResolvers\SchemaTypeModuleResolverTrait;
 
+use function __;
+
 class SchemaTypeModuleResolver extends AbstractModuleResolver
 {
     use ModuleResolverTrait;
@@ -41,7 +43,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
     public function getName(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_TESTING => \__('Schema Testing', 'gatographql'),
+            self::SCHEMA_TESTING => __('Schema Testing', 'gatographql'),
             default => $module,
         };
     }
@@ -49,7 +51,7 @@ class SchemaTypeModuleResolver extends AbstractModuleResolver
     public function getDescription(string $module): string
     {
         return match ($module) {
-            self::SCHEMA_TESTING => \__('Addition of elements to the GraphQL schema to test the Gato GraphQL plugin', 'gatographql'),
+            self::SCHEMA_TESTING => __('Addition of elements to the GraphQL schema to test the Gato GraphQL plugin', 'gatographql'),
             default => parent::getDescription($module),
         };
     }

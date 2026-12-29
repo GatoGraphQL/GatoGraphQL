@@ -11,6 +11,8 @@ use PoP\Root\Exception\ShouldNotHappenException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
+use function trim;
+
 trait InitializeContainerServicesInModuleTrait
 {
     /**

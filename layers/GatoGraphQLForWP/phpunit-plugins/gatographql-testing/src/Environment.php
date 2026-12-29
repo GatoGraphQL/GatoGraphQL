@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PHPUnitForGatoGraphQL\GatoGraphQLTesting;
 
+use function getenv;
+use function array_map;
+use function trim;
+use function explode;
+
 class Environment
 {
     public final const INTEGRATION_TESTS_SUPPORTED_PLUGIN_NAMESPACES = 'INTEGRATION_TESTS_SUPPORTED_PLUGIN_NAMESPACES';

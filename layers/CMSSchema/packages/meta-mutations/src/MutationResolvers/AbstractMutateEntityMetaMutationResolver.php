@@ -12,6 +12,8 @@ use PoP\ComponentModel\MutationResolvers\AbstractMutationResolver;
 use PoP\ComponentModel\QueryResolution\FieldDataAccessorInterface;
 use stdClass;
 
+use function array_keys;
+
 abstract class AbstractMutateEntityMetaMutationResolver extends AbstractMutationResolver implements EntityMetaMutationResolverInterface
 {
     use ValidateUserLoggedInMutationResolverTrait;

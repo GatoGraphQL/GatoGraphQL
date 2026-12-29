@@ -12,6 +12,7 @@ use WP_Post;
 use WP_Term;
 
 use function get_tags;
+use function in_array;
 
 /**
  * Methods to interact with the Type, to be implemented by the underlying CMS

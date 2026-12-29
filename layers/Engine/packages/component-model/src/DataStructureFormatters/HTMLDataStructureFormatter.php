@@ -8,6 +8,9 @@ use PoP\ComponentModel\DataStructureFormatters\AbstractDataStructureFormatter;
 use PoP\GraphQLParser\Spec\Parser\Ast\FieldInterface;
 use SplObjectStorage;
 
+use function sprintf;
+use function is_array;
+
 class HTMLDataStructureFormatter extends AbstractDataStructureFormatter
 {
     public function getName(): string

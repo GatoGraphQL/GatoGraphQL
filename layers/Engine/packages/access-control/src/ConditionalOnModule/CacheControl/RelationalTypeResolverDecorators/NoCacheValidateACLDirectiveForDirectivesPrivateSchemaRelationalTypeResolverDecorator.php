@@ -7,6 +7,9 @@ namespace PoP\AccessControl\ConditionalOnModule\CacheControl\RelationalTypeResol
 use PoP\AccessControl\ConditionalOnModule\CacheControl\Services\CacheControlForAccessControlManagerInterface;
 use PoP\AccessControl\RelationalTypeResolverDecorators\AbstractConfigurableAccessControlForDirectivesInPrivateSchemaRelationalTypeResolverDecorator;
 
+use function in_array;
+use function array_merge;
+
 /**
  * Add IFTTT on @cacheControl(maxAge: 0) on all directives that
  * have been applied some ACL rule

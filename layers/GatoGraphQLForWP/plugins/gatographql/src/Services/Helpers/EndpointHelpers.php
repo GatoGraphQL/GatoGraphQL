@@ -15,6 +15,12 @@ use PoP\Root\Services\AbstractBasicService;
 use function apply_filters;
 use function array_map;
 use function is_string;
+use function is_admin;
+use function admin_url;
+use function sprintf;
+use function add_query_arg;
+use function in_array;
+use function array_merge;
 
 class EndpointHelpers extends AbstractBasicService
 {
@@ -43,7 +49,7 @@ class EndpointHelpers extends AbstractBasicService
      */
     public function isRequestingAdminGraphQLEndpoint(): bool
     {
-        return \is_admin()
+        return is_admin()
             && 'POST' === App::server('REQUEST_METHOD')
             && App::query('page') === $this->getPluginMenu()->getName()
             && App::query(RequestParams::ACTION) === RequestParams::ACTION_EXECUTE_QUERY;
@@ -132,7 +138,7 @@ class EndpointHelpers extends AbstractBasicService
     public function getAdminGraphQLEndpoint(
         ?string $endpointGroup = null,
     ): string {
-        $endpoint = \admin_url(sprintf(
+        $endpoint = admin_url(sprintf(
             'edit.php?page=%s&%s=%s',
             $this->getPluginMenu()->getName(),
             RequestParams::ACTION,
@@ -140,7 +146,7 @@ class EndpointHelpers extends AbstractBasicService
         ));
 
         if ($endpointGroup !== null) {
-            $endpoint = \add_query_arg(
+            $endpoint = add_query_arg(
                 RequestParams::ENDPOINT_GROUP,
                 $endpointGroup,
                 $endpoint
@@ -258,7 +264,7 @@ class EndpointHelpers extends AbstractBasicService
     public function getAdminPersistedQueryGraphQLEndpoint(
         string|int $persistedQueryEndpointID,
     ): string {
-        return \add_query_arg(
+        return add_query_arg(
             [
                 RequestParams::PERSISTED_QUERY_ID => $persistedQueryEndpointID,
             ],

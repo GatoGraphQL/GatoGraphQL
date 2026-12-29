@@ -7,6 +7,12 @@ namespace PoP\GraphQLParser\Spec\Parser\Ast;
 use PoP\GraphQLParser\Spec\Parser\Ast\Directive;
 use PoP\GraphQLParser\Spec\Parser\Location;
 
+use function spl_object_id;
+use function sprintf;
+use function implode;
+use function count;
+use function usort;
+
 abstract class AbstractField extends AbstractAst implements FieldInterface
 {
     use WithArgumentsTrait;

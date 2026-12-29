@@ -13,6 +13,10 @@ use PoP\GraphQLParser\Spec\Parser\Ast\Argument;
 use PoP\GraphQLParser\Spec\Parser\Ast\Directive;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
+use function array_values;
+use function array_filter;
+use function array_map;
+
 class Document extends AbstractDocument
 {
     private ?DynamicVariableDefinerDirectiveRegistryInterface $dynamicVariableDefinerDirectiveRegistry = null;

@@ -10,6 +10,9 @@ use GatoGraphQL\GatoGraphQL\Facades\Registries\SystemSettingsCategoryRegistryFac
 use GatoGraphQL\GatoGraphQL\Services\MenuPages\SettingsMenuPage;
 use PoP\Root\Facades\Instances\InstanceManagerFacade;
 
+use function admin_url;
+use function sprintf;
+
 class AdminHelpers
 {
     public static function getSettingsPageTabURL(string $module): string
@@ -23,7 +26,7 @@ class AdminHelpers
         $moduleRegistry = ModuleRegistryFacade::getInstance();
         $moduleResolver = $moduleRegistry->getModuleResolver($module);
         $settingsCategory = $moduleResolver->getSettingsCategory($module);
-        return \admin_url(sprintf(
+        return admin_url(sprintf(
             'admin.php?page=%s&%s=%s&%s=%s',
             $settingsMenuPage->getScreenID(),
             RequestParams::CATEGORY,
