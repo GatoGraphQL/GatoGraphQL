@@ -1,6 +1,6 @@
 {
     "name": "@gatographql/components",
-    "version": "22.0.0-dev",
+    "version": "22.0.0",
     "description": "Components used by Gato GraphQL",
     "repository": {
         "type": "git",
